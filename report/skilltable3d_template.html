@@ -1,0 +1,305 @@
+<title>SkillTable-3D Decision Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the same lab-notebook column as the 2D SkillTable report (~68ch), with full-width figure panels and the
+   comparison video near the top; verdict first, then five findings, then method and caveats. */
+:root {
+  --bg: #f4f6f7; --panel: #ffffff; --ink: #14202a; --ink-2: #4a5964; --ink-3: #74838d; --rule: #d8dfe3;
+  --accent: #1d5f8c; --dm: #2a78d6; --gen: #eb6834; --ref: #1baf7a; --neutral: #9aa6ae; --hl: #e8f0f7;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+    --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+  --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 62ch; }
+.meta { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+code { font-family: var(--f-mono); font-size: 0.86em; }
+.verdict { border-left: 3px solid var(--dm); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 10px; }
+.verdict p { font-size: 1.06rem; max-width: 68ch; }
+.keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.key { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.key b { font-family: var(--f-display); font-size: 1.85rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.key span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figcaption { font-size: 0.86rem; color: var(--ink-2); }
+figcaption b { color: var(--ink); font-weight: 600; }
+video, figure img { width: 100%; max-width: 100%; height: auto; border-radius: 4px; display: block; background: var(--rule); }
+.chart { width: 100%; overflow-x: auto; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 540px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.bar { border-radius: 2px; width: 14px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+tr.hl td { background: var(--hl); font-weight: 600; }
+td .tag { font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-3); margin-left: 6px; font-weight: 400; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card p, .card li { font-size: 0.92rem; color: var(--ink-2); }
+.answer { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dm); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.45; padding: 6px 9px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -115%); opacity: 0; transition: opacity .12s; font-variant-numeric: tabular-nums; z-index: 2; }
+.tip.on { opacity: 1; }
+svg text { font-family: var(--f-mono); }
+svg [tabindex]:focus { outline: none; }
+svg [tabindex]:focus-visible { outline: 2px solid var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">CSCI 642 Robot Learning · term project · phase 2: 3D and camera input</div>
+    <h1>SkillTable-3D Decision Study</h1>
+    <p class="lede">A simulated Franka Panda sorts and stacks objects on a table from camera images. Can a multimodal decision model choose its next action fast enough and well enough, and where else in the pipeline does it help?</p>
+    <div class="meta"><span>Tolga Izdas · Jerry Li · Maksim Siniukov</span><span>Experiments 11 Nov 2026</span><span>MuJoCo 4 · 1× A100 40 GB on Colab · open-weight models only</span></div>
+  </header>
+
+  <section>
+    <div class="verdict" id="verdict"></div>
+    <div class="keyrow" id="keys"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Simulation video</div>
+    <h2>Same task, same disturbances, two policies</h2>
+    <figure>
+      <video id="vid" controls muted loop playsinline preload="metadata" poster="video_poster.png" src="elephant_vs_think_dynamic.mp4"></video>
+      <figcaption id="vidcap"></figcaption>
+    </figure>
+    <figure>
+      <video id="grid" controls muted loop playsinline preload="metadata" poster="grid_poster.png" src="elephant_dynamic_grid.mp4"></video>
+      <figcaption id="gridcap"></figcaption>
+    </figure>
+    <div class="two">
+      <figure><img src="obs_example.png" alt="Top-down camera image with numbered objects and lettered trays"><figcaption><b>What the policy sees.</b> A 512×384 top-down camera image. White numbers mark objects and dark squares mark trays (set-of-mark labels); the text names no colors, shapes or positions.</figcaption></figure>
+      <figure><img src="pivot_example.png" alt="Camera image with lettered candidate placement spots"><figcaption><b>Choosing among generated actions.</b> Candidate spots for putting the held object down, drawn as lettered cyan markers. The model picks a letter; the next round resamples around its picks.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 1 · single decisions from pixels</div>
+    <h2>Accuracy against latency</h2>
+    <p class="prose" id="f1text"></p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--dm)"></i>Decision models (one forward pass)</span><span><i style="background:var(--gen)"></i>Generative VLMs (Qwen3.5)</span><span><i style="background:var(--ref)"></i>Fine-tuned on simulator labels</span></div>
+      <div class="chart" id="scatter"></div>
+      <figcaption><b>Up and to the left is better.</b> Image observations only; the latency axis is logarithmic. Hover or focus a point for its values.</figcaption>
+    </figure>
+    <div class="tablewrap"><table id="e1table"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 2 · adaptation with free labels</div>
+    <h2>Ten minutes of fine-tuning closes the perception gap</h2>
+    <p class="prose" id="f2text"></p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--neutral)"></i>Off the shelf</span><span><i style="background:var(--ref)"></i>Fine-tuned</span></div>
+      <div class="chart" id="dumbbell"></div>
+      <figcaption id="dumbcap"></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 3 · closed loop with a physical arm</div>
+    <h2>Static and changing worlds</h2>
+    <p class="prose" id="f3text"></p>
+    <figure>
+      <div class="legend"><span><i class="bar" style="background:var(--ink-3);opacity:.45"></i>Static world</span><span><i class="bar" style="background:var(--ink-3)"></i>Dynamic world</span><span><i style="background:var(--dm)"></i>Decision model</span><span><i style="background:var(--gen)"></i>Generative VLM</span></div>
+      <div class="chart" id="bars"></div>
+      <figcaption id="barscap"></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 4 · choosing among generated actions</div>
+    <h2>Picking the best placement from drawn candidates</h2>
+    <p class="prose" id="f4text"></p>
+    <figure>
+      <div class="legend"><span><i class="bar" style="background:var(--ink-3);opacity:.45"></i>1 round (10 candidates)</span><span><i class="bar" style="background:var(--ink-3)"></i>3 refinement rounds</span></div>
+      <div class="chart" id="pivot"></div>
+      <figcaption id="pivotcap"></figcaption>
+    </figure>
+  </section>
+
+  <section id="cascadesec">
+    <div class="eyebrow">Finding 5 · System 1 and System 2</div>
+    <h2>Escalating only the uncertain decisions</h2>
+    <p class="prose" id="f5text"></p>
+    <div class="tablewrap"><table id="cascadetable"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">How this maps to the proposal</div>
+    <div class="two">
+      <div class="card"><div class="answer">RQ1 · decision models as policies</div><p id="rq1"></p></div>
+      <div class="card"><div class="answer">RQ2 · System 1 / System 2</div><p id="rq2"></p></div>
+      <div class="card"><div class="answer">RQ3 · adapting open weights</div><p id="rq3"></p></div>
+      <div class="card"><div class="answer">Beyond action choice</div><p id="rq4"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Method and caveats</div>
+    <h2>What was run</h2>
+    <ul class="prose" id="method"></ul>
+  </section>
+</main>
+
+<script>
+const D = /*__DATA__*/null;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function tipFor(box) { const t = document.createElement("div"); t.className = "tip"; box.appendChild(t); return t; }
+const pct = x => x == null ? "–" : (x * 100).toFixed(1) + "%";
+const pct0 = x => x == null ? "–" : Math.round(x * 100) + "%";
+const fmtLat = ms => ms == null ? "–" : ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s";
+function hover(box, svg, W, tip, hit, x, y, html) {
+  const show = () => { const s = svg.getBoundingClientRect().width / W; tip.innerHTML = html; tip.style.left = (x * s - box.scrollLeft) + "px"; tip.style.top = (y * s) + "px"; tip.classList.add("on"); };
+  const hide = () => tip.classList.remove("on");
+  hit.addEventListener("mouseenter", show); hit.addEventListener("mouseleave", hide); hit.addEventListener("focus", show); hit.addEventListener("blur", hide);
+}
+function label(svg, x, y, t, o = {}) { return el("text", Object.assign({x, y, "font-size": 11, fill: css("--ink-3")}, o), svg, t); }
+const E1 = D.e1, E2 = D.e2, PV = D.pivot, T = D.text;
+const NAMES = {
+  onejev08b_img: ["OneJev1.6-0.8B", "dm"], onejev4b_img: ["OneJev1.6-4B", "dm"], onejev9b_img: ["OneJev1.6-9B", "dm"],
+  elephant_img: ["Elephant-1 (9B)", "dm"], onejev4bft_img: ["OneJev-4B fine-tuned", "ft"], elephantft_img: ["Elephant-1 fine-tuned", "ft"],
+  q4_letter_img: ["Qwen3.5-4B single letter", "gen"], q4_gen_img: ["Qwen3.5-4B short answer", "gen"], q4_think_img: ["Qwen3.5-4B thinking", "gen"],
+  q9_letter_img: ["Qwen3.5-9B single letter", "gen"], q9_think_img: ["Qwen3.5-9B thinking", "gen"],
+  onejev4b_txt: ["OneJev1.6-4B · text state", "text"], onejev4b_both: ["OneJev1.6-4B · image + text", "text"], elephant_txt: ["Elephant-1 · text state", "text"],
+  kev4b_txt: ["Kev-4B · text state", "text"], kev4bft_txt: ["Kev-4B fine-tuned in 2D · text state", "text"],
+};
+const col = g => css({gen: "--gen", ft: "--ref", ref: "--ink-2", neutral: "--neutral"}[g] || "--dm");
+
+function fill(id, html) { const e = document.getElementById(id); if (e) e.innerHTML = html; }
+function keys() {
+  const k = document.getElementById("keys");
+  T.keys.forEach(([b, s]) => { const d = document.createElement("div"); d.className = "key"; d.innerHTML = `<b>${b}</b><span>${s}</span>`; k.appendChild(d); });
+}
+function scatter() {
+  const box = document.getElementById("scatter"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, H = 410, m = {l: 56, r: 30, t: 16, b: 46};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Decision accuracy versus latency, image observations"}, box);
+  const lo = Math.log10(0.02), hi = Math.log10(100);
+  const lx = s => m.l + (Math.log10(s) - lo) / (hi - lo) * (W - m.l - m.r);
+  const y = v => m.t + (1 - (v - 0.4) / (0.9 - 0.4)) * (H - m.t - m.b);
+  [0.4, 0.5, 0.6, 0.7, 0.8, 0.9].forEach(v => { el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css("--rule")}, svg); label(svg, m.l - 8, y(v) + 4, pct0(v), {"text-anchor": "end"}); });
+  [[0.03, "30 ms"], [0.1, "100 ms"], [1, "1 s"], [10, "10 s"], [60, "1 min"]].forEach(([v, t]) => { el("line", {x1: lx(v), x2: lx(v), y1: m.t, y2: H - m.b, stroke: css("--rule")}, svg); label(svg, lx(v), H - m.b + 18, t, {"text-anchor": "middle"}); });
+  label(svg, (m.l + W - m.r) / 2, H - 6, "median latency per decision, batch size 1 (log scale)", {"text-anchor": "middle"});
+  const pts = Object.entries(E1).filter(([k]) => NAMES[k] && NAMES[k][1] !== "text");
+  const place = T.scatterLabels || {};
+  pts.forEach(([k, d]) => {
+    const [n, g] = NAMES[k]; const cx = lx(d.lat_ms / 1000), cy = y(d.acc);
+    el("circle", {cx, cy, r: 6.5, fill: col(g), stroke: css("--panel"), "stroke-width": 2}, svg);
+    const p = place[k] || [10, 4, "start"];
+    el("text", {x: cx + p[0], y: cy + p[1], "text-anchor": p[2], "font-size": 11.5, fill: css("--ink"), "font-weight": g === "ft" ? 600 : 400}, svg, n);
+    const hit = el("circle", {cx, cy, r: 14, fill: "transparent", tabindex: 0, "aria-label": `${n}: ${pct(d.acc)}, ${fmtLat(d.lat_ms)}`}, svg);
+    hover(box, svg, W, tip, hit, cx, cy, `<b>${n}</b><br>${pct(d.acc)} correct · ${fmtLat(d.lat_ms)}${d.n < 900 ? ` · ${d.n} decisions` : ""}`);
+  });
+}
+function e1table() {
+  const rows = Object.entries(E1).filter(([k]) => NAMES[k]).sort((a, b) => b[1].acc - a[1].acc);
+  let h = `<tr><th>Model · observation</th><th>Correct</th><th>Train families</th><th>Held-out families</th><th>Latency</th><th>Decisions</th></tr>`;
+  rows.forEach(([k, d]) => { const [n, g] = NAMES[k]; h += `<tr${g === "ft" ? ' class="hl"' : ""}><td>${n}${g === "text" ? '<span class="tag">privileged text</span>' : ""}</td><td>${pct(d.acc)}</td><td>${pct(d.train_fam)}</td><td>${pct(d.heldout_fam)}</td><td>${fmtLat(d.lat_ms)}</td><td>${d.n}</td></tr>`; });
+  document.getElementById("e1table").innerHTML = h;
+}
+function dumbbell() {
+  const pairs = T.dumbbell; if (!pairs) return;
+  const box = document.getElementById("dumbbell"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, row = 30, m = {l: 150, r: 60, t: 10, b: 34}, H = m.t + m.b + row * pairs.length;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Per-family accuracy before and after fine-tuning"}, box);
+  const x = v => m.l + (v - 0.2) / 0.8 * (W - m.l - m.r);
+  [0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => { el("line", {x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, stroke: css("--rule")}, svg); label(svg, x(v), H - m.b + 18, pct0(v), {"text-anchor": "middle"}); });
+  pairs.forEach(([f, a, b, held], i) => {
+    const cy = m.t + row * i + row / 2;
+    label(svg, m.l - 10, cy + 4, f + (held ? " ✕" : ""), {"text-anchor": "end", fill: css("--ink"), "font-weight": f === "all decisions" ? 600 : 400});
+    el("line", {x1: x(a), x2: x(b), y1: cy, y2: cy, stroke: css("--rule"), "stroke-width": 3}, svg);
+    el("circle", {cx: x(a), cy, r: 5.5, fill: css("--neutral")}, svg);
+    el("circle", {cx: x(b), cy, r: 6.5, fill: css("--ref"), stroke: css("--panel"), "stroke-width": 2}, svg);
+    label(svg, x(Math.max(a, b)) + 12, cy + 4, pct0(b), {fill: css("--ink")});
+    const hit = el("rect", {x: m.l, y: cy - row / 2, width: W - m.l - m.r, height: row, fill: "transparent", tabindex: 0, "aria-label": `${f}: ${pct(a)} to ${pct(b)}`}, svg);
+    hover(box, svg, W, tip, hit, x(b), cy, `<b>${f}</b>${held ? " (held out)" : ""}<br>${pct(a)} → ${pct(b)}`);
+  });
+}
+function groupedBars(id, groups, aria) {
+  const box = document.getElementById(id); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, H = 350, m = {l: 44, r: 12, t: 34, b: 64};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria}, box);
+  const y = v => m.t + (1 - v) * (H - m.t - m.b);
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => { el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css("--rule")}, svg); label(svg, m.l - 6, y(v) + 4, pct0(v), {"text-anchor": "end"}); });
+  const gw = (W - m.l - m.r) / groups.length, bw = Math.min(26, gw / 3.2);
+  groups.forEach((g, i) => {
+    const cx = m.l + gw * i + gw / 2;
+    g.vals.forEach((v, j) => {
+      if (!v) return;
+      const bx = cx + (j === 0 ? -bw - 2 : 2), c = col(g.g);
+      el("rect", {x: bx, y: y(v.p), width: bw, height: Math.max(0, y(0) - y(v.p)), rx: 3, fill: c, "fill-opacity": j === 0 ? 0.45 : 1}, svg);
+      if (v.ci) { const ex = bx + bw / 2; el("line", {x1: ex, x2: ex, y1: y(v.ci[0]), y2: y(v.ci[1]), stroke: css("--ink-2"), "stroke-width": 1.2}, svg); }
+      label(svg, bx + bw / 2, y(v.p) - (v.ci ? Math.max(6, y(v.p) - y(v.ci[1]) + 4) : 5), pct0(v.p), {"text-anchor": "middle", fill: css("--ink"), "font-size": 10.5});
+      const hit = el("rect", {x: bx - 2, y: m.t, width: bw + 4, height: y(0) - m.t, fill: "transparent", tabindex: 0, "aria-label": `${g.n} ${v.lab}: ${pct(v.p)}`}, svg);
+      hover(box, svg, W, tip, hit, bx + bw / 2, y(v.p), `<b>${g.n}</b> · ${v.lab}<br>${pct(v.p)}${v.extra ? "<br>" + v.extra : ""}`);
+    });
+    g.n.split("\n").forEach((ln, k) => label(svg, cx, H - m.b + 18 + 13 * k, ln, {"text-anchor": "middle", fill: css("--ink-2"), "font-size": 10.5}));
+  });
+}
+function bars() {
+  const order = T.e2order;
+  const groups = order.filter(([k]) => E2[k + "_static"] || E2[k + "_dynamic"]).map(([k, n, g]) => ({n, g, vals: ["static", "dynamic"].map(c => {
+    const d = E2[k + "_" + c]; if (!d) return null;
+    return {p: d.success, ci: d.ci, lab: c + " world", extra: `${d.n} episodes · thinking ${d.think_s < 1 ? d.think_s.toFixed(1) : Math.round(d.think_s)} s per episode${d.disturbances != null && c === "dynamic" ? ` · ${d.disturbances.toFixed(1)} disturbances` : ""}`};
+  })}));
+  groupedBars("bars", groups, "Task success in static and dynamic worlds");
+}
+function pivot() {
+  const order = T.pivotorder;
+  const groups = order.filter(([k]) => PV[k + "_r1"] || PV[k + "_r3"]).map(([k, n, g]) => ({n, g, vals: ["r1", "r3"].map(r => {
+    const d = PV[k + "_" + r]; if (!d) return null;
+    return {p: d.success, ci: d.ci, lab: r === "r1" ? "1 round" : "3 rounds", extra: `${d.n} scenes · ${d.lat_s < 1 ? Math.round(d.lat_s * 1000) + " ms" : d.lat_s.toFixed(1) + " s"} per scene`};
+  })}));
+  groupedBars("pivot", groups, "Placement success choosing among drawn candidates");
+}
+function cascade() {
+  const c = D.cascade; if (!c) { document.getElementById("cascadesec").hidden = true; return; }
+  let h = `<tr><th>Escalate when top probability below</th><th>Escalated</th><th>Correct</th><th>Mean latency</th></tr>`;
+  c.forEach(r => { h += `<tr${T.cascadeHl === r.tau ? ' class="hl"' : ""}><td>${r.tau > 1 ? "always" : r.tau === 0 ? "never (decision model alone)" : r.tau.toFixed(2)}</td><td>${pct0(r.escalated)}</td><td>${pct(r.acc)}</td><td>${fmtLat(r.mean_latency_s * 1000)}</td></tr>`; });
+  document.getElementById("cascadetable").innerHTML = h;
+}
+function render() {
+  fill("verdict", T.verdict); keys(); fill("vidcap", T.vidcap); fill("gridcap", T.gridcap);
+  ["f1text", "f2text", "f3text", "f4text", "f5text", "rq1", "rq2", "rq3", "rq4", "dumbcap", "barscap", "pivotcap"].forEach(k => fill(k, T[k] || ""));
+  document.getElementById("method").innerHTML = T.method.map(x => `<li>${x}</li>`).join("");
+  scatter(); e1table(); dumbbell(); bars(); pivot(); cascade();
+}
+render();
+const mq = matchMedia("(prefers-color-scheme: dark)");
+const redraw = () => { scatter(); dumbbell(); bars(); pivot(); };
+mq.addEventListener("change", redraw);
+new MutationObserver(redraw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+</script>

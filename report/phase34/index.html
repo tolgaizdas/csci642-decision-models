@@ -1,0 +1,323 @@
+<title>Decision Models Phases 3–4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same lab-notebook column as the phase 2 SkillTable-3D page (~68ch prose, full-width figure panels);
+   scorecard of pre-registered criteria first, then one section per experiment, then what was not run. */
+:root {
+  --bg: #f4f6f7; --panel: #ffffff; --ink: #14202a; --ink-2: #4a5964; --ink-3: #74838d; --rule: #d8dfe3;
+  --accent: #1d5f8c; --dm: #2a78d6; --gen: #eb6834; --ref: #1baf7a; --neutral: #9aa6ae; --hl: #e8f0f7;
+  --pass: #1b8a5e; --fail: #c2412d; --tie: #a0700f; --cell: #2a78d6;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+    --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38;
+    --pass: #3cb882; --fail: #e8705c; --tie: #d6a13a; --cell: #5b9ee8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+  --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38;
+  --pass: #3cb882; --fail: #e8705c; --tie: #d6a13a; --cell: #5b9ee8; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px; }
+.prose { max-width: 68ch; display: flex; flex-direction: column; gap: 12px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section, header { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.12rem; color: var(--ink-2); max-width: 64ch; }
+.meta { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+code { font-family: var(--f-mono); font-size: 0.86em; }
+.keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.key { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.key b { font-family: var(--f-display); font-size: 1.8rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.key span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figcaption { font-size: 0.86rem; color: var(--ink-2); }
+figcaption b { color: var(--ink); font-weight: 600; }
+video, figure img { width: 100%; max-width: 100%; height: auto; border-radius: 4px; display: block; background: var(--rule); }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.chart svg text { font-family: var(--f-body); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+tr.hl td { background: var(--hl); font-weight: 600; }
+td.wrap { white-space: normal; min-width: 220px; text-align: left; }
+.sc td { vertical-align: top; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.pass { color: var(--pass); } .pill.fail { color: var(--fail); } .pill.tie { color: var(--tie); } .pill.nr { color: var(--ink-3); }
+.pill::before { font-weight: 600; }
+.pill.pass::before { content: "✓"; } .pill.fail::before { content: "✗"; } .pill.tie::before { content: "≈"; } .pill.nr::before { content: "–"; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 680px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.cov td { padding: 5px 4px; text-align: center; font-size: 0.8rem; }
+.cov td:first-child { text-align: left; padding-right: 10px; }
+.cov td.c { min-width: 30px; border-radius: 3px; border: 2px solid var(--panel); }
+.cov td.n { color: var(--ink-3); text-align: right; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.note { font-size: 0.86rem; color: var(--ink-2); }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">CSCI 642 · Open-weight decision models in robotics · Phases 3–4</div>
+    <h1>Closing the loop, and asking the model what happened</h1>
+    <p class="lede">Phase 3 swapped the scripted arm for a learned controller and tried DAgger on the high-level picker. Phase 4 tested one idea: ask the decision model to choose among mutually exclusive outcomes instead of asking a yes/no question, and use that as a reward or a data filter.</p>
+    <div class="meta"><span>Tolga Izdas · Jerry Li · Maksim Siniukov</span><span>Run 2026-11-11 → 11-12</span><span>~66 Colab units (A100) + Mac CPU</span></div>
+  </header>
+
+  <section>
+    <div class="keyrow">
+      <div class="key"><b>.611</b><span>Full learned stack (Elephant-1 + BC controller), both worlds. Scripted arm: .708 / .688.</span></div>
+      <div class="key"><b>.865</b><span>Zero-shot Elephant-1 success AUC on RoboRewardBench. Purpose-trained RoboReward-8B: .867.</span></div>
+      <div class="key"><b>.86 vs .64</b><span>LIBERO success-detection AUC, contrastive question vs yes/no.</span></div>
+      <div class="key"><b>65%</b><span>Of the oracle filter's gain recovered by the contrastive filter at a low threshold (exploratory, 3 seeds).</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Scorecard</div>
+    <h2>Pre-registered criteria</h2>
+    <p class="prose">Criteria were written before the runs (<code>PLAN_phase4.md</code>, phase 3 plan). Two pass as written but sit inside their confidence intervals, so the column on the right says what they actually show.</p>
+    <div class="tablewrap">
+      <table class="sc">
+        <thead><tr><th>Criterion</th><th>Verdict</th><th style="text-align:left">Numbers</th><th style="text-align:left">Reading</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap"><b>C</b> · DAgger beats an equal-steps control by ≥ 5 pts in one world</td><td><span class="pill pass">pass</span></td><td class="wrap">static .847 vs .785; dynamic .792 vs .792</td><td class="wrap">Confidence intervals overlap. Weak evidence.</td></tr>
+          <tr><td class="wrap"><b>D</b> · Full learned stack within 10 pts of the scripted arm</td><td><span class="pill pass">pass</span></td><td class="wrap">.611 vs .708 static (−9.7); .611 vs .688 dynamic (−7.7)</td><td class="wrap">Just inside the margin with the BC controller. The PPO controller misses (.521 static).</td></tr>
+          <tr><td class="wrap"><b>E4.1</b> · Contrastive judge: false positives at 90% recall ≤ yes/no, AUC within .01</td><td><span class="pill tie">tie</span></td><td class="wrap">FP .108 vs .110; AUC .965 vs .970</td><td class="wrap">Passes as written, but it's a tie on SkillTable.</td></tr>
+          <tr><td class="wrap"><b>E4.2</b> · PPO with contrastive reward beats yes/no reward by ≥ 3 pts</td><td><span class="pill nr">not run</span></td><td class="wrap">—</td><td class="wrap">Skipped to save Colab units. Given the E4.1 tie, it would likely have tied too.</td></tr>
+          <tr><td class="wrap"><b>E4.3</b> · Best judge filter closes ≥ 50% of the no-filter → oracle gap; contrastive less contaminated</td><td><span class="pill fail">fail</span></td><td class="wrap">Gap closed at threshold 0.5: yes/no −21%, contrastive −74%. Contamination .13 vs .19.</td><td class="wrap">Round 1 only. Both judges were worse than no filter at the planned threshold. At 0.1 (exploratory) contrastive closes 65%.</td></tr>
+          <tr><td class="wrap"><b>E4.4</b> · Report RoboRewardBench MAE; contrastive beats rubric on same-video pairs</td><td><span class="pill fail">fail</span></td><td class="wrap">Elephant-1 .905 vs .905; OneJev-4B .825 vs .879</td><td class="wrap">MAE reported (.904). Contrastive ranking ties or loses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Phase 3 · Simulation video</div>
+    <h2>Every decision and every motion learned</h2>
+    <figure>
+      <video controls muted loop playsinline preload="metadata" poster="stack_poster.jpg" src="stack_grid.mp4"></video>
+      <figcaption><b>Elephant-1 picks each step; a BC controller trained on 100 demos moves the arm.</b> Dynamic world, five episodes replayed from logged traces. Top row: stack order, region and count tasks, all succeed. Bottom row: color match and shape sort, both end as failures after 21 and 32 steps.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Phase 3 · Closed loop</div>
+    <h2>DAgger helps a little; the learned arm costs about ten points</h2>
+    <div class="prose">
+      <p>Each point is 144 episodes with a 95% Wilson interval. “More training” trains on the original data for as many steps as DAgger did, so the DAgger effect is the gap between those two rows, not the gap from the base model.</p>
+    </div>
+    <figure>
+      <div class="chart" id="hlchart"></div>
+      <div class="legend"><span><i style="background:var(--dm)"></i>Static world</span><span><i style="background:var(--gen)"></i>Dynamic world (objects move mid-episode)</span></div>
+      <figcaption>Most of the DAgger gain comes from extra training steps: base → more training is +7.7 static and +10.4 dynamic; DAgger adds +6.2 static and nothing dynamic on top. The PPO controller's dynamic run was stopped when the budget was cut.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Phase 4 · E4.1 · Judges</div>
+    <h2>Which outcome happened, versus did it happen</h2>
+    <div class="prose">
+      <p>The yes/no judge asks “Is the red block on the blue tray?”. The contrastive judge lists every place the object could have ended up and reads the probability of the commanded one. On 800 SkillTable end states the two tie. Reversing the option order changes nothing, so the contrastive judge isn't relying on option position.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Judge</th><th>Question</th><th>AUC</th><th>FP @ 90% recall</th><th>FP @ 0.5</th><th>FN @ 0.5</th></tr></thead>
+        <tbody id="judgetab"></tbody>
+      </table>
+    </div>
+    <p class="note">Elephant-1 = Qwen3.5-9B base. “Fine-tuned” is the phase 2 Elephant-1 LoRA. With the fine-tuned judge the contrastive question has slightly fewer false positives at the 0.5 threshold (.016 vs .022), but both are already near ceiling.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Phase 4 · E4.3 · LIBERO-Object self-training</div>
+    <h2>The judges ranked well but filtered badly</h2>
+    <div class="prose">
+      <p>A BC policy trained on 5 demos per task collects 300 noisy episodes (25% succeed). A filter keeps some of them and the policy is retrained with the kept episodes added. On LIBERO the contrastive judge ranks episodes much better than yes/no (AUC .86 vs .64). At the planned 0.5 threshold, both filters still made the policy worse than keeping everything.</p>
+    </div>
+    <figure>
+      <div class="chart" id="libchart"></div>
+      <div class="legend"><span><i style="background:var(--neutral)"></i>Reference</span><span><i style="background:var(--gen)"></i>Yes/no filter</span><span><i style="background:var(--dm)"></i>Contrastive filter</span><span><i style="background:var(--ref)"></i>Oracle filter</span></div>
+      <figcaption><b>Success on 500 evaluation episodes after one round, three BC training seeds.</b> Small dots are seeds and the bar is their mean. The label at right shows episodes kept / how many of those failed. Seed-to-seed spread is about ±4 points, so only differences larger than ~8 points mean much.</figcaption>
+    </figure>
+
+    <div class="two">
+      <figure>
+        <img src="libero_hidden.jpg" alt="LIBERO agentview: robot arm, milk carton, dressing bottle, two small boxes, a tomato can and a wicker basket. The alphabet soup can is inside the basket with only a dark rim showing." width="448" height="448">
+        <figcaption><b>A real success both judges rejected.</b> The alphabet soup can is in the basket, but from this camera only its rim shows. Elephant-1 put 97% on “the basket is empty”. Most missed successes look like this.</figcaption>
+      </figure>
+      <figure>
+        <div class="tablewrap"><table class="cov" id="covtab"></table></div>
+        <figcaption><b>Why the filters lost: task coverage.</b> True successes kept per task (0–9). The oracle keeps successes from all ten tasks; at 0.5 both judges keep almost only tasks 2, 7 and 9. Retraining on three tasks hurts the other seven. Thirty random true successes (<code>oracle30</code>) do as well as all 75, so the number kept matters less than how many tasks they come from.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Bad episodes accepted by every filter were near-misses with nothing in the basket, never the wrong object. Rounds 2–3 with the judge filters were not run. With no filter, rounds 2–3 keep falling (.546 → .482 → .468), while the oracle keeps rising (.63 → .76 → .83).</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Phase 4 · E4.4 · RoboRewardBench</div>
+    <h2>Zero-shot, Elephant-1 detects success as well as a trained reward model</h2>
+    <div class="prose">
+      <p>2,831 real-robot episodes scored 1–5 by humans. Our run of RoboReward-8B with its official video input reproduces the paper (MAE .615 vs .665 reported). With 8 still frames instead, the same model drops to 1.198, so the input format matters more than the model. Elephant-1 sees an 8-frame grid plus the last frame and was never trained on this data.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Model</th><th>Input</th><th>MAE ↓</th><th>MAE, expected ↓</th><th>OXE MAE</th><th>RoboArena MAE</th><th>Success AUC</th><th>Pair acc.</th></tr></thead>
+        <tbody id="rrtab"></tbody>
+      </table>
+    </div>
+    <p class="note">“Expected” uses the probability-weighted score instead of the top choice. RoboReward is trained on OXE-style data, which explains its large lead there; on RoboArena with expected scores Elephant-1 is slightly ahead (.928 vs .962). The Qwen3-VL-8B video rerun stopped at 386 episodes and is left out. Contrastive ranking (choose which instruction this video completes) tied the rubric for Elephant-1 and lost for OneJev-4B.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Scope</div>
+    <h2>Not run, and why</h2>
+    <ul class="prose">
+      <li><b>E4.2 PPO with contrastive vs yes/no reward</b> (12 runs). Skipped after the A100 used more units than planned. With the judges tied on SkillTable, a 1–2 seed comparison would very likely tie as well.</li>
+      <li><b>LIBERO rounds 2–3 with judge filters.</b> Only the oracle and no-filter lineages reached round 3.</li>
+      <li><b>Full-stack PPO controller, dynamic world.</b> Stopped mid-run.</li>
+      <li><b>Qwen3-VL-8B with video input</b> on the full benchmark.</li>
+    </ul>
+    <p class="note">Code: <code>dmrobot3d/libero_bc.py</code>, <code>libero_judge.py</code>, <code>roboreward_eval.py</code>, <code>ll_rl.py --reward cor</code>. Data: <code>colab_results/run_p4/data_p4.json</code>. The LIBERO seed repeats and all LIBERO evaluation outside Colab ran on a Mac; the same policy scores within 0.6 points on Mac and Colab.</p>
+  </section>
+</main>
+
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+
+// Phase 3 closed loop: [label, static [p, lo, hi], dynamic [p, lo, hi]]
+const HL = [
+  ["Elephant-1 + scripted arm", [.708, .629, .776], [.688, .608, .758]],
+  ["  + more training (control)", [.785, .711, .844], [.792, .718, .850]],
+  ["  + DAgger", [.847, .780, .897], [.792, .718, .850]],
+  ["Elephant-1 + BC controller", [.611, .530, .687], [.611, .530, .687]],
+  ["Elephant-1 + PPO controller", [.521, .440, .601], null],
+];
+function hlChart() {
+  const host = document.getElementById("hlchart"); host.innerHTML = "";
+  const W = 760, rowH = 40, top = 14, left = 210, right = 24, H = top + HL.length * rowH + 34;
+  const x0 = .4, x1 = .95, X = v => left + (v - x0) / (x1 - x0) * (W - left - right);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Closed-loop success with 95% intervals" }, host);
+  for (let v = .4; v <= .951; v += .1) {
+    el("line", { x1: X(v), x2: X(v), y1: top - 4, y2: top + HL.length * rowH, stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: H - 12, "text-anchor": "middle", "font-size": 12, fill: css("--ink-3") }, svg, v.toFixed(1));
+  }
+  el("line", { x1: left - 200, x2: W - right, y1: top + 3 * rowH - 2, y2: top + 3 * rowH - 2, stroke: css("--rule"), "stroke-dasharray": "3 3" }, svg);
+  HL.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2;
+    el("text", { x: 4, y: y + 4, "font-size": 13, fill: css("--ink"), "xml:space": "preserve" }, svg, r[0]);
+    [[r[1], "--dm", -6], [r[2], "--gen", 6]].forEach(([d, c, dy]) => {
+      if (!d) return;
+      const g = el("g", {}, svg);
+      el("title", {}, g, `${r[0].trim()} · ${c === "--dm" ? "static" : "dynamic"}: ${d[0].toFixed(3)} (95% CI ${d[1].toFixed(3)}–${d[2].toFixed(3)})`);
+      el("line", { x1: X(d[1]), x2: X(d[2]), y1: y + dy, y2: y + dy, stroke: css(c), "stroke-width": 2, "stroke-linecap": "round", opacity: .55 }, g);
+      el("circle", { cx: X(d[0]), cy: y + dy, r: 5, fill: css(c), stroke: css("--panel"), "stroke-width": 2 }, g);
+    });
+    const lab = [r[1], r[2]].map(d => d ? d[0].toFixed(3).slice(1) : "—").join(" / ");
+    el("text", { x: W - right, y: y - 12, "text-anchor": "end", "font-size": 11, fill: css("--ink-3") }, svg, lab);
+  });
+}
+
+// E4.3 LIBERO, three seeds each
+const LIB = [
+  ["5 demos only (no retrain)", "--neutral", [.488, .424, .418], ""],
+  ["Keep everything", "--neutral", [.546, .476, .436], "300 / 225"],
+  ["Yes/no, threshold 0.5", "--gen", [.458, .484, .428], "26 / 5"],
+  ["Contrastive, threshold 0.5", "--dm", [.420, .374, .352], "30 / 4"],
+  ["Yes/no, threshold 0.1 *", "--gen", [.478, .458, .554], "40 / 14"],
+  ["Contrastive, threshold 0.1 *", "--dm", [.600, .576, .556], "49 / 8"],
+  ["Oracle, 30 random successes *", "--ref", [.672, .582, .608], "30 / 0"],
+  ["Oracle, all successes", "--ref", [.636, .652, .592], "75 / 0"],
+];
+function libChart() {
+  const host = document.getElementById("libchart"); host.innerHTML = "";
+  const W = 760, rowH = 32, top = 10, left = 230, right = 90, H = top + LIB.length * rowH + 40;
+  const x0 = .3, x1 = .7, X = v => left + (v - x0) / (x1 - x0) * (W - left - right);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "LIBERO success after one round of filtered retraining" }, host);
+  for (let v = .3; v <= .701; v += .1) {
+    el("line", { x1: X(v), x2: X(v), y1: top - 4, y2: top + LIB.length * rowH, stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: top + LIB.length * rowH + 18, "text-anchor": "middle", "font-size": 12, fill: css("--ink-3") }, svg, v.toFixed(1));
+  }
+  const allMean = LIB[1][2].reduce((a, b) => a + b) / 3;
+  el("line", { x1: X(allMean), x2: X(allMean), y1: top - 4, y2: top + LIB.length * rowH, stroke: css("--ink-3"), "stroke-width": 1, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(allMean) + 4, y: H - 4, "font-size": 11, fill: css("--ink-3") }, svg, "keep-everything mean");
+  LIB.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2, m = r[2].reduce((a, b) => a + b) / 3, c = css(r[1]);
+    el("text", { x: 4, y: y + 4, "font-size": 13, fill: css("--ink") }, svg, r[0]);
+    const g = el("g", {}, svg);
+    el("title", {}, g, `${r[0]}: seeds ${r[2].map(v => v.toFixed(3)).join(", ")}; mean ${m.toFixed(3)}${r[3] ? "; kept / bad " + r[3] : ""}`);
+    el("rect", { x: X(Math.min(...r[2])) - 6, y: y - 11, width: X(Math.max(...r[2])) - X(Math.min(...r[2])) + 12, height: 22, fill: "transparent" }, g);
+    r[2].forEach(v => el("circle", { cx: X(v), cy: y, r: 4, fill: c, opacity: .5 }, g));
+    el("line", { x1: X(m), x2: X(m), y1: y - 9, y2: y + 9, stroke: c, "stroke-width": 3, "stroke-linecap": "round" }, g);
+    el("text", { x: X(.7) + 10, y: y + 4, "font-size": 12, fill: css("--ink-2") }, svg, `${m.toFixed(3).slice(1)}`);
+    el("text", { x: W - 4, y: y + 4, "text-anchor": "end", "font-size": 11, fill: css("--ink-3") }, svg, r[3]);
+  });
+  el("text", { x: 4, y: H - 4, "font-size": 11, fill: css("--ink-3") }, svg, "* exploratory, not pre-registered");
+}
+
+const COV = [
+  ["Oracle", [7, 7, 12, 3, 2, 7, 3, 15, 9, 10], 0],
+  ["Oracle30", [1, 4, 5, 1, 1, 4, 1, 7, 2, 4], 0],
+  ["Yes/no 0.5", [0, 0, 0, 0, 0, 0, 0, 12, 1, 8], 5],
+  ["Contr. 0.5", [0, 0, 9, 0, 0, 0, 0, 12, 0, 5], 4],
+  ["Yes/no 0.1", [0, 0, 0, 0, 1, 0, 2, 12, 1, 10], 14],
+  ["Contr. 0.1", [0, 0, 12, 1, 1, 2, 2, 12, 1, 10], 8],
+];
+function covTable() {
+  const t = document.getElementById("covtab"), cell = css("--cell");
+  let h = "<thead><tr><th>Filter</th>" + [...Array(10).keys()].map(i => `<th style="text-align:center">${i}</th>`).join("") + "<th>tasks</th></tr></thead><tbody>";
+  COV.forEach(([n, g]) => {
+    h += `<tr><td>${n}</td>` + g.map(v => `<td class="c" title="${n}, task: ${v} successes kept" style="background:${v ? `color-mix(in srgb, var(--cell) ${Math.round(18 + 82 * Math.min(v, 15) / 15)}%, var(--panel))` : "transparent"};color:${v > 8 ? "var(--panel)" : "var(--ink-2)"}">${v || "·"}</td>`).join("") + `<td class="n">${g.filter(v => v).length}</td></tr>`;
+  });
+  t.innerHTML = h + "</tbody>";
+}
+
+const J = [
+  ["Elephant-1", "yes/no", .970, .110, .078, .141],
+  ["Elephant-1", "contrastive", .965, .108, .076, .178],
+  ["Elephant-1", "contrastive, reversed", .964, .114, .074, .169],
+  ["Elephant-1 fine-tuned", "yes/no", .996, .004, .022, .028],
+  ["Elephant-1 fine-tuned", "contrastive", .997, .004, .016, .042],
+  ["OneJev-4B", "yes/no", .933, .231, .177, .158],
+  ["OneJev-4B", "contrastive", .894, .336, .159, .319],
+];
+document.getElementById("judgetab").innerHTML = J.map(r => `<tr${r[1] === "contrastive" && r[0] === "Elephant-1" ? ' class="hl"' : ""}><td>${r[0]}</td><td style="text-align:left">${r[1]}</td>${r.slice(2).map(v => `<td>${v.toFixed(3).slice(1)}</td>`).join("")}</tr>`).join("");
+
+const RR = [
+  ["RoboReward-8B", "video, 2 fps", .615, .598, .393, 1.021, .867, .954, true],
+  ["RoboReward-4B", "video, 2 fps", .678, .647, .417, 1.156, .852, .931],
+  ["Elephant-1 (zero-shot)", "8-frame grid + last", .904, .798, .777, 1.135, .865, .890, true],
+  ["Qwen3-VL-8B", "8 frames", .953, .935, .926, 1.002, .752, .775],
+  ["OneJev-4B (zero-shot)", "8-frame grid + last", 1.155, .963, 1.072, 1.309, .834, .842],
+  ["RoboReward-8B", "8 frames", 1.198, 1.179, 1.052, 1.466, .742, .858],
+];
+const f3 = v => v < 1 ? v.toFixed(3).slice(1) : v.toFixed(3);
+document.getElementById("rrtab").innerHTML = RR.map(r => `<tr${r[8] ? ' class="hl"' : ""}><td>${r[0]}</td><td style="text-align:left">${r[1]}</td>${r.slice(2, 8).map(f3).map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+
+function draw() { hlChart(); libChart(); }
+covTable(); draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

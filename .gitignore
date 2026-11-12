@@ -1,0 +1,12 @@
+# Large or regenerable artifacts (results live in Colab downloads, datasets are re-downloaded by the setup scripts)
+colab_results/
+data_ext/
+dmrobot/data/
+dmrobot3d/assets/
+dmrobot3d/data3d/
+*.npz
+*.hdf5
+*.pt
+*.safetensors
+*.tgz
+*.zip

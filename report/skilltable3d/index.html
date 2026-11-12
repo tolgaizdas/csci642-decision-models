@@ -1,0 +1,305 @@
+<title>SkillTable-3D Decision Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the same lab-notebook column as the 2D SkillTable report (~68ch), with full-width figure panels and the
+   comparison video near the top; verdict first, then five findings, then method and caveats. */
+:root {
+  --bg: #f4f6f7; --panel: #ffffff; --ink: #14202a; --ink-2: #4a5964; --ink-3: #74838d; --rule: #d8dfe3;
+  --accent: #1d5f8c; --dm: #2a78d6; --gen: #eb6834; --ref: #1baf7a; --neutral: #9aa6ae; --hl: #e8f0f7;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+    --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+  --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 62ch; }
+.meta { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+code { font-family: var(--f-mono); font-size: 0.86em; }
+.verdict { border-left: 3px solid var(--dm); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 10px; }
+.verdict p { font-size: 1.06rem; max-width: 68ch; }
+.keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.key { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.key b { font-family: var(--f-display); font-size: 1.85rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.key span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figcaption { font-size: 0.86rem; color: var(--ink-2); }
+figcaption b { color: var(--ink); font-weight: 600; }
+video, figure img { width: 100%; max-width: 100%; height: auto; border-radius: 4px; display: block; background: var(--rule); }
+.chart { width: 100%; overflow-x: auto; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 540px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.bar { border-radius: 2px; width: 14px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+tr.hl td { background: var(--hl); font-weight: 600; }
+td .tag { font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-3); margin-left: 6px; font-weight: 400; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card p, .card li { font-size: 0.92rem; color: var(--ink-2); }
+.answer { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dm); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.45; padding: 6px 9px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -115%); opacity: 0; transition: opacity .12s; font-variant-numeric: tabular-nums; z-index: 2; }
+.tip.on { opacity: 1; }
+svg text { font-family: var(--f-mono); }
+svg [tabindex]:focus { outline: none; }
+svg [tabindex]:focus-visible { outline: 2px solid var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">CSCI 642 Robot Learning · term project · phase 2: 3D and camera input</div>
+    <h1>SkillTable-3D Decision Study</h1>
+    <p class="lede">A simulated Franka Panda sorts and stacks objects on a table from camera images. Can a multimodal decision model choose its next action fast enough and well enough, and where else in the pipeline does it help?</p>
+    <div class="meta"><span>Tolga Izdas · Jerry Li · Maksim Siniukov</span><span>Experiments 11 Nov 2026</span><span>MuJoCo 4 · 1× A100 40 GB on Colab · open-weight models only</span></div>
+  </header>
+
+  <section>
+    <div class="verdict" id="verdict"></div>
+    <div class="keyrow" id="keys"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Simulation video</div>
+    <h2>Same task, same disturbances, two policies</h2>
+    <figure>
+      <video id="vid" controls muted loop playsinline preload="metadata" poster="video_poster.png" src="elephant_vs_think_dynamic.mp4"></video>
+      <figcaption id="vidcap"></figcaption>
+    </figure>
+    <figure>
+      <video id="grid" controls muted loop playsinline preload="metadata" poster="grid_poster.png" src="elephant_dynamic_grid.mp4"></video>
+      <figcaption id="gridcap"></figcaption>
+    </figure>
+    <div class="two">
+      <figure><img src="obs_example.png" alt="Top-down camera image with numbered objects and lettered trays"><figcaption><b>What the policy sees.</b> A 512×384 top-down camera image. White numbers mark objects and dark squares mark trays (set-of-mark labels); the text names no colors, shapes or positions.</figcaption></figure>
+      <figure><img src="pivot_example.png" alt="Camera image with lettered candidate placement spots"><figcaption><b>Choosing among generated actions.</b> Candidate spots for putting the held object down, drawn as lettered cyan markers. The model picks a letter; the next round resamples around its picks.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 1 · single decisions from pixels</div>
+    <h2>Accuracy against latency</h2>
+    <p class="prose" id="f1text"></p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--dm)"></i>Decision models (one forward pass)</span><span><i style="background:var(--gen)"></i>Generative VLMs (Qwen3.5)</span><span><i style="background:var(--ref)"></i>Fine-tuned on simulator labels</span></div>
+      <div class="chart" id="scatter"></div>
+      <figcaption><b>Up and to the left is better.</b> Image observations only; the latency axis is logarithmic. Hover or focus a point for its values.</figcaption>
+    </figure>
+    <div class="tablewrap"><table id="e1table"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 2 · adaptation with free labels</div>
+    <h2>Ten minutes of fine-tuning closes the perception gap</h2>
+    <p class="prose" id="f2text"></p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--neutral)"></i>Off the shelf</span><span><i style="background:var(--ref)"></i>Fine-tuned</span></div>
+      <div class="chart" id="dumbbell"></div>
+      <figcaption id="dumbcap"></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 3 · closed loop with a physical arm</div>
+    <h2>Static and changing worlds</h2>
+    <p class="prose" id="f3text"></p>
+    <figure>
+      <div class="legend"><span><i class="bar" style="background:var(--ink-3);opacity:.45"></i>Static world</span><span><i class="bar" style="background:var(--ink-3)"></i>Dynamic world</span><span><i style="background:var(--dm)"></i>Decision model</span><span><i style="background:var(--gen)"></i>Generative VLM</span></div>
+      <div class="chart" id="bars"></div>
+      <figcaption id="barscap"></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 4 · choosing among generated actions</div>
+    <h2>Picking the best placement from drawn candidates</h2>
+    <p class="prose" id="f4text"></p>
+    <figure>
+      <div class="legend"><span><i class="bar" style="background:var(--ink-3);opacity:.45"></i>1 round (10 candidates)</span><span><i class="bar" style="background:var(--ink-3)"></i>3 refinement rounds</span></div>
+      <div class="chart" id="pivot"></div>
+      <figcaption id="pivotcap"></figcaption>
+    </figure>
+  </section>
+
+  <section id="cascadesec">
+    <div class="eyebrow">Finding 5 · System 1 and System 2</div>
+    <h2>Escalating only the uncertain decisions</h2>
+    <p class="prose" id="f5text"></p>
+    <div class="tablewrap"><table id="cascadetable"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">How this maps to the proposal</div>
+    <div class="two">
+      <div class="card"><div class="answer">RQ1 · decision models as policies</div><p id="rq1"></p></div>
+      <div class="card"><div class="answer">RQ2 · System 1 / System 2</div><p id="rq2"></p></div>
+      <div class="card"><div class="answer">RQ3 · adapting open weights</div><p id="rq3"></p></div>
+      <div class="card"><div class="answer">Beyond action choice</div><p id="rq4"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Method and caveats</div>
+    <h2>What was run</h2>
+    <ul class="prose" id="method"></ul>
+  </section>
+</main>
+
+<script>
+const D = {"e1": {"elephant_img": {"n": 923, "acc": 0.676056338028169, "lat_ms": 81.84359500000937, "tok": 0.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.6685714285714286, "heldout_fam": 0.6995515695067265, "by_family": {"attribute": 0.7043478260869566, "color_match": 0.4482758620689655, "count": 0.7857142857142857, "negation": 0.8, "proximity": 0.5825242718446602, "region": 0.7521367521367521, "shape_sort": 0.5916666666666667, "stack_order": 0.7333333333333333}, "forced": 0.0}, "elephant_txt": {"n": 923, "acc": 0.7984832069339112, "lat_ms": 42.89454799982195, "tok": 0.0, "parse_fail": 0.0, "obs": "text", "train_fam": 0.81, "heldout_fam": 0.7623318385650224, "by_family": {"attribute": 0.9478260869565217, "color_match": 0.7931034482758621, "count": 0.7142857142857143, "negation": 0.9, "proximity": 0.6019417475728155, "region": 0.7350427350427351, "shape_sort": 0.9333333333333333, "stack_order": 0.7333333333333333}, "forced": 0.0}, "elephantft_img": {"n": 923, "acc": 0.8418201516793066, "lat_ms": 82.36395150015596, "tok": 0.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.8514285714285714, "heldout_fam": 0.8116591928251121, "by_family": {"attribute": 0.8434782608695652, "color_match": 0.7327586206896551, "count": 0.9553571428571429, "negation": 0.925, "proximity": 0.6796116504854369, "region": 0.8803418803418803, "shape_sort": 0.7416666666666667, "stack_order": 0.9583333333333334}, "forced": 0.0}, "kev4b_txt": {"n": 923, "acc": 0.7280606717226435, "lat_ms": 29.701619500087872, "tok": 0.0, "parse_fail": 0.0, "obs": "text", "train_fam": 0.76, "heldout_fam": 0.6278026905829597, "by_family": {"attribute": 0.8608695652173913, "color_match": 0.6896551724137931, "count": 0.6339285714285714, "negation": 0.6583333333333333, "proximity": 0.5922330097087378, "region": 0.7521367521367521, "shape_sort": 0.925, "stack_order": 0.6916666666666667}, "forced": 0.0}, "kev4bft_txt": {"n": 923, "acc": 0.8916576381365113, "lat_ms": 29.81849150000926, "tok": 0.0, "parse_fail": 0.0, "obs": "text", "train_fam": 0.95, "heldout_fam": 0.7085201793721974, "by_family": {"attribute": 0.9826086956521739, "color_match": 0.9568965517241379, "count": 0.9642857142857143, "negation": 0.7583333333333333, "proximity": 0.6504854368932039, "region": 0.811965811965812, "shape_sort": 1.0, "stack_order": 0.9833333333333333}, "forced": 0.0}, "onejev08b_img": {"n": 923, "acc": 0.46045503791982667, "lat_ms": 31.855646499934664, "tok": 0.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.4585714285714286, "heldout_fam": 0.4663677130044843, "by_family": {"attribute": 0.5565217391304348, "color_match": 0.29310344827586204, "count": 0.5357142857142857, "negation": 0.525, "proximity": 0.39805825242718446, "region": 0.5555555555555556, "shape_sort": 0.375, "stack_order": 0.44166666666666665}, "forced": 0.0}, "onejev4b_both": {"n": 923, "acc": 0.6868905742145178, "lat_ms": 104.89370149991828, "tok": 0.0, "parse_fail": 0.0, "obs": "both", "train_fam": 0.6928571428571428, "heldout_fam": 0.6681614349775785, "by_family": {"attribute": 0.8, "color_match": 0.5172413793103449, "count": 0.6785714285714286, "negation": 0.775, "proximity": 0.5436893203883495, "region": 0.6837606837606838, "shape_sort": 0.7916666666666666, "stack_order": 0.6833333333333333}, "forced": 0.0}, "onejev4b_img": {"n": 923, "acc": 0.5536294691224268, "lat_ms": 100.84901200002605, "tok": 0.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.5414285714285715, "heldout_fam": 0.5919282511210763, "by_family": {"attribute": 0.6260869565217392, "color_match": 0.22413793103448276, "count": 0.6339285714285714, "negation": 0.675, "proximity": 0.49514563106796117, "region": 0.6324786324786325, "shape_sort": 0.5166666666666667, "stack_order": 0.6166666666666667}, "forced": 0.0}, "onejev4b_txt": {"n": 923, "acc": 0.71397616468039, "lat_ms": 43.06108449986823, "tok": 0.0, "parse_fail": 0.0, "obs": "text", "train_fam": 0.7242857142857143, "heldout_fam": 0.6816143497757847, "by_family": {"attribute": 0.8347826086956521, "color_match": 0.6293103448275862, "count": 0.6696428571428571, "negation": 0.825, "proximity": 0.5145631067961165, "region": 0.6495726495726496, "shape_sort": 0.8416666666666667, "stack_order": 0.7166666666666667}, "forced": 0.0}, "onejev4bft_img": {"n": 923, "acc": 0.819068255687974, "lat_ms": 65.8655124998404, "tok": 0.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.8471428571428572, "heldout_fam": 0.7309417040358744, "by_family": {"attribute": 0.8608695652173913, "color_match": 0.7155172413793104, "count": 0.9553571428571429, "negation": 0.8416666666666667, "proximity": 0.6019417475728155, "region": 0.8717948717948718, "shape_sort": 0.75, "stack_order": 0.9333333333333333}, "forced": 0.0}, "onejev9b_img": {"n": 923, "acc": 0.638136511375948, "lat_ms": 82.11614199990436, "tok": 0.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.6285714285714286, "heldout_fam": 0.6681614349775785, "by_family": {"attribute": 0.7565217391304347, "color_match": 0.4051724137931034, "count": 0.7410714285714286, "negation": 0.75, "proximity": 0.5728155339805825, "region": 0.7350427350427351, "shape_sort": 0.5166666666666667, "stack_order": 0.625}, "forced": 0.0}, "q4_gen_img": {"n": 923, "acc": 0.5200433369447454, "lat_ms": 137.91003899996213, "tok": 2.2340195016251356, "parse_fail": 0.0, "obs": "image", "train_fam": 0.52, "heldout_fam": 0.5201793721973094, "by_family": {"attribute": 0.7391304347826086, "color_match": 0.4051724137931034, "count": 0.48214285714285715, "negation": 0.525, "proximity": 0.5145631067961165, "region": 0.6495726495726496, "shape_sort": 0.35, "stack_order": 0.5}, "forced": 0.0}, "q4_letter_img": {"n": 923, "acc": 0.5211267605633803, "lat_ms": 131.1571589999403, "tok": 1.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.5214285714285715, "heldout_fam": 0.5201793721973094, "by_family": {"attribute": 0.7391304347826086, "color_match": 0.4051724137931034, "count": 0.48214285714285715, "negation": 0.525, "proximity": 0.5145631067961165, "region": 0.6495726495726496, "shape_sort": 0.35833333333333334, "stack_order": 0.5}, "forced": 0.0}, "q4_think_img": {"n": 300, "acc": 0.67, "lat_ms": 32865.32565400012, "tok": 2915.786666666667, "parse_fail": 0.0, "obs": "image", "train_fam": 0.6842105263157895, "heldout_fam": 0.625, "by_family": {"attribute": 0.5789473684210527, "color_match": 0.6842105263157895, "count": 0.7575757575757576, "negation": 0.75, "proximity": 0.46875, "region": 0.717948717948718, "shape_sort": 0.625, "stack_order": 0.75}, "forced": 0.46}, "q9_letter_img": {"n": 923, "acc": 0.6121343445287107, "lat_ms": 133.84355399966807, "tok": 1.0, "parse_fail": 0.0, "obs": "image", "train_fam": 0.6042857142857143, "heldout_fam": 0.6367713004484304, "by_family": {"attribute": 0.6347826086956522, "color_match": 0.3275862068965517, "count": 0.7678571428571429, "negation": 0.75, "proximity": 0.5048543689320388, "region": 0.717948717948718, "shape_sort": 0.525, "stack_order": 0.6583333333333333}, "forced": 0.0}, "q9_think_img": {"n": 300, "acc": 0.71, "lat_ms": 56556.06184099997, "tok": 3078.806666666667, "parse_fail": 0.0, "obs": "image", "train_fam": 0.6973684210526315, "heldout_fam": 0.75, "by_family": {"attribute": 0.6842105263157895, "color_match": 0.6052631578947368, "count": 0.8181818181818182, "negation": 0.875, "proximity": 0.59375, "region": 0.6923076923076923, "shape_sort": 0.625, "stack_order": 0.775}, "forced": 0.44333333333333336}}, "e2": {"elephantft_dynamic": {"n": 48, "success": 0.7083333333333334, "ci": [0.5682047226383246, 0.8175858393813663], "decision_acc": 0.8089415967433702, "think_s": 0.7861910128964004, "sim_s": 28.292166666667793, "steps": 9.229166666666666, "s60": 0.6875, "ended": {"done": 45, "timeout": 0, "step_limit": 3}, "disturbances": 1.3125, "overrides": 0, "by_family": {"attribute": 1.0, "color_match": 0.3333333333333333, "count": 1.0, "negation": 1.0, "proximity": 0.8333333333333334, "region": 1.0, "shape_sort": 0.0, "stack_order": 0.5}}, "elephantft_static": {"n": 48, "success": 0.7291666666666666, "ci": [0.5900276538379887, 0.8343419643836709], "decision_acc": 0.8090916480390163, "think_s": 0.6940709854585899, "sim_s": 23.872916666665727, "steps": 8.125, "s60": 0.7291666666666666, "ended": {"done": 44, "timeout": 0, "step_limit": 4}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 1.0, "color_match": 0.3333333333333333, "count": 1.0, "negation": 0.8333333333333334, "proximity": 0.8333333333333334, "region": 1.0, "shape_sort": 0.0, "stack_order": 0.8333333333333334}}, "onejev4b_dynamic": {"n": 48, "success": 0.125, "ci": [0.05856971750400844, 0.24700727086054822], "decision_acc": 0.5024781927404768, "think_s": 1.1720638155839727, "sim_s": 55.90008333332341, "steps": 17.104166666666668, "s60": 0.125, "ended": {"done": 17, "timeout": 0, "step_limit": 31}, "disturbances": 2.6458333333333335, "overrides": 0, "by_family": {"attribute": 0.16666666666666666, "color_match": 0.0, "count": 0.3333333333333333, "negation": 0.0, "proximity": 0.3333333333333333, "region": 0.0, "shape_sort": 0.0, "stack_order": 0.16666666666666666}}, "onejev4b_static": {"n": 48, "success": 0.22916666666666666, "ci": [0.13307691028989044, 0.36539535908451154], "decision_acc": 0.5347199729394126, "think_s": 1.1288187461877708, "sim_s": 52.96041666665712, "steps": 16.583333333333332, "s60": 0.22916666666666666, "ended": {"done": 18, "timeout": 0, "step_limit": 30}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 0.3333333333333333, "color_match": 0.0, "count": 0.6666666666666666, "negation": 0.0, "proximity": 0.16666666666666666, "region": 0.0, "shape_sort": 0.0, "stack_order": 0.6666666666666666}}, "onejev4bft_dc_dynamic": {"n": 48, "success": 0.5208333333333334, "ci": [0.3832899563598438, 0.6552890998421255], "decision_acc": 0.7236590942573585, "think_s": 0.9590579143121735, "sim_s": 41.514041666656446, "steps": 13.083333333333334, "s60": 0.5, "ended": {"done": 37, "timeout": 0, "step_limit": 11}, "disturbances": 1.9791666666666667, "overrides": 7, "by_family": {"attribute": 0.6666666666666666, "color_match": 0.0, "count": 1.0, "negation": 0.16666666666666666, "proximity": 0.5, "region": 1.0, "shape_sort": 0.0, "stack_order": 0.8333333333333334}}, "onejev4bft_dynamic": {"n": 48, "success": 0.5416666666666666, "ci": [0.4029083309494732, 0.6742497814544648], "decision_acc": 0.7290009649713598, "think_s": 0.8088774757290859, "sim_s": 36.47833333332819, "steps": 11.708333333333334, "s60": 0.5416666666666666, "ended": {"done": 43, "timeout": 0, "step_limit": 5}, "disturbances": 1.6666666666666667, "overrides": 0, "by_family": {"attribute": 0.6666666666666666, "color_match": 0.0, "count": 1.0, "negation": 0.3333333333333333, "proximity": 0.6666666666666666, "region": 1.0, "shape_sort": 0.0, "stack_order": 0.6666666666666666}}, "onejev4bft_static": {"n": 48, "success": 0.5416666666666666, "ci": [0.4029083309494732, 0.6742497814544648], "decision_acc": 0.6956914041668276, "think_s": 0.6873004660210617, "sim_s": 29.99899999999903, "steps": 9.916666666666666, "s60": 0.5416666666666666, "ended": {"done": 41, "timeout": 0, "step_limit": 7}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 0.8333333333333334, "color_match": 0.16666666666666666, "count": 1.0, "negation": 0.0, "proximity": 0.5, "region": 1.0, "shape_sort": 0.0, "stack_order": 0.8333333333333334}}, "oracle_dynamic": {"n": 48, "success": 1.0, "ci": [0.9258973488472576, 0.9999999999999999], "decision_acc": 1.0, "think_s": 0.0, "sim_s": 21.400000000000983, "steps": 7.458333333333333, "s60": 0.9791666666666666, "ended": {"done": 48, "timeout": 0, "step_limit": 0}, "disturbances": 1.0, "overrides": 0, "by_family": {"attribute": 1.0, "color_match": 1.0, "count": 1.0, "negation": 1.0, "proximity": 1.0, "region": 1.0, "shape_sort": 1.0, "stack_order": 1.0}}, "oracle_static": {"n": 48, "success": 1.0, "ci": [0.9258973488472576, 0.9999999999999999], "decision_acc": 1.0, "think_s": 0.0, "sim_s": 16.783333333332674, "steps": 6.020833333333333, "s60": 1.0, "ended": {"done": 48, "timeout": 0, "step_limit": 0}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 1.0, "color_match": 1.0, "count": 1.0, "negation": 1.0, "proximity": 1.0, "region": 1.0, "shape_sort": 1.0, "stack_order": 1.0}}, "q4_letter_dynamic": {"n": 48, "success": 0.10416666666666667, "ci": [0.045321050901178245, 0.2216768812614093], "decision_acc": 0.29970238095238094, "think_s": 0.32789289749985073, "sim_s": 5.696666666666615, "steps": 2.5, "s60": 0.10416666666666667, "ended": {"done": 48, "timeout": 0, "step_limit": 0}, "disturbances": 0.25, "overrides": 0, "by_family": {"attribute": 0.16666666666666666, "color_match": 0.0, "count": 0.0, "negation": 0.0, "proximity": 0.5, "region": 0.16666666666666666, "shape_sort": 0.0, "stack_order": 0.0}}, "q4_letter_static": {"n": 48, "success": 0.1875, "ci": [0.10191276348200173, 0.31940139348846214], "decision_acc": 0.32132936507936505, "think_s": 0.347019983187342, "sim_s": 5.849999999999926, "steps": 2.6458333333333335, "s60": 0.1875, "ended": {"done": 48, "timeout": 0, "step_limit": 0}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 0.5, "color_match": 0.0, "count": 0.0, "negation": 0.0, "proximity": 0.6666666666666666, "region": 0.16666666666666666, "shape_sort": 0.0, "stack_order": 0.16666666666666666}}, "q4_think_dynamic": {"n": 16, "success": 0.125, "ci": [0.034976749337057134, 0.3602333143674828], "decision_acc": 0.7608611894081001, "think_s": 400.03345666106907, "sim_s": 449.40537499982815, "steps": 15.0625, "s60": 0.0, "ended": {"done": 5, "timeout": 8, "step_limit": 3}, "disturbances": 22.9375, "overrides": 0, "by_family": {"attribute": 0.5, "color_match": 0.0, "count": 0.0, "negation": 0.5, "proximity": 0.0, "region": 0.0, "shape_sort": 0.0, "stack_order": 0.0}}, "q4_think_static": {"n": 16, "success": 0.6875, "ci": [0.4440393186673406, 0.8583556494803894], "decision_acc": 0.7018696581196581, "think_s": 282.95918324252807, "sim_s": 34.749999999996604, "steps": 11.125, "s60": 0.6875, "ended": {"done": 14, "timeout": 0, "step_limit": 2}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 0.5, "color_match": 0.0, "count": 1.0, "negation": 1.0, "proximity": 1.0, "region": 0.5, "shape_sort": 0.5, "stack_order": 1.0}}, "random_dynamic": {"n": 48, "success": 0.08333333333333333, "ci": [0.03288322434995555, 0.19553565161066291], "decision_acc": 0.3676702987807275, "think_s": 0.0, "sim_s": 32.08541666666863, "steps": 10.5625, "s60": 0.08333333333333333, "ended": {"done": 39, "timeout": 0, "step_limit": 9}, "disturbances": 1.875, "overrides": 0, "by_family": {"attribute": 0.0, "color_match": 0.0, "count": 0.16666666666666666, "negation": 0.0, "proximity": 0.16666666666666666, "region": 0.3333333333333333, "shape_sort": 0.0, "stack_order": 0.0}}, "random_static": {"n": 48, "success": 0.041666666666666664, "ci": [0.011501652078965613, 0.13975911147771472], "decision_acc": 0.3270709683190333, "think_s": 0.0, "sim_s": 32.697916666670416, "steps": 10.708333333333334, "s60": 0.041666666666666664, "ended": {"done": 36, "timeout": 0, "step_limit": 12}, "disturbances": 0.0, "overrides": 0, "by_family": {"attribute": 0.0, "color_match": 0.0, "count": 0.16666666666666666, "negation": 0.0, "proximity": 0.16666666666666666, "region": 0.0, "shape_sort": 0.0, "stack_order": 0.0}}}, "pivot": {"elephant_r1": {"n": 200, "rounds": 1, "success": 0.32, "ci": [0.2592642960770526, 0.38752026605354306], "round1_pick_ok": 0.32, "round1_any_valid": 0.62, "lat_s": 0.0955910020002193, "by_rel": {"left": 0.3125, "right": 0.5882352941176471, "front": 0.23076923076923078, "behind": 0.1875, "between": 0.2978723404255319}}, "elephant_r3": {"n": 200, "rounds": 3, "success": 0.355, "ci": [0.29198518653239286, 0.4234801551839203], "round1_pick_ok": 0.32, "round1_any_valid": 0.62, "lat_s": 0.25075993400059815, "by_rel": {"left": 0.4791666666666667, "right": 0.5882352941176471, "front": 0.2564102564102564, "behind": 0.21875, "between": 0.23404255319148937}}, "onejev4b_r1": {"n": 200, "rounds": 1, "success": 0.27, "ci": [0.2132335473104056, 0.3354356154120221], "round1_pick_ok": 0.27, "round1_any_valid": 0.62, "lat_s": 0.07635643600042386, "by_rel": {"left": 0.3125, "right": 0.5588235294117647, "front": 0.15384615384615385, "behind": 0.15625, "between": 0.19148936170212766}}, "onejev4b_r3": {"n": 200, "rounds": 3, "success": 0.345, "ci": [0.2825968690139029, 0.41324539282077655], "round1_pick_ok": 0.27, "round1_any_valid": 0.62, "lat_s": 0.2293211734995566, "by_rel": {"left": 0.4166666666666667, "right": 0.5882352941176471, "front": 0.28205128205128205, "behind": 0.28125, "between": 0.19148936170212766}}, "onejev4bft_r1": {"n": 200, "rounds": 1, "success": 0.24, "ci": [0.1860652685202468, 0.3037346545572801], "round1_pick_ok": 0.24, "round1_any_valid": 0.62, "lat_s": 0.07626626949786441, "by_rel": {"left": 0.3958333333333333, "right": 0.47058823529411764, "front": 0.1282051282051282, "behind": 0.09375, "between": 0.10638297872340426}}, "onejev4bft_r3": {"n": 200, "rounds": 3, "success": 0.29, "ci": [0.2315392689125782, 0.3563760535731166], "round1_pick_ok": 0.24, "round1_any_valid": 0.62, "lat_s": 0.22776590250032314, "by_rel": {"left": 0.3958333333333333, "right": 0.5588235294117647, "front": 0.1794871794871795, "behind": 0.1875, "between": 0.14893617021276595}}, "onejev9b_r1": {"n": 200, "rounds": 1, "success": 0.31, "ci": [0.24998842733633997, 0.377173054912622], "round1_pick_ok": 0.31, "round1_any_valid": 0.62, "lat_s": 0.0954858744989906, "by_rel": {"left": 0.375, "right": 0.5, "front": 0.1794871794871795, "behind": 0.25, "between": 0.2553191489361702}}, "onejev9b_r3": {"n": 200, "rounds": 3, "success": 0.315, "ci": [0.25462218077944276, 0.38235084141033604], "round1_pick_ok": 0.31, "round1_any_valid": 0.62, "lat_s": 0.2508979640006146, "by_rel": {"left": 0.4375, "right": 0.5588235294117647, "front": 0.20512820512820512, "behind": 0.15625, "between": 0.2127659574468085}}, "oracle_r1": {"n": 200, "rounds": 1, "success": 0.62, "ci": [0.5510658951919951, 0.6844110633876079], "round1_pick_ok": 0.62, "round1_any_valid": 0.62, "lat_s": 0.0, "by_rel": {"left": 0.6875, "right": 0.7941176470588235, "front": 0.5641025641025641, "behind": 0.59375, "between": 0.48936170212765956}}, "oracle_r3": {"n": 200, "rounds": 3, "success": 0.87, "ci": [0.8163353692726989, 0.9097185863477437], "round1_pick_ok": 0.62, "round1_any_valid": 0.62, "lat_s": 0.0, "by_rel": {"left": 0.8541666666666666, "right": 0.9411764705882353, "front": 0.7692307692307693, "behind": 0.84375, "between": 0.9361702127659575}}, "q4_letter_r1": {"n": 200, "rounds": 1, "success": 0.305, "ci": [0.24536314352669053, 0.3719867987814547], "round1_pick_ok": 0.305, "round1_any_valid": 0.62, "lat_s": 0.13465317299960589, "by_rel": {"left": 0.3541666666666667, "right": 0.47058823529411764, "front": 0.28205128205128205, "behind": 0.34375, "between": 0.1276595744680851}}, "q4_letter_r3": {"n": 200, "rounds": 3, "success": 0.355, "ci": [0.29198518653239286, 0.4234801551839203], "round1_pick_ok": 0.305, "round1_any_valid": 0.62, "lat_s": 0.40974361050029984, "by_rel": {"left": 0.3333333333333333, "right": 0.5588235294117647, "front": 0.41025641025641024, "behind": 0.34375, "between": 0.19148936170212766}}, "q4_think_r1": {"n": 30, "rounds": 1, "success": 0.3333333333333333, "ci": [0.19230295526846194, 0.5122027418616973], "round1_pick_ok": 0.3333333333333333, "round1_any_valid": 0.7, "lat_s": 34.799593650501265, "by_rel": {"left": 0.5, "right": 0.3333333333333333, "front": 0.25, "behind": 0.3333333333333333, "between": 0.2857142857142857}}, "q9_letter_r1": {"n": 200, "rounds": 1, "success": 0.295, "ci": [0.23613844271901735, 0.3615884197074943], "round1_pick_ok": 0.295, "round1_any_valid": 0.62, "lat_s": 0.1391433294993476, "by_rel": {"left": 0.22916666666666666, "right": 0.5, "front": 0.3333333333333333, "behind": 0.25, "between": 0.2127659574468085}}, "q9_letter_r3": {"n": 200, "rounds": 3, "success": 0.34, "ci": [0.2779143922159556, 0.40811632967790723], "round1_pick_ok": 0.295, "round1_any_valid": 0.62, "lat_s": 0.4165702685022552, "by_rel": {"left": 0.3541666666666667, "right": 0.47058823529411764, "front": 0.23076923076923078, "behind": 0.3125, "between": 0.3404255319148936}}, "random_r1": {"n": 200, "rounds": 1, "success": 0.09, "ci": [0.05768697871453362, 0.13776674613848952], "round1_pick_ok": 0.09, "round1_any_valid": 0.62, "lat_s": 0.0, "by_rel": {"left": 0.125, "right": 0.17647058823529413, "front": 0.05128205128205128, "behind": 0.03125, "between": 0.06382978723404255}}, "random_r3": {"n": 200, "rounds": 3, "success": 0.145, "ci": [0.1028928513530641, 0.20048781284894374], "round1_pick_ok": 0.12, "round1_any_valid": 0.62, "lat_s": 0.0, "by_rel": {"left": 0.16666666666666666, "right": 0.2647058823529412, "front": 0.07692307692307693, "behind": 0.25, "between": 0.02127659574468085}}}, "cascade": [{"tau": 0.0, "escalated": 0.0, "acc": 0.8133333333333334, "mean_latency_s": 0.06595291800022096}, {"tau": 0.5, "escalated": 0.32, "acc": 0.78, "mean_latency_s": 18.165473075600204}, {"tau": 0.6, "escalated": 0.43, "acc": 0.7766666666666666, "mean_latency_s": 24.387183129775195}, {"tau": 0.7, "escalated": 0.5, "acc": 0.7666666666666667, "mean_latency_s": 28.346453164250192}, {"tau": 0.8, "escalated": 0.57, "acc": 0.76, "mean_latency_s": 32.30572319872518}, {"tau": 0.9, "escalated": 0.7333333333333333, "acc": 0.7533333333333333, "mean_latency_s": 41.54401994583351}, {"tau": 0.95, "escalated": 0.82, "acc": 0.7366666666666667, "mean_latency_s": 46.44597332185017}, {"tau": 1.01, "escalated": 1.0, "acc": 0.71, "mean_latency_s": 56.626953410500164}], "text": {"verdict": "<p><b>Recommended direction.</b> Use an open-weight multimodal decision model as the robot's high-level policy and adapt it with decisions the simulator labels for free. After about 15 minutes of LoRA fine-tuning, Elephant-1 picks the right next action from camera images 84% of the time in 82 ms; Qwen3.5 thinking models reach 67%\u201371% and need 33 s\u201357 s per decision.</p><p>On the simulated arm it completes 73% of tasks when the world waits and 71% when objects are moved while it works. Qwen3.5-4B with thinking completes 69% and 12.5%. The same models also answer yes/no checks and can pick among generated actions drawn on the image, but the zero-shot candidate-selection results are far from the upper bound.</p>", "keys": [["84%", "decisions correct from pixels after LoRA fine-tuning on free simulator labels (Elephant-1, was 68%)"], ["82 ms", "per decision on one A100, about 399\u00d7 faster than Qwen3.5-4B thinking"], ["71%", "of tasks completed while a person moves objects, against 12.5% for the thinking model"], ["73%", "of tasks completed when the world waits, against 69% for the thinking model"]], "vidcap": "<b>Left:</b> fine-tuned Elephant-1. <b>Right:</b> Qwen3.5-4B with thinking. Same task and seed in the dynamic world: a person moves objects at random times (red label), the clock runs while the policy thinks, and the robot acts on the image it decided from. Elephant-1 finishes at 32 s; the thinking model times out at 608 s, so the clip shows the first 120 s at 2\u00d7 speed. Re-rendered on a laptop from the decisions logged on Colab.", "gridcap": "<b>Six more Elephant-1 episodes in the dynamic world,</b> played together at 2\u00d7 speed. Top: attribute, negation, count. Bottom: region, stack order, shape sort. Four succeed, including negation after six disturbances; stack order and shape sort fail (the two weakest families). Replaying all 96 logged Elephant-1 episodes reproduces 95 outcomes exactly; the other still fails, ending one step earlier.", "f1text": "Every model answers the same 923 decisions from the 3D simulator: which object to pick next, or where to put the held one. The observation is the camera image with number labels; the text names no colors, shapes or positions. Off the shelf, the decision models range from 46% (0.8B) to 68% (Elephant-1) at 30\u2013100 ms. Qwen3.5 answering with a single letter is no better (52% and 61%). Thinking helps (67% and 71% on 300 decisions) but takes 33 s and 57 s, and 44% of the 9B thoughts hit the 4,096-token budget and had to be cut off. Mammoth-1 (27B) needs about 54 GB in bf16 and did not fit the 40 GB A100; its FP8 path needs a newer GPU.", "f2text": "The simulator's oracle labels every state it visits, so adapting a model costs no annotation. We fine-tuned OneJev1.6-4B with its own trainer: LoRA rank 32 with the vision tower frozen, 250 steps over 5,663 image decisions from six task families, about 10 minutes on the A100. Image accuracy rose from 55.4% to 81.9% and latency stayed at 66 ms. On the two held-out families it rose from 59.2% to 73.1%. The same text decision model fine-tuned in the 2D phase, Kev-4B, transfers to the 3D scenes when given the text state: 72.8% off the shelf, 89.2% fine-tuned, with no 3D data. Elephant-1, the strongest model off the shelf, fine-tuned the same way (LoRA, 250 steps, about 13 minutes) rises from 67.6% to 84.2%, and from 70.0% to 81.2% on held-out families.", "dumbcap": "<b>Elephant-1, image observations, 923 decisions.</b> Families marked \u2715 were held out of fine-tuning.", "f3text": "Each episode runs a whole task on the simulated Panda: the policy chooses pick and place actions from the camera image until it declares the task done, and the arm executes them with inverse kinematics and a physical gripper (10% of grasps slip). Objects that bounce out of a tray or towers that topple are what the policy sees next. In the <b>dynamic</b> world a person moves an object about once every 20 simulated seconds, the clock keeps running while the policy thinks, and each decision is charged that model's measured batch-1 latency. The thinking model spends 400 s thinking per dynamic episode against 0.8 s for the decision model, and sees 22.9 disturbances against 1.7. A yes/no \"is the task done?\" check by the same model before stopping overruled 7 stops but did not raise success (52% vs 54%).", "barscap": "<b>Task success rate</b>, 48 episodes per policy (16 for the thinking model), equal numbers per task family. Whiskers are 95% Wilson intervals.", "f4text": "Some actions are continuous: \"put the block to the left of the red can\" has no fixed list of answers. Here a proposal step samples 10 free spots on the table, draws them as lettered markers on the camera image, and the model picks one letter. With refinement, two more rounds resample candidates around the previous picks, weighted by the model's probabilities (as in PIVOT, Nasiriany et al. 2024). The decision models are the natural fit because one forward pass gives a probability for every candidate. After one round they place correctly 27%\u201332% of the time against 9% at random and 62% for a perfect picker; refinement lifts OneJev-4B to 34% and Elephant-1 to 36%. Qwen3.5 reading a single letter does as well (36%), so zero-shot spatial judgment is the bottleneck, not the readout. The pick-and-place fine-tune did not transfer to placement (29%); like those decisions, this one needs its own simulator-labelled data, which the same oracle can provide.", "pivotcap": "<b>Placement success</b> over 200 scenes (30 for thinking, one round only, 35 s per scene). Relations: left of, right of, in front of, behind, between.", "f5text": "In the 2D study, sending only the decision model's unsure decisions to a thinking LLM matched the big model's accuracy. Here it does not pay off: the fine-tuned OneJev-4B is right more often than Qwen3.5-9B thinking even on the decisions it is unsure about, so every escalation threshold lowers accuracy and adds seconds. The cascade does help a zero-shot model (Elephant-1 rises from 66% to 71% when half its decisions are escalated), but ten minutes of fine-tuning beats it. The table escalates the fine-tuned model to the 9B thinking model on the 300 decisions both answered.", "rq1": "Yes, from pixels, after adaptation: Elephant-1 fine-tuned gets 84% of single decisions right at 82 ms, completes more tasks than a thinking VLM in a static world, and keeps its task success when the world moves.", "rq2": "A 4B thinking VLM completes 69% of static tasks (11 of 16) but 12.5% (2 of 16) when the world moves. Escalating unsure decisions to Qwen3.5-9B thinking helps a zero-shot decision model; after fine-tuning, System 1 alone is better and faster.", "rq3": "LoRA on the open weights with free simulator labels: OneJev-4B 55% \u2192 82%, Elephant-1 68% \u2192 84%, 10\u201315 minutes each. A text decision model fine-tuned in 2D transfers to the 3D scenes.", "rq4": "The same model answers yes/no checks (is the task done?) and picks among generated candidate actions drawn on the image, so it can serve as a verifier or selector, not only a policy.", "method": ["<b>Simulator.</b> MuJoCo 4 with the Franka Panda from MuJoCo Menagerie; blocks, balls and cans in three sizes and six colors; 1\u20133 trays. The task logic and oracle are the 2D SkillTable's, re-synced from physics after every primitive.", "<b>Tasks.</b> Eight families: color match, shape sort, attribute, negation, stack order, region, proximity, count. Negation and proximity were held out of fine-tuning.", "<b>Observation.</b> 512\u00d7384 top-down camera image with set-of-mark labels. Decision models get the image plus the instruction and the gripper state; the privileged text state is reported separately.", "<b>Models.</b> OneJev1.6 0.8B/4B/9B and Elephant-1 through the OneJev engine (Elephant with its pinned build); Qwen3.5-4B/9B through vLLM 0.33 in three modes; Kev-4B on text. Batch-size-1 latency on an A100 40 GB.", "<b>Thinking.</b> 4,096-token budget; a thought that runs out is closed and the answer letter is read in one more pass (budget forcing).", "<b>Caveats.</b> One fine-tuning seed. The arm's skills are scripted, so this measures decisions, not motor control. Thinking-model closed loops have 16 episodes. Videos are replays of logged decisions; 95 of 96 Elephant-1 replays on a laptop match the Colab outcome exactly.", "<b>Compute.</b> About 6 A100 hours on Colab for all of phase 2 (roughly 40 compute units); much of it went to the slow thinking-model closed loops and to software video rendering."], "e2order": [["oracle", "always correct", "ref"], ["random", "random", "neutral"], ["onejev4b", "OneJev-4B\nzero-shot", "dm"], ["onejev4bft", "OneJev-4B\nfine-tuned", "ft"], ["elephantft", "Elephant-1\nfine-tuned", "ft"], ["q4_letter", "Qwen3.5-4B\nsingle letter", "gen"], ["q4_think", "Qwen3.5-4B\nthinking", "gen"]], "pivotorder": [["random", "random", "neutral"], ["oracle", "perfect\npicker", "ref"], ["onejev4b", "OneJev-4B", "dm"], ["onejev9b", "OneJev-9B", "dm"], ["onejev4bft", "OneJev-4B\nfine-tuned", "ft"], ["elephant", "Elephant-1", "dm"], ["q4_letter", "Qwen-4B\nletter", "gen"], ["q9_letter", "Qwen-9B\nletter", "gen"], ["q4_think", "Qwen-4B\nthinking", "gen"]], "scatterLabels": {"onejev08b_img": [10, 4, "start"], "onejev4b_img": [-10, -6, "end"], "onejev9b_img": [-10, -8, "end"], "elephant_img": [10, -6, "start"], "onejev4bft_img": [10, 4, "start"], "elephantft_img": [10, 4, "start"], "q4_letter_img": [10, -4, "start"], "q4_gen_img": [-10, 16, "end"], "q4_think_img": [-10, 4, "end"], "q9_letter_img": [10, -6, "start"], "q9_think_img": [-10, -6, "end"]}, "dumbbell": [["all decisions", 0.676056338028169, 0.8418201516793066, false], ["color match", 0.4482758620689655, 0.7327586206896551, false], ["shape sort", 0.5916666666666667, 0.7416666666666667, false], ["attribute", 0.7043478260869566, 0.8434782608695652, false], ["stack order", 0.7333333333333333, 0.9583333333333334, false], ["region", 0.7521367521367521, 0.8803418803418803, false], ["count", 0.7857142857142857, 0.9553571428571429, false], ["negation", 0.8, 0.925, true], ["proximity", 0.5825242718446602, 0.6796116504854369, true]], "cascadeHl": 0.0}};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function tipFor(box) { const t = document.createElement("div"); t.className = "tip"; box.appendChild(t); return t; }
+const pct = x => x == null ? "–" : (x * 100).toFixed(1) + "%";
+const pct0 = x => x == null ? "–" : Math.round(x * 100) + "%";
+const fmtLat = ms => ms == null ? "–" : ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s";
+function hover(box, svg, W, tip, hit, x, y, html) {
+  const show = () => { const s = svg.getBoundingClientRect().width / W; tip.innerHTML = html; tip.style.left = (x * s - box.scrollLeft) + "px"; tip.style.top = (y * s) + "px"; tip.classList.add("on"); };
+  const hide = () => tip.classList.remove("on");
+  hit.addEventListener("mouseenter", show); hit.addEventListener("mouseleave", hide); hit.addEventListener("focus", show); hit.addEventListener("blur", hide);
+}
+function label(svg, x, y, t, o = {}) { return el("text", Object.assign({x, y, "font-size": 11, fill: css("--ink-3")}, o), svg, t); }
+const E1 = D.e1, E2 = D.e2, PV = D.pivot, T = D.text;
+const NAMES = {
+  onejev08b_img: ["OneJev1.6-0.8B", "dm"], onejev4b_img: ["OneJev1.6-4B", "dm"], onejev9b_img: ["OneJev1.6-9B", "dm"],
+  elephant_img: ["Elephant-1 (9B)", "dm"], onejev4bft_img: ["OneJev-4B fine-tuned", "ft"], elephantft_img: ["Elephant-1 fine-tuned", "ft"],
+  q4_letter_img: ["Qwen3.5-4B single letter", "gen"], q4_gen_img: ["Qwen3.5-4B short answer", "gen"], q4_think_img: ["Qwen3.5-4B thinking", "gen"],
+  q9_letter_img: ["Qwen3.5-9B single letter", "gen"], q9_think_img: ["Qwen3.5-9B thinking", "gen"],
+  onejev4b_txt: ["OneJev1.6-4B · text state", "text"], onejev4b_both: ["OneJev1.6-4B · image + text", "text"], elephant_txt: ["Elephant-1 · text state", "text"],
+  kev4b_txt: ["Kev-4B · text state", "text"], kev4bft_txt: ["Kev-4B fine-tuned in 2D · text state", "text"],
+};
+const col = g => css({gen: "--gen", ft: "--ref", ref: "--ink-2", neutral: "--neutral"}[g] || "--dm");
+
+function fill(id, html) { const e = document.getElementById(id); if (e) e.innerHTML = html; }
+function keys() {
+  const k = document.getElementById("keys");
+  T.keys.forEach(([b, s]) => { const d = document.createElement("div"); d.className = "key"; d.innerHTML = `<b>${b}</b><span>${s}</span>`; k.appendChild(d); });
+}
+function scatter() {
+  const box = document.getElementById("scatter"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, H = 410, m = {l: 56, r: 30, t: 16, b: 46};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Decision accuracy versus latency, image observations"}, box);
+  const lo = Math.log10(0.02), hi = Math.log10(100);
+  const lx = s => m.l + (Math.log10(s) - lo) / (hi - lo) * (W - m.l - m.r);
+  const y = v => m.t + (1 - (v - 0.4) / (0.9 - 0.4)) * (H - m.t - m.b);
+  [0.4, 0.5, 0.6, 0.7, 0.8, 0.9].forEach(v => { el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css("--rule")}, svg); label(svg, m.l - 8, y(v) + 4, pct0(v), {"text-anchor": "end"}); });
+  [[0.03, "30 ms"], [0.1, "100 ms"], [1, "1 s"], [10, "10 s"], [60, "1 min"]].forEach(([v, t]) => { el("line", {x1: lx(v), x2: lx(v), y1: m.t, y2: H - m.b, stroke: css("--rule")}, svg); label(svg, lx(v), H - m.b + 18, t, {"text-anchor": "middle"}); });
+  label(svg, (m.l + W - m.r) / 2, H - 6, "median latency per decision, batch size 1 (log scale)", {"text-anchor": "middle"});
+  const pts = Object.entries(E1).filter(([k]) => NAMES[k] && NAMES[k][1] !== "text");
+  const place = T.scatterLabels || {};
+  pts.forEach(([k, d]) => {
+    const [n, g] = NAMES[k]; const cx = lx(d.lat_ms / 1000), cy = y(d.acc);
+    el("circle", {cx, cy, r: 6.5, fill: col(g), stroke: css("--panel"), "stroke-width": 2}, svg);
+    const p = place[k] || [10, 4, "start"];
+    el("text", {x: cx + p[0], y: cy + p[1], "text-anchor": p[2], "font-size": 11.5, fill: css("--ink"), "font-weight": g === "ft" ? 600 : 400}, svg, n);
+    const hit = el("circle", {cx, cy, r: 14, fill: "transparent", tabindex: 0, "aria-label": `${n}: ${pct(d.acc)}, ${fmtLat(d.lat_ms)}`}, svg);
+    hover(box, svg, W, tip, hit, cx, cy, `<b>${n}</b><br>${pct(d.acc)} correct · ${fmtLat(d.lat_ms)}${d.n < 900 ? ` · ${d.n} decisions` : ""}`);
+  });
+}
+function e1table() {
+  const rows = Object.entries(E1).filter(([k]) => NAMES[k]).sort((a, b) => b[1].acc - a[1].acc);
+  let h = `<tr><th>Model · observation</th><th>Correct</th><th>Train families</th><th>Held-out families</th><th>Latency</th><th>Decisions</th></tr>`;
+  rows.forEach(([k, d]) => { const [n, g] = NAMES[k]; h += `<tr${g === "ft" ? ' class="hl"' : ""}><td>${n}${g === "text" ? '<span class="tag">privileged text</span>' : ""}</td><td>${pct(d.acc)}</td><td>${pct(d.train_fam)}</td><td>${pct(d.heldout_fam)}</td><td>${fmtLat(d.lat_ms)}</td><td>${d.n}</td></tr>`; });
+  document.getElementById("e1table").innerHTML = h;
+}
+function dumbbell() {
+  const pairs = T.dumbbell; if (!pairs) return;
+  const box = document.getElementById("dumbbell"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, row = 30, m = {l: 150, r: 60, t: 10, b: 34}, H = m.t + m.b + row * pairs.length;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Per-family accuracy before and after fine-tuning"}, box);
+  const x = v => m.l + (v - 0.2) / 0.8 * (W - m.l - m.r);
+  [0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => { el("line", {x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, stroke: css("--rule")}, svg); label(svg, x(v), H - m.b + 18, pct0(v), {"text-anchor": "middle"}); });
+  pairs.forEach(([f, a, b, held], i) => {
+    const cy = m.t + row * i + row / 2;
+    label(svg, m.l - 10, cy + 4, f + (held ? " ✕" : ""), {"text-anchor": "end", fill: css("--ink"), "font-weight": f === "all decisions" ? 600 : 400});
+    el("line", {x1: x(a), x2: x(b), y1: cy, y2: cy, stroke: css("--rule"), "stroke-width": 3}, svg);
+    el("circle", {cx: x(a), cy, r: 5.5, fill: css("--neutral")}, svg);
+    el("circle", {cx: x(b), cy, r: 6.5, fill: css("--ref"), stroke: css("--panel"), "stroke-width": 2}, svg);
+    label(svg, x(Math.max(a, b)) + 12, cy + 4, pct0(b), {fill: css("--ink")});
+    const hit = el("rect", {x: m.l, y: cy - row / 2, width: W - m.l - m.r, height: row, fill: "transparent", tabindex: 0, "aria-label": `${f}: ${pct(a)} to ${pct(b)}`}, svg);
+    hover(box, svg, W, tip, hit, x(b), cy, `<b>${f}</b>${held ? " (held out)" : ""}<br>${pct(a)} → ${pct(b)}`);
+  });
+}
+function groupedBars(id, groups, aria) {
+  const box = document.getElementById(id); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, H = 350, m = {l: 44, r: 12, t: 34, b: 64};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria}, box);
+  const y = v => m.t + (1 - v) * (H - m.t - m.b);
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => { el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css("--rule")}, svg); label(svg, m.l - 6, y(v) + 4, pct0(v), {"text-anchor": "end"}); });
+  const gw = (W - m.l - m.r) / groups.length, bw = Math.min(26, gw / 3.2);
+  groups.forEach((g, i) => {
+    const cx = m.l + gw * i + gw / 2;
+    g.vals.forEach((v, j) => {
+      if (!v) return;
+      const bx = cx + (j === 0 ? -bw - 2 : 2), c = col(g.g);
+      el("rect", {x: bx, y: y(v.p), width: bw, height: Math.max(0, y(0) - y(v.p)), rx: 3, fill: c, "fill-opacity": j === 0 ? 0.45 : 1}, svg);
+      if (v.ci) { const ex = bx + bw / 2; el("line", {x1: ex, x2: ex, y1: y(v.ci[0]), y2: y(v.ci[1]), stroke: css("--ink-2"), "stroke-width": 1.2}, svg); }
+      label(svg, bx + bw / 2, y(v.p) - (v.ci ? Math.max(6, y(v.p) - y(v.ci[1]) + 4) : 5), pct0(v.p), {"text-anchor": "middle", fill: css("--ink"), "font-size": 10.5});
+      const hit = el("rect", {x: bx - 2, y: m.t, width: bw + 4, height: y(0) - m.t, fill: "transparent", tabindex: 0, "aria-label": `${g.n} ${v.lab}: ${pct(v.p)}`}, svg);
+      hover(box, svg, W, tip, hit, bx + bw / 2, y(v.p), `<b>${g.n}</b> · ${v.lab}<br>${pct(v.p)}${v.extra ? "<br>" + v.extra : ""}`);
+    });
+    g.n.split("\n").forEach((ln, k) => label(svg, cx, H - m.b + 18 + 13 * k, ln, {"text-anchor": "middle", fill: css("--ink-2"), "font-size": 10.5}));
+  });
+}
+function bars() {
+  const order = T.e2order;
+  const groups = order.filter(([k]) => E2[k + "_static"] || E2[k + "_dynamic"]).map(([k, n, g]) => ({n, g, vals: ["static", "dynamic"].map(c => {
+    const d = E2[k + "_" + c]; if (!d) return null;
+    return {p: d.success, ci: d.ci, lab: c + " world", extra: `${d.n} episodes · thinking ${d.think_s < 1 ? d.think_s.toFixed(1) : Math.round(d.think_s)} s per episode${d.disturbances != null && c === "dynamic" ? ` · ${d.disturbances.toFixed(1)} disturbances` : ""}`};
+  })}));
+  groupedBars("bars", groups, "Task success in static and dynamic worlds");
+}
+function pivot() {
+  const order = T.pivotorder;
+  const groups = order.filter(([k]) => PV[k + "_r1"] || PV[k + "_r3"]).map(([k, n, g]) => ({n, g, vals: ["r1", "r3"].map(r => {
+    const d = PV[k + "_" + r]; if (!d) return null;
+    return {p: d.success, ci: d.ci, lab: r === "r1" ? "1 round" : "3 rounds", extra: `${d.n} scenes · ${d.lat_s < 1 ? Math.round(d.lat_s * 1000) + " ms" : d.lat_s.toFixed(1) + " s"} per scene`};
+  })}));
+  groupedBars("pivot", groups, "Placement success choosing among drawn candidates");
+}
+function cascade() {
+  const c = D.cascade; if (!c) { document.getElementById("cascadesec").hidden = true; return; }
+  let h = `<tr><th>Escalate when top probability below</th><th>Escalated</th><th>Correct</th><th>Mean latency</th></tr>`;
+  c.forEach(r => { h += `<tr${T.cascadeHl === r.tau ? ' class="hl"' : ""}><td>${r.tau > 1 ? "always" : r.tau === 0 ? "never (decision model alone)" : r.tau.toFixed(2)}</td><td>${pct0(r.escalated)}</td><td>${pct(r.acc)}</td><td>${fmtLat(r.mean_latency_s * 1000)}</td></tr>`; });
+  document.getElementById("cascadetable").innerHTML = h;
+}
+function render() {
+  fill("verdict", T.verdict); keys(); fill("vidcap", T.vidcap); fill("gridcap", T.gridcap);
+  ["f1text", "f2text", "f3text", "f4text", "f5text", "rq1", "rq2", "rq3", "rq4", "dumbcap", "barscap", "pivotcap"].forEach(k => fill(k, T[k] || ""));
+  document.getElementById("method").innerHTML = T.method.map(x => `<li>${x}</li>`).join("");
+  scatter(); e1table(); dumbbell(); bars(); pivot(); cascade();
+}
+render();
+const mq = matchMedia("(prefers-color-scheme: dark)");
+const redraw = () => { scatter(); dumbbell(); bars(); pivot(); };
+mq.addEventListener("change", redraw);
+new MutationObserver(redraw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+</script>

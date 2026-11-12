@@ -1,0 +1,330 @@
+<title>SkillTable Decision Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one lab-notebook column (~68ch) with full-width figure panels; verdict first, then four findings, then method. */
+:root {
+  --bg: #f4f6f7;          /* cool blue-grey paper */
+  --panel: #ffffff;       /* figure surface */
+  --ink: #14202a;
+  --ink-2: #4a5964;
+  --ink-3: #74838d;
+  --rule: #d8dfe3;
+  --accent: #1d5f8c;
+  --dm: #2a78d6;          /* series 1: decision models */
+  --gen: #eb6834;         /* series 2: generative / thinking LLMs */
+  --ref: #1baf7a;         /* series 3: references and the cascade */
+  --neutral: #9aa6ae;     /* random baseline, "before" marks */
+  --hl: #e8f0f7;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+    --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --panel: #172028; --ink: #e6ecef; --ink-2: #aab7bf; --ink-3: #7f8e98; --rule: #2a3640;
+  --accent: #7fb6e3; --dm: #3987e5; --gen: #d95926; --ref: #199e70; --neutral: #66737c; --hl: #1c2b38;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 62ch; }
+.meta { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+code { font-family: var(--f-mono); font-size: 0.86em; }
+.verdict { border-left: 3px solid var(--dm); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 10px; }
+.verdict p { font-size: 1.06rem; max-width: 68ch; }
+.keyrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.key { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.key b { font-family: var(--f-display); font-size: 1.85rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.key span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figcaption { font-size: 0.86rem; color: var(--ink-2); }
+figcaption b { color: var(--ink); font-weight: 600; }
+.chart { width: 100%; overflow-x: auto; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 540px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.bar { border-radius: 2px; width: 14px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+tr.hl td { background: var(--hl); font-weight: 600; }
+td .tag { font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-3); margin-left: 6px; font-weight: 400; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card p, .card li { font-size: 0.92rem; color: var(--ink-2); }
+.answer { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dm); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.45; padding: 6px 9px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -115%); opacity: 0; transition: opacity .12s; font-variant-numeric: tabular-nums; z-index: 2; }
+.tip.on { opacity: 1; }
+svg text { font-family: var(--f-mono); }
+svg [tabindex]:focus { outline: none; }
+svg [tabindex]:focus-visible { outline: 2px solid var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">CSCI 642 Robot Learning · term project · exploration results</div>
+    <h1>SkillTable Decision Study</h1>
+    <p class="lede">Can a small decision model serve as the online high-level policy of a manipulation robot, and when does it beat generative and thinking LLMs?</p>
+    <div class="meta"><span>Tolga Izdas · Jerry Li · Maksim Siniukov</span><span>Experiments 10–11 Nov 2026</span><span>1× A100 40 GB on Colab · open-weight models only</span></div>
+  </header>
+
+  <section>
+    <div class="verdict">
+      <p><b>Recommended direction.</b> Use an open-weight decision model (Kev-4B) as a fast System&nbsp;1 skill selector, adapt it with decisions the simulator labels for free, and call a thinking LLM only for the decisions it is unsure about.</p>
+      <p>Thinking LLMs make the best single decisions, but they need 7–21&nbsp;s each. When the world keeps changing while the robot thinks, that time costs more than the accuracy gains: a 4B thinking model falls from 89% task success to 31%, while the fine-tuned decision model holds at 71%.</p>
+    </div>
+    <div class="keyrow" id="keys"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 1 · single decisions</div>
+    <h2>Accuracy against latency</h2>
+    <p class="prose">Every model answers the same 300 robot decisions: which object to pick next, or where to put the held one. Latency is one request at a time on the A100, the way a robot queries its policy. The 4B and 9B thinking runs had a 4,096-token budget and about 22% of their thoughts ran out of it; those count as wrong here. When they finish, they are 91–93% correct.</p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--dm)"></i>Decision models (one forward pass)</span><span><i style="background:var(--gen)"></i>Generative and thinking LLMs</span></div>
+      <div class="chart" id="scatter"></div>
+      <figcaption><b>Up and to the left is better.</b> The latency axis is logarithmic. Hover or focus a point for its values.</figcaption>
+    </figure>
+    <div class="tablewrap"><table id="e1table"></table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 2 · adaptation with robot data</div>
+    <h2>Twenty minutes of fine-tuning on simulator labels</h2>
+    <p class="prose">The simulator's oracle labels every visited state, so the decision model can be adapted without human annotation. We fine-tuned Kev-4B with its own training script: LoRA rank 16, 200 steps, 1,600 decisions from six task families, about 20 minutes on the A100. Negation, proximity and commonsense tasks were held out of training entirely, and the evaluation scenes also contain object types never seen in training.</p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--neutral)"></i>Kev-4B off the shelf</span><span><i style="background:var(--dm)"></i>Kev-4B fine-tuned</span></div>
+      <div class="chart" id="dumbbell"></div>
+      <figcaption><b>All 1,047 evaluation decisions.</b> Overall accuracy rises from 72.5% to 88.8%; on the three held-out families (marked ✕) from 66.7% to 74.1%, at an unchanged 30 ms. Proximity, which needs distance arithmetic, stays the weakest.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 3 · closed loop</div>
+    <h2>Static and changing worlds</h2>
+    <p class="prose">An episode runs a whole task: the policy keeps choosing pick and place actions until it declares the task done. In the <b>dynamic</b> world a person moves an object about once every 20 simulated seconds, the clock keeps running while the policy thinks, and the robot acts on the observation it decided from. Each decision is charged that model's measured latency. The thinking model uses budget forcing: if a thought runs out of tokens, the answer letter is read in one more pass.</p>
+    <figure>
+      <div class="legend"><span><i class="bar" style="background:var(--ink-3);opacity:.45"></i>Static world</span><span><i class="bar" style="background:var(--ink-3)"></i>Dynamic world</span><span><i style="background:var(--dm)"></i>Decision model</span><span><i style="background:var(--gen)"></i>LLM</span></div>
+      <div class="chart" id="bars"></div>
+      <figcaption><b>Task success rate</b> over 90 episodes (45 for the thinking model), equal numbers per task family. Whiskers are 95% Wilson intervals.</figcaption>
+    </figure>
+    <p class="prose">Per decision, the thinking model is the most accurate policy we ran (93% of its closed-loop decisions were correct). It spends about 243&nbsp;s thinking per dynamic episode and absorbs about 13 disturbances along the way; the decision model spends 0.3&nbsp;s and sees fewer than one. Only 7% of thinking episodes finish within a minute, against 70% for the fine-tuned decision model. Most decision-model failures end with the policy declaring the task done too early, so "is the task complete?" is the decision most worth improving next.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Finding 4 · System 1 / System 2</div>
+    <h2>Escalate only the uncertain decisions</h2>
+    <p class="prose">The decision model returns calibrated probabilities, so its confidence can route decisions. In this cascade the fine-tuned Kev-4B answers when its top option has probability at least τ; otherwise the decision goes to Qwen3.6-27B in thinking mode. Simulated offline on the 300 decisions where both models were run.</p>
+    <figure>
+      <div class="legend"><span><i style="background:var(--ref)"></i>Cascade, τ from 0.3 to 0.95</span><span><i class="bar" style="background:var(--gen);height:2px"></i>27B thinking alone</span></div>
+      <div class="chart" id="cascade"></div>
+      <figcaption><b>At τ = 0.8 the cascade is 91.7% accurate</b> while sending 31% of decisions to the 27B model, slightly above the 27B model alone (91.0%) at about a third of its calls. We could not run this cascade in the closed loop: the 27B model (29 GB) and Kev (about 12 GB) do not fit together on a 40 GB GPU.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="eyebrow">Mapping to the proposal</div>
+    <h2>What this answers</h2>
+    <div class="two">
+      <div class="card"><div class="answer">RQ1 · yes, at skill level</div><h3>Decision models as policies</h3><p>Off the shelf, Kev-4B matches a same-size thinking LLM's offline accuracy (71–74%) at roughly 200× lower latency, and beats the same model family read as a single answer or by greedy generation.</p></div>
+      <div class="card"><div class="answer">RQ2 · yes, offline</div><h3>System 1 / System 2</h3><p>Confidence routing reaches the 27B model's accuracy while calling it on a third of decisions. A closed-loop version needs an 80 GB GPU or a quantised 27B model.</p></div>
+      <div class="card"><div class="answer">RQ3 · strong yes</div><h3>Adaptation with robot data</h3><p>Fine-tuning on free simulator labels adds 16 points overall and 7 points on held-out task types, in 20 minutes of A100 time.</p></div>
+      <div class="card"><div class="answer">Trade-off</div><h3>When thinking wins</h3><p>If the world waits for the robot, a thinking model is the better policy (89% vs 72% success). Speed decides only when the world moves.</p></div>
+    </div>
+    <div class="card">
+      <h3>Suggested next steps</h3>
+      <ul>
+        <li>Add a yes/no "task complete?" check to the decision model to stop premature endings, the main failure mode.</li>
+        <li>Run the closed-loop cascade with a quantised 27B model, and sweep the disturbance rate to find where the two policies cross.</li>
+        <li>Replace the text state with camera images using a multimodal decision model (OneJev), then execute skills physically in ManiSkill or PyBullet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Method</div>
+    <h2>Setup and caveats</h2>
+    <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+      <p><b>SkillTable</b> is a skill-level tabletop simulator written for this study. A low-level controller is assumed to execute <code>pick(object)</code> and <code>place(destination)</code>. A move takes 1.2&nbsp;s plus travel at 30&nbsp;cm/s, grasps slip 10% of the time, and an oracle knows which actions make progress in every state. Nine language task families cover colour matching, category sorting, attribute filters, negation, ordered stacking, table regions, distance from a bowl, commonsense properties and exact counts.</p>
+      <p><b>Models.</b> Decision models: Kev-4B and Kev-9B (a pointer head with LoRA on Qwen3.5 bases). Baselines: Qwen3.5-4B, Qwen3.5-9B and Qwen3.6-27B (FP8), each read as a single answer letter, as greedy generation, and in thinking mode, served with vLLM 0.33 on the same GPU.</p>
+      <p><b>Caveats.</b> The simulator works at the skill level, so it measures decision quality, not motor control. Closed-loop latency is charged from measured single-request latency so that episodes could be batched on the GPU. The fine-tune uses one seed. The 27B thinking result covers 300 decisions with 5 latency samples. Offline thinking accuracy includes truncated thoughts as errors; the closed-loop runs use budget forcing instead.</p>
+      <p><b>Compute.</b> About 3 A100 hours on Colab (roughly 21 compute units), including environment setup on two runtimes.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const E1 = [ // 300 decisions answered by every model; acc, median latency (s), train-family acc, held-out acc
+  {n:"Kev-4B", g:"dm", acc:.710, lat:.031, tr:.761, ho:.606},
+  {n:"Kev-4B fine-tuned", g:"dm", acc:.877, lat:.030, tr:.960, ho:.707, star:true},
+  {n:"Kev-9B", g:"dm", acc:.770, lat:.042, tr:.811, ho:.687},
+  {n:"Qwen3.5-4B single answer", g:"gen", acc:.673, lat:.053, tr:.692, ho:.636},
+  {n:"Qwen3.5-4B generate", g:"gen", acc:.673, lat:.062, tr:.692, ho:.636},
+  {n:"Qwen3.5-9B single answer", g:"gen", acc:.693, lat:.055, tr:.721, ho:.636},
+  {n:"Qwen3.6-27B single answer", g:"gen", acc:.790, lat:.156, tr:.811, ho:.747},
+  {n:"Qwen3.5-4B thinking", g:"gen", acc:.720, lat:6.79, tr:.731, ho:.697, note:"22% out of budget"},
+  {n:"Qwen3.5-9B thinking", g:"gen", acc:.717, lat:12.83, tr:.736, ho:.677, note:"22% out of budget"},
+  {n:"Qwen3.6-27B thinking", g:"gen", acc:.910, lat:21.45, tr:.910, ho:.909},
+];
+const FT = [ // family, base, fine-tuned, held-out (all 1,047 decisions)
+  ["attribute",.83,.98,0],["category sort",.76,.97,0],["color match",.67,.97,0],["count",.74,.99,0],["region",.82,.93,0],["stack order",.71,.93,0],
+  ["negation",.75,.83,1],["commonsense",.73,.78,1],["proximity",.52,.61,1]];
+const E2 = [ // name, group, static, dynamic, episodes static, episodes dynamic
+  {n:"Oracle", g:"ref", s:1.0, d:1.0, ns:90, nd:90},
+  {n:"Kev-4B fine-tuned", g:"dm", s:.722, d:.711, ns:90, nd:90},
+  {n:"Kev-4B", g:"dm", s:.400, d:.311, ns:90, nd:90},
+  {n:"Qwen3.5-4B thinking", g:"gen", s:.889, d:.311, ns:45, nd:45},
+  {n:"Qwen3.5-4B generate", g:"gen", s:.289, d:.178, ns:90, nd:90},
+  {n:"Random", g:"neutral", s:.044, d:.044, ns:90, nd:90},
+];
+const CASCADE = [[0.3,.010,.880],[0.5,.137,.887],[0.6,.183,.897],[0.7,.247,.907],[0.8,.307,.917],[0.9,.367,.917],[0.95,.420,.920]];
+const S1ACC = .877, S2ACC = .910;
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function tipFor(box) { const t = document.createElement("div"); t.className = "tip"; box.appendChild(t); return t; }
+function pct(x) { return (x * 100).toFixed(1) + "%"; }
+function fmtLat(s) { return s < 1 ? Math.round(s * 1000) + " ms" : s.toFixed(1) + " s"; }
+function wilson(p, n) { const z = 1.96, d = 1 + z*z/n, c = (p + z*z/(2*n))/d, h = z*Math.sqrt(p*(1-p)/n + z*z/(4*n*n))/d; return [Math.max(0, c-h), Math.min(1, c+h)]; }
+function hover(box, svg, W, tip, hit, x, y, html) {
+  const show = () => { const s = svg.getBoundingClientRect().width / W; tip.innerHTML = html; tip.style.left = (x * s - box.scrollLeft) + "px"; tip.style.top = (y * s) + "px"; tip.classList.add("on"); };
+  const hide = () => tip.classList.remove("on");
+  hit.addEventListener("mouseenter", show); hit.addEventListener("focus", show); hit.addEventListener("mouseleave", hide); hit.addEventListener("blur", hide);
+}
+function grid(svg, x1, x2, y1, y2) { el("line", {x1, x2, y1, y2, stroke: css("--rule"), "stroke-width": 1}, svg); }
+function label(svg, x, y, t, o = {}) { return el("text", Object.assign({x, y, "font-size": 11, fill: css("--ink-3")}, o), svg, t); }
+
+function keys() {
+  const k = document.getElementById("keys");
+  [["88.8%", "decision accuracy of fine-tuned Kev-4B at 30 ms, up from 72.5%"],
+   ["71% vs 31%", "closed-loop success in the changing world, decision model vs 4B thinking"],
+   ["+7.4 pts", "on task families held out of fine-tuning"],
+   ["31%", "of decisions sent to 27B thinking to match its accuracy"]]
+    .forEach(([b, s]) => { const d = document.createElement("div"); d.className = "key"; d.innerHTML = `<b>${b}</b><span>${s}</span>`; k.appendChild(d); });
+}
+
+function scatter() {
+  const box = document.getElementById("scatter"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, H = 400, m = {l: 56, r: 30, t: 16, b: 46};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Decision accuracy versus latency for each model"}, box);
+  const lx = v => m.l + (Math.log10(v) - Math.log10(0.01)) / (Math.log10(100) - Math.log10(0.01)) * (W - m.l - m.r);
+  const y = v => m.t + (1 - (v - 0.6) / (0.95 - 0.6)) * (H - m.t - m.b);
+  [0.6, 0.7, 0.8, 0.9].forEach(v => { grid(svg, m.l, W - m.r, y(v), y(v)); label(svg, m.l - 8, y(v) + 4, (v*100) + "%", {"text-anchor": "end"}); });
+  [[0.01,"10 ms"],[0.1,"100 ms"],[1,"1 s"],[10,"10 s"],[100,"100 s"]].forEach(([v, t]) => { el("line", {x1: lx(v), x2: lx(v), y1: m.t, y2: H - m.b, stroke: css("--rule"), "stroke-dasharray": "2 4"}, svg); label(svg, lx(v), H - m.b + 18, t, {"text-anchor": "middle"}); });
+  label(svg, (W + m.l) / 2, H - 8, "median latency per decision (log scale)", {"text-anchor": "middle", fill: css("--ink-2")});
+  label(svg, 14, (H - m.b) / 2, "decision accuracy", {"text-anchor": "middle", fill: css("--ink-2"), transform: `rotate(-90 14 ${(H - m.b) / 2})`});
+  const lab = {"Kev-4B fine-tuned": [11, 4, "start"], "Kev-4B": [-11, 4, "end"], "Kev-9B": [-11, 4, "end"], "Qwen3.6-27B single answer": [11, 4, "start", "27B single answer"],
+    "Qwen3.5-4B thinking": [-11, 16, "end", "4B thinking"], "Qwen3.5-9B thinking": [11, 16, "start", "9B thinking"], "Qwen3.6-27B thinking": [-11, -8, "end", "27B thinking"],
+    "Qwen3.5-4B generate": [11, 14, "start", "4B / 9B single answer"]};
+  E1.forEach(d => {
+    const cx = lx(d.lat), cy = y(d.acc), c = css(d.g === "dm" ? "--dm" : "--gen");
+    el("circle", {cx, cy, r: d.star ? 8 : 6, fill: c, stroke: css("--panel"), "stroke-width": 2}, svg);
+    if (lab[d.n]) { const [dx, dy, a, t] = lab[d.n]; el("text", {x: cx + dx, y: cy + dy, "text-anchor": a, "font-size": 11.5, fill: css("--ink"), "font-weight": d.star ? 600 : 400}, svg, t || d.n); }
+    const hit = el("circle", {cx, cy, r: 14, fill: "transparent", tabindex: 0, "aria-label": `${d.n}: ${pct(d.acc)}, ${fmtLat(d.lat)}`}, svg);
+    hover(box, svg, W, tip, hit, cx, cy, `<b>${d.n}</b><br>${pct(d.acc)} · ${fmtLat(d.lat)}${d.note ? "<br>" + d.note : ""}`);
+  });
+}
+
+function e1table() {
+  document.getElementById("e1table").innerHTML = `<thead><tr><th>Model</th><th>All 300</th><th>Train families</th><th>Held-out families</th><th>Median latency</th></tr></thead><tbody>` +
+    E1.map(d => `<tr class="${d.star ? "hl" : ""}"><td>${d.n}${d.note ? `<span class="tag">${d.note}</span>` : ""}</td><td>${pct(d.acc)}</td><td>${pct(d.tr)}</td><td>${pct(d.ho)}</td><td>${fmtLat(d.lat)}</td></tr>`).join("") + "</tbody>";
+}
+
+function dumbbell() {
+  const box = document.getElementById("dumbbell"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, row = 30, m = {l: 136, r: 60, t: 10, b: 34}, H = m.t + m.b + row * FT.length;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Per-family decision accuracy before and after fine-tuning"}, box);
+  const x = v => m.l + (v - 0.4) / 0.6 * (W - m.l - m.r);
+  [0.4, 0.6, 0.8, 1.0].forEach(v => { grid(svg, x(v), x(v), m.t, H - m.b); label(svg, x(v), H - m.b + 18, (v*100) + "%", {"text-anchor": "middle"}); });
+  FT.forEach(([f, a, b, h], i) => {
+    const cy = m.t + row * i + row / 2;
+    el("text", {x: m.l - 12, y: cy + 4, "text-anchor": "end", "font-size": 12, fill: css("--ink")}, svg, (h ? "✕ " : "") + f);
+    el("line", {x1: x(a), x2: x(b), y1: cy, y2: cy, stroke: css("--rule"), "stroke-width": 3, "stroke-linecap": "round"}, svg);
+    el("circle", {cx: x(a), cy, r: 6, fill: css("--neutral"), stroke: css("--panel"), "stroke-width": 2}, svg);
+    el("circle", {cx: x(b), cy, r: 7, fill: css("--dm"), stroke: css("--panel"), "stroke-width": 2}, svg);
+    label(svg, x(b) + 12, cy + 4, "+" + Math.round((b - a) * 100), {fill: css("--ink-2")});
+    const hit = el("rect", {x: m.l, y: cy - row / 2, width: W - m.l - m.r, height: row, fill: "transparent", tabindex: 0, "aria-label": `${f}: ${pct(a)} to ${pct(b)}`}, svg);
+    hover(box, svg, W, tip, hit, x(b), cy, `<b>${f}</b>${h ? " (held out)" : ""}<br>${pct(a)} → ${pct(b)}`);
+  });
+}
+
+function bars() {
+  const box = document.getElementById("bars"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, row = 46, m = {l: 160, r: 70, t: 6, b: 34}, H = m.t + m.b + row * E2.length;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Closed-loop task success in static and dynamic worlds"}, box);
+  const x = v => m.l + v * (W - m.l - m.r);
+  [0, .25, .5, .75, 1].forEach(v => { grid(svg, x(v), x(v), m.t, H - m.b); label(svg, x(v), H - m.b + 18, (v*100) + "%", {"text-anchor": "middle"}); });
+  E2.forEach((d, i) => {
+    const y0 = m.t + row * i, c = css({dm: "--dm", gen: "--gen", ref: "--ref", neutral: "--neutral"}[d.g]);
+    el("text", {x: m.l - 12, y: y0 + row / 2 + 4, "text-anchor": "end", "font-size": 12, fill: css("--ink")}, svg, d.n);
+    [["s", 0.45, y0 + 8, "static"], ["d", 1, y0 + 24, "dynamic"]].forEach(([k, op, yy, lab]) => {
+      const v = d[k], n = k === "s" ? d.ns : d.nd, bh = 13, [lo, hi] = wilson(v, n);
+      el("rect", {x: x(0), y: yy, width: Math.max(3, x(v) - x(0)), height: bh, rx: 3, fill: c, "fill-opacity": op}, svg);
+      if (v > 0 && v < 1) {
+        el("line", {x1: x(lo), x2: x(hi), y1: yy + bh / 2, y2: yy + bh / 2, stroke: css("--ink-2"), "stroke-width": 1.2}, svg);
+        [lo, hi].forEach(q => el("line", {x1: x(q), x2: x(q), y1: yy + 3, y2: yy + bh - 3, stroke: css("--ink-2"), "stroke-width": 1.2}, svg));
+      }
+      label(svg, Math.max(x(v), x(hi)) + 8, yy + 10.5, Math.round(v * 100) + "% " + lab, {fill: css("--ink-2"), "font-size": 10.5});
+      const hit = el("rect", {x: m.l, y: yy - 2, width: W - m.l - m.r, height: bh + 4, fill: "transparent", tabindex: 0, "aria-label": `${d.n}, ${lab}: ${pct(v)}`}, svg);
+      hover(box, svg, W, tip, hit, x(v), yy, `<b>${d.n}</b> · ${lab} world<br>${pct(v)} (95% CI ${Math.round(lo*100)}–${Math.round(hi*100)}%, n=${n})`);
+    });
+  });
+}
+
+function cascade() {
+  const box = document.getElementById("cascade"); box.innerHTML = ""; const tip = tipFor(box);
+  const W = 760, H = 330, m = {l: 56, r: 30, t: 18, b: 46};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Cascade accuracy versus share of decisions escalated"}, box);
+  const x = v => m.l + v / 0.5 * (W - m.l - m.r);
+  const y = v => m.t + (1 - (v - 0.86) / (0.93 - 0.86)) * (H - m.t - m.b);
+  [0.86, 0.88, 0.90, 0.92].forEach(v => { grid(svg, m.l, W - m.r, y(v), y(v)); label(svg, m.l - 8, y(v) + 4, (v*100) + "%", {"text-anchor": "end"}); });
+  [0, .1, .2, .3, .4, .5].forEach(v => label(svg, x(v), H - m.b + 18, (v*100) + "%", {"text-anchor": "middle"}));
+  label(svg, (W + m.l) / 2, H - 8, "share of decisions sent to 27B thinking", {"text-anchor": "middle", fill: css("--ink-2")});
+  label(svg, 14, (H - m.b) / 2, "decision accuracy", {"text-anchor": "middle", fill: css("--ink-2"), transform: `rotate(-90 14 ${(H - m.b) / 2})`});
+  el("line", {x1: m.l, x2: W - m.r, y1: y(S2ACC), y2: y(S2ACC), stroke: css("--gen"), "stroke-width": 2, "stroke-dasharray": "6 4"}, svg);
+  label(svg, W - m.r, y(S2ACC) - 8, "27B thinking alone, 91.0%", {"text-anchor": "end", fill: css("--ink")});
+  label(svg, m.l + 6, y(S1ACC) - 8, "Kev-4B fine-tuned alone, 87.7%", {fill: css("--ink")});
+  el("line", {x1: m.l, x2: x(0.12), y1: y(S1ACC), y2: y(S1ACC), stroke: css("--dm"), "stroke-width": 2, "stroke-dasharray": "2 3"}, svg);
+  const pts = [[0, S1ACC], ...CASCADE.map(c => [c[1], c[2]])];
+  el("path", {d: pts.map((p, i) => (i ? "L" : "M") + x(p[0]) + " " + y(p[1])).join(" "), fill: "none", stroke: css("--ref"), "stroke-width": 2, "stroke-linejoin": "round"}, svg);
+  CASCADE.forEach(([tau, e, a]) => {
+    const cx = x(e), cy = y(a), best = tau === 0.8;
+    el("circle", {cx, cy, r: best ? 7 : 5, fill: css("--ref"), stroke: css("--panel"), "stroke-width": 2}, svg);
+    if (best) el("text", {x: cx + 4, y: cy + 22, "font-size": 11.5, "font-weight": 600, fill: css("--ink")}, svg, "τ = 0.8: 91.7%");
+    const hit = el("circle", {cx, cy, r: 14, fill: "transparent", tabindex: 0, "aria-label": `tau ${tau}: ${pct(a)} with ${Math.round(e*100)}% escalated`}, svg);
+    hover(box, svg, W, tip, hit, cx, cy, `<b>τ = ${tau}</b><br>${pct(a)} accuracy<br>${Math.round(e * 100)}% of decisions escalated`);
+  });
+}
+
+function draw() { scatter(); dumbbell(); bars(); cascade(); }
+keys(); e1table(); draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+</script>
