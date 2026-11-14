@@ -111,7 +111,7 @@ def ppo(a):
     os.makedirs(a.out, exist_ok=True)
     for s in [int(x) for x in a.seeds.split(",")]:
         for tag, pol, title in (("before", a.a, "Before RL: behaviour cloning (40 demos)"),
-                                ("after", a.b, "After PPO, reward = zero-shot Elephant-1 judge")):
+                                ("after", a.b, a.after_title)):
             ll_rl.scene = _SCENE   # dry run without video to learn which object/destination this seed commands
             e0 = ll_rl.rl_episode(s, torch.load(os.path.join(pol, "policy.pt")), stochastic=False)
             CUR["goal"] = "Commanded: " + dest_text(e0["oid"], e0["dest"])
@@ -134,5 +134,6 @@ if __name__ == "__main__":
     y = sub.add_parser("scan"); y.add_argument("--a", required=True); y.add_argument("--b", required=True); y.add_argument("--n", type=int, default=40)
     z = sub.add_parser("ppo"); z.add_argument("--a", required=True); z.add_argument("--b", required=True); z.add_argument("--seeds", required=True)
     z.add_argument("--out", required=True)
+    z.add_argument("--after_title", default="After PPO, reward = zero-shot Elephant-1 judge")
     a = ap.parse_args()
     {"examples": examples, "scan": scan, "ppo": ppo}[a.cmd](a)

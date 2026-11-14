@@ -56,7 +56,8 @@ class QEV:
         path = local_model_dir(model)
         if adapter:   # merge a LoRA adapter from OneJev's trainer into a local copy of the base weights
             path = merge_adapter(path, adapter)
-        self.eng = MMDecisionEngine(path, device="cuda:0", cuda_graphs=cuda_graphs, quantize=quantize, gpu_preprocess=True)
+        kw = {"head_dtype": os.environ["QEV_HEAD_DTYPE"]} if os.environ.get("QEV_HEAD_DTYPE") else {}   # e.g. bfloat16 on a 24 GB GPU
+        self.eng = MMDecisionEngine(path, device="cuda:0", cuda_graphs=cuda_graphs, quantize=quantize, gpu_preprocess=True, **kw)
         self.name = model + (f"+{adapter}" if adapter else "")
 
     def request(self, it, extra_questions=None):

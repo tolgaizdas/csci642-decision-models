@@ -27,4 +27,18 @@ The same scene with the starting controller (left: behaviour cloning on 40 demos
 
 Over the first 30 held-out scenes the two controllers succeed 73% and 83% (logged over 200 scenes: 72.5% → 82%).
 
-The run with the **fine-tuned** judge as reward reached 89.5%, but its controller was not saved, so it can't be rendered.
+## `ppo_finetuned_judge_before_after.mp4` (48 s)
+
+Same layout, but the right side was trained with the **fine-tuned** Elephant-1 judge as the only reward. This is a re-run on a Colab L4 (2026-11-13), because the original run's controller was not saved. The judge's output layer was kept in bf16 to fit the 22 GB GPU.
+
+Success over 200 held-out scenes by PPO iteration:
+
+| Iteration | 0 | 10 | 20 | 30 | 40 | 50 |
+|---|---|---|---|---|---|---|
+| Success | 72.5% | 80.5% | 85.5% | 86.5% | 89% | **90%** |
+
+The original run reached 89.5%. During training the judge agreed with the simulator on 96.7% of episodes, with 0.75% false positives.
+
+The five scenes shown (900004, 900006, 900021, 900026, 900028) are all the scenes among the first 30 held-out ones where the outcome changed. All five went from failure to success, and none of the 30 went the other way (73% → 90%).
+
+Checkpoints from every evaluation are in `colab_results/run_p3/results_p3/ll/ppo_judge_ft_l4/` (not in the repo).

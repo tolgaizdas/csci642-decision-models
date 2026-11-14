@@ -184,6 +184,7 @@ def main():
                  steps=float(np.mean([r["steps"] for r in R])))
         log["curve"].append(s); print("eval", s, flush=True)
         json.dump(log, open(os.path.join(a.out, "log.json"), "w"), indent=1)
+        torch.save(sd, os.path.join(a.out, f"policy_it{it}.pt"))   # every evaluated checkpoint, for videos
 
     t0 = time.time()
     evaluate(0)
