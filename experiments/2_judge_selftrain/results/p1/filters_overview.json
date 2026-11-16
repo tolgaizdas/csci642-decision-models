@@ -1,0 +1,254 @@
+[
+ {
+  "rule": "all",
+  "description": "every practice attempt",
+  "label": "success",
+  "kept": 300,
+  "kept_success": 46,
+  "kept_failures": 254,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "oracle",
+  "description": "every real success",
+  "label": "success",
+  "kept": 46,
+  "kept_success": 46,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top1_s0",
+  "description": "1 random attempts per task (seed 0), no judge",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 3,
+  "kept_failures": 7,
+  "tasks_with_kept_success": 3
+ },
+ {
+  "rule": "oracle_top1_s0",
+  "description": "up to 1 random real successes per task (seed 0)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 10,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top1_s1",
+  "description": "1 random attempts per task (seed 1), no judge",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 0,
+  "kept_failures": 10,
+  "tasks_with_kept_success": 0
+ },
+ {
+  "rule": "oracle_top1_s1",
+  "description": "up to 1 random real successes per task (seed 1)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 10,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top1_s2",
+  "description": "1 random attempts per task (seed 2), no judge",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 2,
+  "kept_failures": 8,
+  "tasks_with_kept_success": 2
+ },
+ {
+  "rule": "oracle_top1_s2",
+  "description": "up to 1 random real successes per task (seed 2)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 10,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top3_s0",
+  "description": "3 random attempts per task (seed 0), no judge",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 6,
+  "kept_failures": 24,
+  "tasks_with_kept_success": 6
+ },
+ {
+  "rule": "oracle_top3_s0",
+  "description": "up to 3 random real successes per task (seed 0)",
+  "label": "success",
+  "kept": 28,
+  "kept_success": 28,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top3_s1",
+  "description": "3 random attempts per task (seed 1), no judge",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 5,
+  "kept_failures": 25,
+  "tasks_with_kept_success": 5
+ },
+ {
+  "rule": "oracle_top3_s1",
+  "description": "up to 3 random real successes per task (seed 1)",
+  "label": "success",
+  "kept": 28,
+  "kept_success": 28,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top3_s2",
+  "description": "3 random attempts per task (seed 2), no judge",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 4,
+  "kept_failures": 26,
+  "tasks_with_kept_success": 4
+ },
+ {
+  "rule": "oracle_top3_s2",
+  "description": "up to 3 random real successes per task (seed 2)",
+  "label": "success",
+  "kept": 28,
+  "kept_success": 28,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top5_s0",
+  "description": "5 random attempts per task (seed 0), no judge",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 5,
+  "kept_failures": 45,
+  "tasks_with_kept_success": 3
+ },
+ {
+  "rule": "oracle_top5_s0",
+  "description": "up to 5 random real successes per task (seed 0)",
+  "label": "success",
+  "kept": 40,
+  "kept_success": 40,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top5_s1",
+  "description": "5 random attempts per task (seed 1), no judge",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 7,
+  "kept_failures": 43,
+  "tasks_with_kept_success": 5
+ },
+ {
+  "rule": "oracle_top5_s1",
+  "description": "up to 5 random real successes per task (seed 1)",
+  "label": "success",
+  "kept": 40,
+  "kept_success": 40,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "random_top5_s2",
+  "description": "5 random attempts per task (seed 2), no judge",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 9,
+  "kept_failures": 41,
+  "tasks_with_kept_success": 7
+ },
+ {
+  "rule": "oracle_top5_s2",
+  "description": "up to 5 random real successes per task (seed 2)",
+  "label": "success",
+  "kept": 40,
+  "kept_success": 40,
+  "kept_failures": 0,
+  "tasks_with_kept_success": 10
+ },
+ {
+  "rule": "judge_top1",
+  "description": "the judge's 1 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 7,
+  "kept_failures": 3,
+  "tasks_with_kept_success": 7
+ },
+ {
+  "rule": "judge_top3",
+  "description": "the judge's 3 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 20,
+  "kept_failures": 10,
+  "tasks_with_kept_success": 8
+ },
+ {
+  "rule": "judge_top5",
+  "description": "the judge's 5 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 29,
+  "kept_failures": 21,
+  "tasks_with_kept_success": 9
+ },
+ {
+  "rule": "judge_t0.5",
+  "description": "every attempt with p_cor >= 0.5 (pre-registered rule)",
+  "label": "success",
+  "kept": 22,
+  "kept_success": 16,
+  "kept_failures": 6,
+  "tasks_with_kept_success": 3
+ },
+ {
+  "rule": "judge_yesno_top1",
+  "description": "the judge's 1 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 4,
+  "kept_failures": 6,
+  "tasks_with_kept_success": 4
+ },
+ {
+  "rule": "judge_yesno_top3",
+  "description": "the judge's 3 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 11,
+  "kept_failures": 19,
+  "tasks_with_kept_success": 5
+ },
+ {
+  "rule": "judge_yesno_top5",
+  "description": "the judge's 5 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 15,
+  "kept_failures": 35,
+  "tasks_with_kept_success": 6
+ },
+ {
+  "rule": "judge_yesno_t0.5",
+  "description": "every attempt with p_yes >= 0.5 (pre-registered rule)",
+  "label": "success",
+  "kept": 15,
+  "kept_success": 10,
+  "kept_failures": 5,
+  "tasks_with_kept_success": 4
+ }
+]

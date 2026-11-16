@@ -1,0 +1,302 @@
+[
+ {
+  "practice": 1,
+  "rule": "all",
+  "seed": 0,
+  "success": 0.384,
+  "success_at_end": 0.388,
+  "n_eval": 500,
+  "kept": 300,
+  "kept_failures": 254
+ },
+ {
+  "practice": 1,
+  "rule": "all",
+  "seed": 1,
+  "success": 0.372,
+  "success_at_end": 0.368,
+  "n_eval": 500,
+  "kept": 300,
+  "kept_failures": 254
+ },
+ {
+  "practice": 1,
+  "rule": "all",
+  "seed": 2,
+  "success": 0.314,
+  "success_at_end": 0.316,
+  "n_eval": 500,
+  "kept": 300,
+  "kept_failures": 254
+ },
+ {
+  "practice": 1,
+  "rule": "judge_t0.5",
+  "seed": 0,
+  "success": 0.434,
+  "success_at_end": 0.424,
+  "n_eval": 500,
+  "kept": 22,
+  "kept_failures": 6
+ },
+ {
+  "practice": 1,
+  "rule": "judge_t0.5",
+  "seed": 1,
+  "success": 0.418,
+  "success_at_end": 0.4,
+  "n_eval": 500,
+  "kept": 22,
+  "kept_failures": 6
+ },
+ {
+  "practice": 1,
+  "rule": "judge_t0.5",
+  "seed": 2,
+  "success": 0.408,
+  "success_at_end": 0.396,
+  "n_eval": 500,
+  "kept": 22,
+  "kept_failures": 6
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top1",
+  "seed": 0,
+  "success": 0.518,
+  "success_at_end": 0.506,
+  "n_eval": 500,
+  "kept": 10,
+  "kept_failures": 3
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top1",
+  "seed": 1,
+  "success": 0.518,
+  "success_at_end": 0.51,
+  "n_eval": 500,
+  "kept": 10,
+  "kept_failures": 3
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top1",
+  "seed": 2,
+  "success": 0.546,
+  "success_at_end": 0.518,
+  "n_eval": 500,
+  "kept": 10,
+  "kept_failures": 3
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top3",
+  "seed": 0,
+  "success": 0.566,
+  "success_at_end": 0.53,
+  "n_eval": 500,
+  "kept": 30,
+  "kept_failures": 10
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top3",
+  "seed": 1,
+  "success": 0.524,
+  "success_at_end": 0.508,
+  "n_eval": 500,
+  "kept": 30,
+  "kept_failures": 10
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top3",
+  "seed": 2,
+  "success": 0.524,
+  "success_at_end": 0.484,
+  "n_eval": 500,
+  "kept": 30,
+  "kept_failures": 10
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top5",
+  "seed": 0,
+  "success": 0.472,
+  "success_at_end": 0.48,
+  "n_eval": 500,
+  "kept": 50,
+  "kept_failures": 21
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top5",
+  "seed": 1,
+  "success": 0.488,
+  "success_at_end": 0.474,
+  "n_eval": 500,
+  "kept": 50,
+  "kept_failures": 21
+ },
+ {
+  "practice": 1,
+  "rule": "judge_top5",
+  "seed": 2,
+  "success": 0.47,
+  "success_at_end": 0.462,
+  "n_eval": 500,
+  "kept": 50,
+  "kept_failures": 21
+ },
+ {
+  "practice": 1,
+  "rule": "oracle",
+  "seed": 0,
+  "success": 0.61,
+  "success_at_end": 0.598,
+  "n_eval": 500,
+  "kept": 46,
+  "kept_failures": 0
+ },
+ {
+  "practice": 1,
+  "rule": "oracle",
+  "seed": 1,
+  "success": 0.612,
+  "success_at_end": 0.582,
+  "n_eval": 500,
+  "kept": 46,
+  "kept_failures": 0
+ },
+ {
+  "practice": 1,
+  "rule": "oracle",
+  "seed": 2,
+  "success": 0.57,
+  "success_at_end": 0.544,
+  "n_eval": 500,
+  "kept": 46,
+  "kept_failures": 0
+ },
+ {
+  "practice": 1,
+  "rule": "oracle_top3",
+  "seed": 0,
+  "success": 0.658,
+  "success_at_end": 0.634,
+  "n_eval": 500,
+  "kept": 28,
+  "kept_failures": 0
+ },
+ {
+  "practice": 1,
+  "rule": "oracle_top3",
+  "seed": 1,
+  "success": 0.588,
+  "success_at_end": 0.572,
+  "n_eval": 500,
+  "kept": 28,
+  "kept_failures": 0
+ },
+ {
+  "practice": 1,
+  "rule": "oracle_top3",
+  "seed": 2,
+  "success": 0.592,
+  "success_at_end": 0.568,
+  "n_eval": 500,
+  "kept": 28,
+  "kept_failures": 0
+ },
+ {
+  "practice": 1,
+  "rule": "random_top1",
+  "seed": 0,
+  "success": 0.432,
+  "success_at_end": 0.424,
+  "n_eval": 500,
+  "kept": 10,
+  "kept_failures": 7
+ },
+ {
+  "practice": 1,
+  "rule": "random_top1",
+  "seed": 1,
+  "success": 0.308,
+  "success_at_end": 0.298,
+  "n_eval": 500,
+  "kept": 10,
+  "kept_failures": 10
+ },
+ {
+  "practice": 1,
+  "rule": "random_top1",
+  "seed": 2,
+  "success": 0.51,
+  "success_at_end": 0.494,
+  "n_eval": 500,
+  "kept": 10,
+  "kept_failures": 8
+ },
+ {
+  "practice": 1,
+  "rule": "random_top3",
+  "seed": 0,
+  "success": 0.442,
+  "success_at_end": 0.438,
+  "n_eval": 500,
+  "kept": 30,
+  "kept_failures": 24
+ },
+ {
+  "practice": 1,
+  "rule": "random_top3",
+  "seed": 1,
+  "success": 0.308,
+  "success_at_end": 0.298,
+  "n_eval": 500,
+  "kept": 30,
+  "kept_failures": 25
+ },
+ {
+  "practice": 1,
+  "rule": "random_top3",
+  "seed": 2,
+  "success": 0.366,
+  "success_at_end": 0.374,
+  "n_eval": 500,
+  "kept": 30,
+  "kept_failures": 26
+ },
+ {
+  "practice": 1,
+  "rule": "random_top5",
+  "seed": 0,
+  "success": 0.264,
+  "success_at_end": 0.272,
+  "n_eval": 500,
+  "kept": 50,
+  "kept_failures": 45
+ },
+ {
+  "practice": 1,
+  "rule": "random_top5",
+  "seed": 1,
+  "success": 0.364,
+  "success_at_end": 0.356,
+  "n_eval": 500,
+  "kept": 50,
+  "kept_failures": 43
+ },
+ {
+  "practice": 1,
+  "rule": "random_top5",
+  "seed": 2,
+  "success": 0.456,
+  "success_at_end": 0.434,
+  "n_eval": 500,
+  "kept": 50,
+  "kept_failures": 41
+ }
+]

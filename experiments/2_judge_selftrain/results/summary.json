@@ -1,0 +1,352 @@
+{
+ "start_policy": {
+  "n": 500,
+  "success": 0.452,
+  "success_at_end": 0.448,
+  "by_task": {
+   "0": 0.34,
+   "1": 0.3,
+   "2": 0.56,
+   "3": 0.44,
+   "4": 0.5,
+   "5": 0.22,
+   "6": 0.3,
+   "7": 0.52,
+   "8": 0.76,
+   "9": 0.58
+  },
+  "sec": 243.354975938797
+ },
+ "practice_seeds": [
+  1
+ ],
+ "train_seeds": [
+  0,
+  1,
+  2
+ ],
+ "rules": {
+  "all": {
+   "runs": 3,
+   "success_mean": 0.3566666666666667,
+   "success_sd": 0.03743438704364389,
+   "success_at_end_mean": 0.35733333333333334,
+   "success_at_end_sd": 0.037166292972710284,
+   "kept_mean": 300.0,
+   "kept_failures_mean": 254.0,
+   "gap_closed_all_to_oracle": 0.0
+  },
+  "judge_t0.5": {
+   "runs": 3,
+   "success_mean": 0.42,
+   "success_sd": 0.013114877048604014,
+   "success_at_end_mean": 0.40666666666666673,
+   "success_at_end_sd": 0.015143755588800711,
+   "kept_mean": 22.0,
+   "kept_failures_mean": 6.0,
+   "gap_closed_all_to_oracle": 0.26315789473684204
+  },
+  "judge_top1": {
+   "runs": 3,
+   "success_mean": 0.5273333333333333,
+   "success_sd": 0.016165807537309534,
+   "success_at_end_mean": 0.5113333333333333,
+   "success_at_end_sd": 0.006110100926607792,
+   "kept_mean": 10.0,
+   "kept_failures_mean": 3.0,
+   "gap_closed_all_to_oracle": 0.7091412742382273
+  },
+  "judge_top3": {
+   "runs": 3,
+   "success_mean": 0.5379999999999999,
+   "success_sd": 0.02424871130596424,
+   "success_at_end_mean": 0.5073333333333333,
+   "success_at_end_sd": 0.023007245235649884,
+   "kept_mean": 30.0,
+   "kept_failures_mean": 10.0,
+   "gap_closed_all_to_oracle": 0.7534626038781161
+  },
+  "judge_top5": {
+   "runs": 3,
+   "success_mean": 0.4766666666666666,
+   "success_sd": 0.009865765724632504,
+   "success_at_end_mean": 0.472,
+   "success_at_end_sd": 0.009165151389911658,
+   "kept_mean": 50.0,
+   "kept_failures_mean": 21.0,
+   "gap_closed_all_to_oracle": 0.49861495844875336
+  },
+  "oracle": {
+   "runs": 3,
+   "success_mean": 0.5973333333333333,
+   "success_sd": 0.023692474191889166,
+   "success_at_end_mean": 0.5746666666666667,
+   "success_at_end_sd": 0.027736858750286256,
+   "kept_mean": 46.0,
+   "kept_failures_mean": 0.0,
+   "gap_closed_all_to_oracle": 1.0
+  },
+  "oracle_top3": {
+   "runs": 3,
+   "success_mean": 0.6126666666666667,
+   "success_sd": 0.03931072796748155,
+   "success_at_end_mean": 0.5913333333333334,
+   "success_at_end_sd": 0.03700450423034115,
+   "kept_mean": 28.0,
+   "kept_failures_mean": 0.0,
+   "gap_closed_all_to_oracle": 1.063711911357341
+  },
+  "random_top1": {
+   "runs": 3,
+   "success_mean": 0.4166666666666667,
+   "success_sd": 0.1018691971762482,
+   "success_at_end_mean": 0.4053333333333333,
+   "success_at_end_sd": 0.09932438438436622,
+   "kept_mean": 10.0,
+   "kept_failures_mean": 8.333333333333334,
+   "gap_closed_all_to_oracle": 0.24930747922437682
+  },
+  "random_top3": {
+   "runs": 3,
+   "success_mean": 0.37200000000000005,
+   "success_sd": 0.06720119046564578,
+   "success_at_end_mean": 0.36999999999999994,
+   "success_at_end_sd": 0.07008566187174094,
+   "kept_mean": 30.0,
+   "kept_failures_mean": 25.0,
+   "gap_closed_all_to_oracle": 0.06371191135734088
+  },
+  "random_top5": {
+   "runs": 3,
+   "success_mean": 0.36133333333333334,
+   "success_sd": 0.09602777376016448,
+   "success_at_end_mean": 0.35400000000000004,
+   "success_at_end_sd": 0.08101851640211637,
+   "kept_mean": 50.0,
+   "kept_failures_mean": 43.0,
+   "gap_closed_all_to_oracle": 0.01939058171745147
+  }
+ },
+ "comparisons": {
+  "judge_top1 vs random_top1 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.11066666666666669,
+   "ci95": [
+    -0.1118908458713537,
+    0.33322417920468705
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "judge_top1 vs random_top1 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.10600000000000002,
+   "ci95": [
+    -0.13316836316146274,
+    0.34516836316146277
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "judge_top1 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.17066666666666666,
+   "ci95": [
+    0.03786877731429608,
+    0.3034645560190372
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "judge_top1 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.154,
+   "ci95": [
+    0.046511094451566745,
+    0.26148890554843324
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "random_top1 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.06,
+   "ci95": [
+    -0.26399427951328613,
+    0.38399427951328613
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "random_top1 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.04799999999999999,
+   "ci95": [
+    -0.2611379339151592,
+    0.3571379339151592
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top3 vs random_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.166,
+   "ci95": [
+    0.0504315344683795,
+    0.2815684655316205
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "judge_top3 vs random_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.13733333333333334,
+   "ci95": [
+    -0.020599728547677193,
+    0.29526639521434384
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "judge_top3 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.18133333333333335,
+   "ci95": [
+    0.109273248900657,
+    0.2533934177660097
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "judge_top3 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.15,
+   "ci95": [
+    0.1111933966272062,
+    0.18880660337279379
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "oracle_top3 vs judge_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.07466666666666666,
+   "ci95": [
+    0.03704445603990445,
+    0.11228887729342887
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "oracle_top3 vs judge_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.08399999999999996,
+   "ci95": [
+    0.03431323583354072,
+    0.1336867641664592
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "random_top3 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.015333333333333329,
+   "ci95": [
+    -0.15551497433298345,
+    0.18618164099965012
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "random_top3 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.01266666666666666,
+   "ci95": [
+    -0.16546806324801838,
+    0.1908013965813517
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top5 vs random_top5 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.1153333333333333,
+   "ci95": [
+    -0.1263677934888458,
+    0.35703446015551243
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "judge_top5 vs random_top5 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.118,
+   "ci95": [
+    -0.10559043874906629,
+    0.34159043874906625
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "judge_top5 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.11999999999999998,
+   "ci95": [
+    0.035095220173812725,
+    0.20490477982618724
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "judge_top5 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.11466666666666665,
+   "ci95": [
+    0.04504607105173539,
+    0.18428726228159792
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "random_top5 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.0046666666666666705,
+   "ci95": [
+    -0.3219206709452567,
+    0.33125400427859003
+   ],
+   "a_wins": 1,
+   "b_wins": 2,
+   "verdict": "no clear difference"
+  },
+  "random_top5 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": -0.003333333333333336,
+   "ci95": [
+    -0.29459837108036163,
+    0.2879317044136949
+   ],
+   "a_wins": 1,
+   "b_wins": 2,
+   "verdict": "no clear difference"
+  }
+ }
+}

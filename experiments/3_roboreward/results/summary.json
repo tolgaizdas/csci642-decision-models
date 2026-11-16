@@ -1,0 +1,71 @@
+{
+ "success_definition": "human score >= 5",
+ "expected_videos": 2831,
+ "common_videos": 2831,
+ "models": {
+  "elephant": {
+   "scored": 2831,
+   "parse_failures": 0,
+   "missing": 0,
+   "all_scored": {
+    "n": 2831,
+    "auc_success": 0.8646150412449927,
+    "mae": 0.89579653832568,
+    "mae_expected": 0.7976850310303147,
+    "exact": 0.46414694454256444,
+    "mae_oxe": 0.7673402512288368,
+    "mae_roboarena": 1.131
+   },
+   "common_set": {
+    "n": 2831,
+    "auc_success": 0.8646150412449927,
+    "mae": 0.89579653832568,
+    "mae_expected": 0.7976850310303147,
+    "exact": 0.46414694454256444,
+    "mae_oxe": 0.7673402512288368,
+    "mae_roboarena": 1.131
+   }
+  },
+  "roboreward-8b-video": {
+   "scored": 2831,
+   "parse_failures": 2,
+   "missing": 0,
+   "all_scored": {
+    "n": 2831,
+    "auc_success": 0.8670948470113852,
+    "mae": 0.6167432002825857,
+    "mae_expected": 0.6004887729192507,
+    "exact": 0.6012009890498057,
+    "mae_oxe": 0.3921354451119607,
+    "mae_roboarena": 1.028
+   },
+   "common_set": {
+    "n": 2831,
+    "auc_success": 0.8670948470113852,
+    "mae": 0.6167432002825857,
+    "mae_expected": 0.6004887729192507,
+    "exact": 0.6012009890498057,
+    "mae_oxe": 0.3921354451119607,
+    "mae_roboarena": 1.028
+   }
+  }
+ },
+ "differences": {
+  "elephant - roboreward-8b-video": {
+   "auc_success": {
+    "diff": -0.0024798057663925066,
+    "ci95": [
+     -0.022969924301781755,
+     0.018737157403055593
+    ]
+   },
+   "mae": {
+    "diff": 0.2790533380430943,
+    "ci95": [
+     0.23595019427764038,
+     0.32250088308018365
+    ]
+   }
+  }
+ }
+}
