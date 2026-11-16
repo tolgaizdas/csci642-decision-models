@@ -1,0 +1,31 @@
+{
+ "backend": "kev",
+ "model": null,
+ "s2_model": null,
+ "tau": 0.8,
+ "realtime": 0,
+ "disturb": 0.0,
+ "wall_s": 45.544429540634155,
+ "n": 90,
+ "success": 0.4,
+ "decision_acc": 0.6895688119547768,
+ "mean_sim_time_success": 15.689143658108403,
+ "mean_think_time": 0.23604888888888892,
+ "mean_steps": 7.688888888888889,
+ "escalation_rate": 0.0,
+ "disturbances": 0.0,
+ "success@60s": 0.4,
+ "success@120s": 0.4,
+ "success@240s": 0.4,
+ "by_family": {
+  "attribute": 0.7,
+  "category_sort": 0.1,
+  "color_match": 0.3,
+  "commonsense": 0.5,
+  "count": 0.2,
+  "negation": 0.0,
+  "proximity": 0.3,
+  "region": 0.9,
+  "stack_order": 0.6
+ }
+}

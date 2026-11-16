@@ -1,0 +1,27 @@
+e1 kev4b                              acc=0.725 lat_median_s=0.031 mean_out_tokens=0 parse_fail=0.000
+      {'attribute': 0.83, 'category_sort': 0.76, 'color_match': 0.67, 'commonsense': 0.73, 'count': 0.74, 'negation': 0.75, 'proximity': 0.52, 'region': 0.82, 'stack_order': 0.71}
+e1 kev4b_ft                           acc=0.888 lat_median_s=0.030 mean_out_tokens=0 parse_fail=0.000
+      {'attribute': 0.98, 'category_sort': 0.97, 'color_match': 0.97, 'commonsense': 0.78, 'count': 0.99, 'negation': 0.83, 'proximity': 0.61, 'region': 0.93, 'stack_order': 0.93}
+e1 kev9b                              acc=0.788 lat_median_s=0.042 mean_out_tokens=0 parse_fail=0.000
+      {'attribute': 0.96, 'category_sort': 0.81, 'color_match': 0.72, 'commonsense': 0.77, 'count': 0.83, 'negation': 0.82, 'proximity': 0.56, 'region': 0.9, 'stack_order': 0.74}
+e1 q4_gen                             acc=0.668 lat_median_s=0.062 mean_out_tokens=2.000 parse_fail=0.000
+      {'attribute': 0.84, 'category_sort': 0.72, 'color_match': 0.57, 'commonsense': 0.71, 'count': 0.56, 'negation': 0.69, 'proximity': 0.55, 'region': 0.76, 'stack_order': 0.6}
+e1 q4_letter                          acc=0.669 lat_median_s=0.053 mean_out_tokens=1.000 parse_fail=0.000
+      {'attribute': 0.84, 'category_sort': 0.72, 'color_match': 0.57, 'commonsense': 0.71, 'count': 0.56, 'negation': 0.69, 'proximity': 0.56, 'region': 0.76, 'stack_order': 0.6}
+e1 q4_think                           acc=0.717 lat_median_s=5.539 mean_out_tokens=2291.505 parse_fail=0.217
+      {'attribute': 0.88, 'category_sort': 0.7, 'color_match': 0.72, 'commonsense': 0.68, 'count': 0.67, 'negation': 0.75, 'proximity': 0.53, 'region': 0.76, 'stack_order': 0.75}
+e1 q9_gen                             acc=0.722 lat_median_s=0.067 mean_out_tokens=2.000 parse_fail=0.000
+      {'attribute': 0.84, 'category_sort': 0.82, 'color_match': 0.62, 'commonsense': 0.69, 'count': 0.7, 'negation': 0.83, 'proximity': 0.51, 'region': 0.82, 'stack_order': 0.66}
+e1 q9_letter                          acc=0.722 lat_median_s=0.055 mean_out_tokens=1.000 parse_fail=0.000
+      {'attribute': 0.84, 'category_sort': 0.82, 'color_match': 0.62, 'commonsense': 0.69, 'count': 0.7, 'negation': 0.83, 'proximity': 0.51, 'region': 0.82, 'stack_order': 0.66}
+e1 q9_think                           acc=0.720 lat_median_s=10.057 mean_out_tokens=2249.335 parse_fail=0.222
+      {'attribute': 0.85, 'category_sort': 0.72, 'color_match': 0.74, 'commonsense': 0.75, 'count': 0.75, 'negation': 0.76, 'proximity': 0.48, 'region': 0.67, 'stack_order': 0.75}
+e2 kev4b_dynamic                      success=0.311 success@60s=0.311 success@120s=0.311 decision_acc=0.687 mean_sim_time_success=14.282 mean_think_time=0.218 escalation_rate=0.000
+e2 kev4b_ft_dynamic                   success=0.711 success@60s=0.700 success@120s=0.711 decision_acc=0.865 mean_sim_time_success=16.973 mean_think_time=0.255 escalation_rate=0.000
+e2 kev4b_ft_static                    success=0.722 success@60s=0.711 success@120s=0.722 decision_acc=0.875 mean_sim_time_success=13.510 mean_think_time=0.215 escalation_rate=0.000
+e2 kev4b_static                       success=0.400 success@60s=0.400 success@120s=0.400 decision_acc=0.690 mean_sim_time_success=15.689 mean_think_time=0.236 escalation_rate=0.000
+e2 oracle_dynamic                     success=1.000 success@60s=1.000 success@120s=1.000 decision_acc=1.000 mean_sim_time_success=17.780 mean_think_time=0.000 escalation_rate=0.000
+e2 oracle_static                      success=1.000 success@60s=1.000 success@120s=1.000 decision_acc=1.000 mean_sim_time_success=14.266 mean_think_time=0.000 escalation_rate=0.000
+e2 q4_gen_dynamic                     success=0.178 success@60s=0.178 success@120s=0.178 decision_acc=0.506 mean_sim_time_success=12.284 mean_think_time=0.288 escalation_rate=0.000
+e2 random_dynamic                     success=0.044 success@60s=0.033 success@120s=0.044 decision_acc=0.280 mean_sim_time_success=37.100 mean_think_time=0.000 escalation_rate=0.000
+e2 random_static                      success=0.044 success@60s=0.044 success@120s=0.044 decision_acc=0.299 mean_sim_time_success=33.060 mean_think_time=0.000 escalation_rate=0.000

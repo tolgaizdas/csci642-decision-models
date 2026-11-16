@@ -1,0 +1,195 @@
+{
+ "args": {
+  "init": "../colab_results/run_ll/bc40",
+  "demos_from": null,
+  "reward": "priv",
+  "judge": "qev:elephant-1",
+  "iters": 30,
+  "eps": 64,
+  "eval_n": 200,
+  "eval_every": 10,
+  "procs": 8,
+  "bc_w": 0.5,
+  "lr": 0.0001,
+  "out": "../colab_results/run_ll/ppo_priv"
+ },
+ "curve": [
+  {
+   "it": 0,
+   "success": 0.705,
+   "pick": 0.77,
+   "steps": 50.735
+  },
+  {
+   "it": 10,
+   "success": 0.8,
+   "pick": 0.84,
+   "steps": 44.505
+  },
+  {
+   "it": 20,
+   "success": 0.585,
+   "pick": 0.6,
+   "steps": 47.335
+  },
+  {
+   "it": 30,
+   "success": 0.86,
+   "pick": 0.87,
+   "steps": 43.655
+  }
+ ],
+ "judge_acc": [],
+ "train": [
+  {
+   "it": 1,
+   "success": 0.671875,
+   "reward": 0.671875
+  },
+  {
+   "it": 2,
+   "success": 0.6875,
+   "reward": 0.6875
+  },
+  {
+   "it": 3,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 4,
+   "success": 0.734375,
+   "reward": 0.734375
+  },
+  {
+   "it": 5,
+   "success": 0.578125,
+   "reward": 0.578125
+  },
+  {
+   "it": 6,
+   "success": 0.59375,
+   "reward": 0.59375
+  },
+  {
+   "it": 7,
+   "success": 0.703125,
+   "reward": 0.703125
+  },
+  {
+   "it": 8,
+   "success": 0.65625,
+   "reward": 0.65625
+  },
+  {
+   "it": 9,
+   "success": 0.703125,
+   "reward": 0.703125
+  },
+  {
+   "it": 10,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 11,
+   "success": 0.5625,
+   "reward": 0.5625
+  },
+  {
+   "it": 12,
+   "success": 0.703125,
+   "reward": 0.703125
+  },
+  {
+   "it": 13,
+   "success": 0.78125,
+   "reward": 0.78125
+  },
+  {
+   "it": 14,
+   "success": 0.65625,
+   "reward": 0.65625
+  },
+  {
+   "it": 15,
+   "success": 0.703125,
+   "reward": 0.703125
+  },
+  {
+   "it": 16,
+   "success": 0.75,
+   "reward": 0.75
+  },
+  {
+   "it": 17,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 18,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 19,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 20,
+   "success": 0.609375,
+   "reward": 0.609375
+  },
+  {
+   "it": 21,
+   "success": 0.734375,
+   "reward": 0.734375
+  },
+  {
+   "it": 22,
+   "success": 0.734375,
+   "reward": 0.734375
+  },
+  {
+   "it": 23,
+   "success": 0.703125,
+   "reward": 0.703125
+  },
+  {
+   "it": 24,
+   "success": 0.765625,
+   "reward": 0.765625
+  },
+  {
+   "it": 25,
+   "success": 0.8125,
+   "reward": 0.8125
+  },
+  {
+   "it": 26,
+   "success": 0.796875,
+   "reward": 0.796875
+  },
+  {
+   "it": 27,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 28,
+   "success": 0.6875,
+   "reward": 0.6875
+  },
+  {
+   "it": 29,
+   "success": 0.71875,
+   "reward": 0.71875
+  },
+  {
+   "it": 30,
+   "success": 0.796875,
+   "reward": 0.796875
+  }
+ ]
+}

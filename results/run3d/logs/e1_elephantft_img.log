@@ -1,0 +1,21 @@
+{
+ "backend": "qev:/content/runs/elephant-robot3d/merged",
+ "obs": "image",
+ "n": 923,
+ "acc": 0.8418201516793066,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.08236395150015596,
+ "lat_p90_s": 0.08383812869760732,
+ "mean_out_tokens": 0.0,
+ "wall_s": 77.57126069068909,
+ "by_family": {
+  "attribute": 0.8434782608695652,
+  "color_match": 0.7327586206896551,
+  "count": 0.9553571428571429,
+  "negation": 0.925,
+  "proximity": 0.6796116504854369,
+  "region": 0.8803418803418803,
+  "shape_sort": 0.7416666666666667,
+  "stack_order": 0.9583333333333334
+ }
+}

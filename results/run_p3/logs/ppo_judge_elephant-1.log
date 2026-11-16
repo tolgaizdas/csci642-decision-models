@@ -1,0 +1,67 @@
+eval {'it': 0, 'success': 0.725, 'pick': 0.77, 'steps': 50.78}
+it 1 train_success 0.711 reward 0.604 steps 5605 44s judge_acc 0.875
+it 2 train_success 0.727 reward 0.583 steps 5709 71s judge_acc 0.828
+it 3 train_success 0.578 reward 0.479 steps 5355 98s judge_acc 0.812
+it 4 train_success 0.703 reward 0.571 steps 5459 126s judge_acc 0.766
+it 5 train_success 0.680 reward 0.543 steps 5567 153s judge_acc 0.828
+it 6 train_success 0.688 reward 0.544 steps 5548 181s judge_acc 0.789
+it 7 train_success 0.664 reward 0.539 steps 5291 208s judge_acc 0.805
+it 8 train_success 0.664 reward 0.540 steps 5568 236s judge_acc 0.789
+it 9 train_success 0.641 reward 0.567 steps 5333 263s judge_acc 0.883
+it 10 train_success 0.688 reward 0.552 steps 5369 291s judge_acc 0.844
+eval {'it': 10, 'success': 0.76, 'pick': 0.775, 'steps': 45.735}
+it 11 train_success 0.719 reward 0.608 steps 5220 331s judge_acc 0.797
+it 12 train_success 0.688 reward 0.615 steps 5216 359s judge_acc 0.852
+it 13 train_success 0.773 reward 0.640 steps 5240 386s judge_acc 0.820
+it 14 train_success 0.648 reward 0.570 steps 5499 414s judge_acc 0.852
+it 15 train_success 0.695 reward 0.593 steps 5186 441s judge_acc 0.844
+it 16 train_success 0.680 reward 0.596 steps 5407 469s judge_acc 0.852
+it 17 train_success 0.680 reward 0.620 steps 5340 496s judge_acc 0.859
+it 18 train_success 0.719 reward 0.637 steps 5443 524s judge_acc 0.812
+it 19 train_success 0.711 reward 0.633 steps 5368 551s judge_acc 0.844
+it 20 train_success 0.617 reward 0.557 steps 5247 579s judge_acc 0.828
+eval {'it': 20, 'success': 0.825, 'pick': 0.855, 'steps': 42.25}
+it 21 train_success 0.703 reward 0.648 steps 5052 619s judge_acc 0.805
+it 22 train_success 0.641 reward 0.595 steps 5224 646s judge_acc 0.828
+it 23 train_success 0.695 reward 0.592 steps 5203 673s judge_acc 0.820
+it 24 train_success 0.695 reward 0.596 steps 5298 701s judge_acc 0.828
+it 25 train_success 0.664 reward 0.584 steps 5230 728s judge_acc 0.828
+it 26 train_success 0.734 reward 0.608 steps 5116 755s judge_acc 0.805
+it 27 train_success 0.688 reward 0.622 steps 5014 783s judge_acc 0.828
+it 28 train_success 0.703 reward 0.656 steps 5079 810s judge_acc 0.805
+it 29 train_success 0.711 reward 0.618 steps 5168 837s judge_acc 0.852
+it 30 train_success 0.734 reward 0.631 steps 5161 864s judge_acc 0.820
+eval {'it': 30, 'success': 0.845, 'pick': 0.85, 'steps': 42.455}
+it 31 train_success 0.695 reward 0.624 steps 5240 904s judge_acc 0.867
+it 32 train_success 0.664 reward 0.611 steps 4979 932s judge_acc 0.852
+it 33 train_success 0.680 reward 0.627 steps 5084 959s judge_acc 0.836
+it 34 train_success 0.766 reward 0.655 steps 5102 986s judge_acc 0.805
+it 35 train_success 0.766 reward 0.643 steps 5312 1013s judge_acc 0.805
+it 36 train_success 0.719 reward 0.598 steps 5119 1040s judge_acc 0.789
+it 37 train_success 0.648 reward 0.599 steps 4987 1067s judge_acc 0.820
+it 38 train_success 0.680 reward 0.595 steps 5014 1094s judge_acc 0.812
+it 39 train_success 0.750 reward 0.607 steps 5074 1121s judge_acc 0.828
+it 40 train_success 0.711 reward 0.630 steps 5121 1148s judge_acc 0.852
+eval {'it': 40, 'success': 0.875, 'pick': 0.895, 'steps': 41.01}
+it 41 train_success 0.680 reward 0.632 steps 5079 1188s judge_acc 0.844
+it 42 train_success 0.641 reward 0.587 steps 5141 1215s judge_acc 0.820
+it 43 train_success 0.625 reward 0.580 steps 5218 1243s judge_acc 0.805
+it 44 train_success 0.766 reward 0.680 steps 5222 1270s judge_acc 0.781
+it 45 train_success 0.648 reward 0.589 steps 5499 1297s judge_acc 0.844
+it 46 train_success 0.766 reward 0.675 steps 5179 1325s judge_acc 0.781
+it 47 train_success 0.766 reward 0.669 steps 5203 1352s judge_acc 0.867
+it 48 train_success 0.703 reward 0.635 steps 5177 1379s judge_acc 0.711
+it 49 train_success 0.734 reward 0.667 steps 5031 1406s judge_acc 0.812
+it 50 train_success 0.703 reward 0.654 steps 5151 1433s judge_acc 0.859
+eval {'it': 50, 'success': 0.85, 'pick': 0.87, 'steps': 41.455}
+it 51 train_success 0.727 reward 0.665 steps 5226 1474s judge_acc 0.805
+it 52 train_success 0.711 reward 0.602 steps 5168 1501s judge_acc 0.836
+it 53 train_success 0.672 reward 0.629 steps 5013 1528s judge_acc 0.883
+it 54 train_success 0.688 reward 0.647 steps 5209 1555s judge_acc 0.844
+it 55 train_success 0.766 reward 0.707 steps 5151 1582s judge_acc 0.781
+it 56 train_success 0.641 reward 0.655 steps 5065 1609s judge_acc 0.836
+it 57 train_success 0.688 reward 0.674 steps 5047 1636s judge_acc 0.852
+it 58 train_success 0.648 reward 0.631 steps 4916 1663s judge_acc 0.828
+it 59 train_success 0.773 reward 0.708 steps 5106 1690s judge_acc 0.875
+it 60 train_success 0.750 reward 0.728 steps 4760 1717s judge_acc 0.844
+eval {'it': 60, 'success': 0.82, 'pick': 0.885, 'steps': 38.895}

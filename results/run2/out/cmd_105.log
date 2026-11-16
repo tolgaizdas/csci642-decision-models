@@ -1,0 +1,12 @@
+[04:01:48] start q27_letter
+[04:07:43] FAILED q27_letter
+[04:07:43] start q27_think
+[04:08:40] FAILED q27_think
+[04:08:41] start q4_think_dynamic
+[04:12:08] FAILED q4_think_dynamic
+[04:12:08] start q4_think_static
+[04:12:53] FAILED q4_think_static
+[04:12:53] start q4_gen_static
+[04:13:38] FAILED q4_gen_static
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+[04:13:51] kev setup

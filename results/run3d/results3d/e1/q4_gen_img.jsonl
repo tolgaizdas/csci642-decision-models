@@ -1,0 +1,924 @@
+{"backend": "vllm:gen:Qwen/Qwen3.5-4B", "obs": "image", "n": 923, "acc": 0.5200433369447454, "parse_fail": 0.0, "lat_median_s": 0.13791003899996213, "lat_p90_s": 0.13966421279992575, "mean_out_tokens": 2.2340195016251356, "wall_s": 62.036293506622314, "by_family": {"attribute": 0.7391304347826086, "color_match": 0.4051724137931034, "count": 0.48214285714285715, "negation": 0.525, "proximity": 0.5145631067961165, "region": 0.6495726495726496, "shape_sort": 0.35, "stack_order": 0.5}}
+{"id": "eval-0", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.13886244500008615, "ntok": 2, "probs": null, "valid": ["done"], "text": "E"}
+{"id": "eval-1", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": 0.13900118299989117, "ntok": 2, "probs": null, "valid": ["r2"], "text": "B"}
+{"id": "eval-2", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.1350796880001326, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "E"}
+{"id": "eval-3", "family": "color_match", "kind": "place", "choice": "r2", "correct": true, "parse_fail": false, "latency_s": 0.13657447800005684, "ntok": 2, "probs": null, "valid": ["r2"], "text": "C"}
+{"id": "eval-4", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.13829412299992327, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-5", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": 0.13563636300023063, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-6", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.13934474300003785, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o4"], "text": "G"}
+{"id": "eval-7", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": 0.13725172000022212, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-8", "family": "attribute", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": 0.13774908200002756, "ntok": 2, "probs": null, "valid": ["o4"], "text": "A"}
+{"id": "eval-9", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": 0.13618536800004222, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-10", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.13718599200001336, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-11", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.13685923200000616, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-12", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.13899747000004936, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-13", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.13644733199998882, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-14", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.1404322640000828, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3", "o4"], "text": "F"}
+{"id": "eval-15", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.13940394099972764, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-16", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.13888098300003549, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-17", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": 0.1372033430002375, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-18", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.1374780460000693, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-19", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": 0.14005035900026996, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-20", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": 0.13829173100020853, "ntok": 2, "probs": null, "valid": ["o3"], "text": "D"}
+{"id": "eval-21", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.13791003899996213, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-22", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.13940678199969625, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-23", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.1384993689998737, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-24", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.13872232699986853, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-25", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.13627281100025357, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-26", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.13669451700025093, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-27", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": 0.13825084600011905, "ntok": 2, "probs": null, "valid": ["r0"], "text": "C"}
+{"id": "eval-28", "family": "color_match", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.13786331699975563, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-29", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": 0.13429668200024025, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-30", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.19351997200010373, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-31", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": 0.13908457100023952, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-32", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.1381749629999831, "ntok": 2, "probs": null, "valid": ["o3"], "text": "G"}
+{"id": "eval-33", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": 0.1361753799997132, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-34", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": 0.13710374799984493, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3", "o4"], "text": "D"}
+{"id": "eval-35", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": 0.1388933339999312, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-36", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": 0.14336212500029433, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-37", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": 0.1376661160002186, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-38", "family": "attribute", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": 0.13792205900017507, "ntok": 2, "probs": null, "valid": ["o5"], "text": "B"}
+{"id": "eval-39", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": 0.1374281170001268, "ntok": 2, "probs": null, "valid": ["o1"], "text": "G"}
+{"id": "eval-40", "family": "negation", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o5"], "text": "C"}
+{"id": "eval-41", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-42", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-43", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-44", "family": "stack_order", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "B"}
+{"id": "eval-45", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-46", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o2"], "text": "A"}
+{"id": "eval-47", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-48", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "G"}
+{"id": "eval-49", "family": "region", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o4"], "text": "A"}
+{"id": "eval-50", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-51", "family": "proximity", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-52", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-53", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-54", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-55", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-56", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-57", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "E"}
+{"id": "eval-58", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-59", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-60", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3"], "text": "F"}
+{"id": "eval-61", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "F"}
+{"id": "eval-62", "family": "shape_sort", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-63", "family": "shape_sort", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3"], "text": "C"}
+{"id": "eval-64", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-65", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-66", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-67", "family": "attribute", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "F"}
+{"id": "eval-68", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "F"}
+{"id": "eval-69", "family": "negation", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3", "o4"], "text": "A"}
+{"id": "eval-70", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-71", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-72", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-73", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-74", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-75", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-76", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-77", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-78", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-79", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-80", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "G"}
+{"id": "eval-81", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-82", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-83", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-84", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-85", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-86", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-87", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-88", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-89", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o5"], "text": "G"}
+{"id": "eval-90", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-91", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-92", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-93", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "F"}
+{"id": "eval-94", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-95", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-96", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "F"}
+{"id": "eval-97", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-98", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-99", "family": "negation", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-100", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "G"}
+{"id": "eval-101", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-102", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-103", "family": "stack_order", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "B"}
+{"id": "eval-104", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-105", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-106", "family": "stack_order", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "B"}
+{"id": "eval-107", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3"], "text": "D"}
+{"id": "eval-108", "family": "region", "kind": "pick", "choice": "o4", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "E"}
+{"id": "eval-109", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-110", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-111", "family": "proximity", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3", "o4"], "text": "E"}
+{"id": "eval-112", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-113", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-114", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3", "o4"], "text": "G"}
+{"id": "eval-115", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-116", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-117", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-118", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-119", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o4", "o5"], "text": "G. the task is complete; stop"}
+{"id": "eval-120", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4", "o5"], "text": "G"}
+{"id": "eval-121", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "C"}
+{"id": "eval-122", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-123", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-124", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-125", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3"], "text": "F"}
+{"id": "eval-126", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-127", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-128", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-129", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-130", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-131", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-132", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "G"}
+{"id": "eval-133", "family": "negation", "kind": "pick", "choice": "o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "C"}
+{"id": "eval-134", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "C"}
+{"id": "eval-135", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-136", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-137", "family": "stack_order", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "A"}
+{"id": "eval-138", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2"], "text": "F"}
+{"id": "eval-139", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-140", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "F"}
+{"id": "eval-141", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-142", "family": "proximity", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "A"}
+{"id": "eval-143", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-144", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-145", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-146", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-147", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-148", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-149", "family": "color_match", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-150", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-151", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-152", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-153", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-154", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-155", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3"], "text": "D"}
+{"id": "eval-156", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-157", "family": "attribute", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "A"}
+{"id": "eval-158", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-159", "family": "attribute", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-160", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-161", "family": "negation", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3"], "text": "D"}
+{"id": "eval-162", "family": "negation", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "B"}
+{"id": "eval-163", "family": "negation", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2"], "text": "B"}
+{"id": "eval-164", "family": "negation", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "D"}
+{"id": "eval-165", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-166", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-167", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-168", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-169", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-170", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "G"}
+{"id": "eval-171", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "G"}
+{"id": "eval-172", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-173", "family": "proximity", "kind": "pick", "choice": "o4", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "E"}
+{"id": "eval-174", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-175", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-176", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-177", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-178", "family": "count", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "C"}
+{"id": "eval-179", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-180", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-181", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o0", "o1"], "text": "E. the task is complete; stop"}
+{"id": "eval-182", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-183", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o0"], "text": "E. the task is complete; stop"}
+{"id": "eval-184", "family": "color_match", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-185", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3"], "text": "G"}
+{"id": "eval-186", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-187", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-188", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-189", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-190", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-191", "family": "attribute", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "F"}
+{"id": "eval-192", "family": "attribute", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-193", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3", "o4"], "text": "G"}
+{"id": "eval-194", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "G"}
+{"id": "eval-195", "family": "negation", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-196", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3", "o4"], "text": "G"}
+{"id": "eval-197", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o2"], "text": "A"}
+{"id": "eval-198", "family": "stack_order", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "B"}
+{"id": "eval-199", "family": "stack_order", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "D"}
+{"id": "eval-200", "family": "stack_order", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "D"}
+{"id": "eval-201", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "D"}
+{"id": "eval-202", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-203", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-204", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-205", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3"], "text": "F"}
+{"id": "eval-206", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-207", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-208", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-209", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-210", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-211", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-212", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-213", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-214", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-215", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-216", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-217", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3"], "text": "D"}
+{"id": "eval-218", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-219", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-220", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-221", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-222", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-223", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-224", "family": "negation", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "B"}
+{"id": "eval-225", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o4"], "text": "F"}
+{"id": "eval-226", "family": "negation", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-227", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-228", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-229", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "C"}
+{"id": "eval-230", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "C"}
+{"id": "eval-231", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-232", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-233", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-234", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3"], "text": "B"}
+{"id": "eval-235", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-236", "family": "proximity", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 8, "probs": null, "valid": ["o0"], "text": "A. pick up object 1"}
+{"id": "eval-237", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-238", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-239", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-240", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-241", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-242", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-243", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-244", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o2"], "text": "E. the task is complete; stop"}
+{"id": "eval-245", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-246", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-247", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "G"}
+{"id": "eval-248", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-249", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-250", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-251", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-252", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-253", "family": "attribute", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "B"}
+{"id": "eval-254", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-255", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "F"}
+{"id": "eval-256", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-257", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "F"}
+{"id": "eval-258", "family": "negation", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2"], "text": "C"}
+{"id": "eval-259", "family": "stack_order", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "B"}
+{"id": "eval-260", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-261", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-262", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "D"}
+{"id": "eval-263", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-264", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o4"], "text": "B"}
+{"id": "eval-265", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-266", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-267", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-268", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o1"], "text": "E. the task is complete; stop"}
+{"id": "eval-269", "family": "proximity", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "D"}
+{"id": "eval-270", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-271", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-272", "family": "count", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "C"}
+{"id": "eval-273", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-274", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-275", "family": "color_match", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-276", "family": "color_match", "kind": "place", "choice": "r2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r2"], "text": "C"}
+{"id": "eval-277", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-278", "family": "shape_sort", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3"], "text": "B"}
+{"id": "eval-279", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-280", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "G"}
+{"id": "eval-281", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3", "o4"], "text": "G"}
+{"id": "eval-282", "family": "attribute", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-283", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-284", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-285", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-286", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-287", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-288", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-289", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-290", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-291", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-292", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "E"}
+{"id": "eval-293", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "F"}
+{"id": "eval-294", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "F"}
+{"id": "eval-295", "family": "region", "kind": "pick", "choice": "o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "C"}
+{"id": "eval-296", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-297", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-298", "family": "proximity", "kind": "pick", "choice": "o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "C"}
+{"id": "eval-299", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-300", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-301", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-302", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-303", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o5"], "text": "G"}
+{"id": "eval-304", "family": "color_match", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "F"}
+{"id": "eval-305", "family": "color_match", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o5"], "text": "B"}
+{"id": "eval-306", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-307", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-308", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-309", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-310", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "F"}
+{"id": "eval-311", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-312", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-313", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "F"}
+{"id": "eval-314", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-315", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-316", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-317", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3"], "text": "F"}
+{"id": "eval-318", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o5"], "text": "G"}
+{"id": "eval-319", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-320", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-321", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-322", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-323", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4"], "text": "F"}
+{"id": "eval-324", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-325", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3"], "text": "D"}
+{"id": "eval-326", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o4"], "text": "F"}
+{"id": "eval-327", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-328", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-329", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-330", "family": "proximity", "kind": "pick", "choice": "o4", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "E"}
+{"id": "eval-331", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-332", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-333", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-334", "family": "color_match", "kind": "place", "choice": "r2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r2"], "text": "C"}
+{"id": "eval-335", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4"], "text": "G"}
+{"id": "eval-336", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4"], "text": "G"}
+{"id": "eval-337", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o0"], "text": "G. the task is complete; stop"}
+{"id": "eval-338", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-339", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-340", "family": "shape_sort", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3"], "text": "A"}
+{"id": "eval-341", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-342", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-343", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-344", "family": "attribute", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "A"}
+{"id": "eval-345", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-346", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o4", "o5"], "text": "G"}
+{"id": "eval-347", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "G"}
+{"id": "eval-348", "family": "negation", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-349", "family": "negation", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-350", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-351", "family": "stack_order", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "C"}
+{"id": "eval-352", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "C"}
+{"id": "eval-353", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-354", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-355", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-356", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o4"], "text": "B"}
+{"id": "eval-357", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2"], "text": "F"}
+{"id": "eval-358", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-359", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "F"}
+{"id": "eval-360", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-361", "family": "proximity", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-362", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-363", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-364", "family": "count", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-365", "family": "count", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "D"}
+{"id": "eval-366", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o3"], "text": "E. the task is complete; stop"}
+{"id": "eval-367", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o1", "o3"], "text": "E. the task is complete; stop"}
+{"id": "eval-368", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-369", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-370", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-371", "family": "shape_sort", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-372", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-373", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-374", "family": "attribute", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-375", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-376", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-377", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-378", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o5"], "text": "G"}
+{"id": "eval-379", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o5"], "text": "G"}
+{"id": "eval-380", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-381", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-382", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-383", "family": "stack_order", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-384", "family": "stack_order", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-385", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4", "o5"], "text": "G"}
+{"id": "eval-386", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-387", "family": "region", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o4"], "text": "E"}
+{"id": "eval-388", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-389", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-390", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-391", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "F"}
+{"id": "eval-392", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "F"}
+{"id": "eval-393", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-394", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-395", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-396", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-397", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3"], "text": "F"}
+{"id": "eval-398", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-399", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-400", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-401", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-402", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-403", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3", "o4"], "text": "F"}
+{"id": "eval-404", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-405", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-406", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-407", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "G"}
+{"id": "eval-408", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-409", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-410", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3"], "text": "G"}
+{"id": "eval-411", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-412", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-413", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-414", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-415", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-416", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-417", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-418", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-419", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-420", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-421", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-422", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-423", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-424", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-425", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-426", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-427", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-428", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-429", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-430", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o1"], "text": "E. the task is complete; stop"}
+{"id": "eval-431", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-432", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-433", "family": "shape_sort", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o5"], "text": "B"}
+{"id": "eval-434", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3", "o5"], "text": "G"}
+{"id": "eval-435", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o5"], "text": "G"}
+{"id": "eval-436", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-437", "family": "attribute", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "F"}
+{"id": "eval-438", "family": "attribute", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "D"}
+{"id": "eval-439", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-440", "family": "attribute", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o5"], "text": "B"}
+{"id": "eval-441", "family": "negation", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-442", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o5"], "text": "G"}
+{"id": "eval-443", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-444", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-445", "family": "stack_order", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "B"}
+{"id": "eval-446", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-447", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-448", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-449", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-450", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-451", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-452", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-453", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-454", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "F"}
+{"id": "eval-455", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-456", "family": "count", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "B"}
+{"id": "eval-457", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-458", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-459", "family": "color_match", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "A"}
+{"id": "eval-460", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o2"], "text": "E. the task is complete; stop"}
+{"id": "eval-461", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-462", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-463", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-464", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o4"], "text": "F"}
+{"id": "eval-465", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-466", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-467", "family": "attribute", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3"], "text": "A"}
+{"id": "eval-468", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-469", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-470", "family": "attribute", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "A"}
+{"id": "eval-471", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3", "o5"], "text": "G"}
+{"id": "eval-472", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3", "o4", "o5"], "text": "G"}
+{"id": "eval-473", "family": "negation", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-474", "family": "negation", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3", "o4", "o5"], "text": "F"}
+{"id": "eval-475", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-476", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-477", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-478", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-479", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4"], "text": "F"}
+{"id": "eval-480", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-481", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "F"}
+{"id": "eval-482", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4", "o5"], "text": "G"}
+{"id": "eval-483", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-484", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-485", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3"], "text": "F"}
+{"id": "eval-486", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-487", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-488", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-489", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-490", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "F"}
+{"id": "eval-491", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "C"}
+{"id": "eval-492", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "C"}
+{"id": "eval-493", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-494", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-495", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3", "o4", "o5"], "text": "G"}
+{"id": "eval-496", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-497", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-498", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-499", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-500", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "F"}
+{"id": "eval-501", "family": "attribute", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "B"}
+{"id": "eval-502", "family": "negation", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3", "o4"], "text": "B"}
+{"id": "eval-503", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-504", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-505", "family": "negation", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-506", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-507", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-508", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-509", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-510", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-511", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "D"}
+{"id": "eval-512", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "D"}
+{"id": "eval-513", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-514", "family": "proximity", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "D"}
+{"id": "eval-515", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-516", "family": "proximity", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "D"}
+{"id": "eval-517", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-518", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-519", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-520", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-521", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-522", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-523", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "E"}
+{"id": "eval-524", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "E"}
+{"id": "eval-525", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "D"}
+{"id": "eval-526", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o4"], "text": "F"}
+{"id": "eval-527", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "D"}
+{"id": "eval-528", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-529", "family": "attribute", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-530", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-531", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-532", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "F"}
+{"id": "eval-533", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-534", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-535", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-536", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-537", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-538", "family": "stack_order", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "B"}
+{"id": "eval-539", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-540", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o4"], "text": "B"}
+{"id": "eval-541", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-542", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3"], "text": "B"}
+{"id": "eval-543", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-544", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "G"}
+{"id": "eval-545", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "G"}
+{"id": "eval-546", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-547", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-548", "family": "count", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "D"}
+{"id": "eval-549", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-550", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-551", "family": "count", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "B"}
+{"id": "eval-552", "family": "color_match", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "D"}
+{"id": "eval-553", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-554", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-555", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-556", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o4"], "text": "F"}
+{"id": "eval-557", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-558", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-559", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-560", "family": "attribute", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-561", "family": "attribute", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-562", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-563", "family": "negation", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o5"], "text": "F"}
+{"id": "eval-564", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-565", "family": "negation", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-566", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o5"], "text": "G"}
+{"id": "eval-567", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-568", "family": "stack_order", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "A"}
+{"id": "eval-569", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-570", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-571", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-572", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-573", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3"], "text": "D"}
+{"id": "eval-574", "family": "region", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-575", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-576", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o1", "o3", "o5"], "text": "G. the task is complete; stop"}
+{"id": "eval-577", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o1", "o3", "o4", "o5"], "text": "G. the task is complete; stop"}
+{"id": "eval-578", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-579", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-580", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-581", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-582", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-583", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-584", "family": "color_match", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "D"}
+{"id": "eval-585", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o0"], "text": "E. the task is complete; stop"}
+{"id": "eval-586", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-587", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-588", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-589", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-590", "family": "shape_sort", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o4"], "text": "C"}
+{"id": "eval-591", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-592", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-593", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-594", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-595", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-596", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o4"], "text": "G"}
+{"id": "eval-597", "family": "negation", "kind": "pick", "choice": "o5", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o4"], "text": "F"}
+{"id": "eval-598", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-599", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-600", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-601", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "D"}
+{"id": "eval-602", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-603", "family": "region", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o4"], "text": "E"}
+{"id": "eval-604", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-605", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-606", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-607", "family": "proximity", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-608", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-609", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-610", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-611", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-612", "family": "count", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-613", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-614", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-615", "family": "color_match", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-616", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-617", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "G"}
+{"id": "eval-618", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-619", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o5"], "text": "F"}
+{"id": "eval-620", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3", "o5"], "text": "G"}
+{"id": "eval-621", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-622", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-623", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-624", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-625", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-626", "family": "negation", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-627", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "G"}
+{"id": "eval-628", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "G"}
+{"id": "eval-629", "family": "negation", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3", "o5"], "text": "F"}
+{"id": "eval-630", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-631", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "C"}
+{"id": "eval-632", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "C"}
+{"id": "eval-633", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "D"}
+{"id": "eval-634", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-635", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-636", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "D"}
+{"id": "eval-637", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-638", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-639", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-640", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-641", "family": "count", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-642", "family": "count", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "A"}
+{"id": "eval-643", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-644", "family": "count", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-645", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o2"], "text": "G. the task is complete; stop"}
+{"id": "eval-646", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-647", "family": "color_match", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-648", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-649", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-650", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-651", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-652", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-653", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-654", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-655", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-656", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-657", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-658", "family": "negation", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3", "o5"], "text": "D"}
+{"id": "eval-659", "family": "negation", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3", "o5"], "text": "A"}
+{"id": "eval-660", "family": "negation", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3", "o5"], "text": "F"}
+{"id": "eval-661", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-662", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-663", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-664", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-665", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-666", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-667", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-668", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-669", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "F"}
+{"id": "eval-670", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-671", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-672", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-673", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-674", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-675", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-676", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-677", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-678", "family": "color_match", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-679", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-680", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "F"}
+{"id": "eval-681", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-682", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-683", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o5"], "text": "G"}
+{"id": "eval-684", "family": "shape_sort", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o5"], "text": "C"}
+{"id": "eval-685", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-686", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-687", "family": "attribute", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-688", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-689", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-690", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3", "o4"], "text": "F"}
+{"id": "eval-691", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-692", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3", "o4"], "text": "F"}
+{"id": "eval-693", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "C"}
+{"id": "eval-694", "family": "stack_order", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "B"}
+{"id": "eval-695", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-696", "family": "stack_order", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "C"}
+{"id": "eval-697", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-698", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-699", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-700", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-701", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-702", "family": "count", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-703", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-704", "family": "count", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-705", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-706", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r2"], "text": "B"}
+{"id": "eval-707", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-708", "family": "color_match", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o4"], "text": "B"}
+{"id": "eval-709", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-710", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-711", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-712", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-713", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-714", "family": "attribute", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o4"], "text": "D"}
+{"id": "eval-715", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-716", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-717", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-718", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "G"}
+{"id": "eval-719", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-720", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-721", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o5"], "text": "G"}
+{"id": "eval-722", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "B"}
+{"id": "eval-723", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "D"}
+{"id": "eval-724", "family": "stack_order", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "B"}
+{"id": "eval-725", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-726", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-727", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3"], "text": "B"}
+{"id": "eval-728", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-729", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-730", "family": "proximity", "kind": "pick", "choice": "o5", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-731", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-732", "family": "count", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "D"}
+{"id": "eval-733", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1"], "text": "G"}
+{"id": "eval-734", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-735", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-736", "family": "color_match", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "A"}
+{"id": "eval-737", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-738", "family": "color_match", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "C"}
+{"id": "eval-739", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-740", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-741", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-742", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-743", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-744", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-745", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "G"}
+{"id": "eval-746", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-747", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-748", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-749", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-750", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "G"}
+{"id": "eval-751", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-752", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-753", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-754", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "C"}
+{"id": "eval-755", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-756", "family": "region", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "C"}
+{"id": "eval-757", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "G"}
+{"id": "eval-758", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2", "o3"], "text": "D"}
+{"id": "eval-759", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-760", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-761", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-762", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-763", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-764", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-765", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-766", "family": "count", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-767", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-768", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-769", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-770", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-771", "family": "shape_sort", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2", "o3"], "text": "B"}
+{"id": "eval-772", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-773", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-774", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-775", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-776", "family": "attribute", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3", "o4"], "text": "A"}
+{"id": "eval-777", "family": "attribute", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "G"}
+{"id": "eval-778", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-779", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o3"], "text": "F"}
+{"id": "eval-780", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-781", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-782", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-783", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-784", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-785", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-786", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o5"], "text": "G"}
+{"id": "eval-787", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-788", "family": "region", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o5"], "text": "D"}
+{"id": "eval-789", "family": "region", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-790", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-791", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "F"}
+{"id": "eval-792", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "F"}
+{"id": "eval-793", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-794", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-795", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-796", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-797", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-798", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-799", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-800", "family": "color_match", "kind": "place", "choice": "r2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r2"], "text": "C"}
+{"id": "eval-801", "family": "color_match", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "D"}
+{"id": "eval-802", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-803", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3", "o5"], "text": "G"}
+{"id": "eval-804", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-805", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-806", "family": "attribute", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-807", "family": "attribute", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "F"}
+{"id": "eval-808", "family": "attribute", "kind": "pick", "choice": "o5", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o5"], "text": "F"}
+{"id": "eval-809", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-810", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o4"], "text": "F"}
+{"id": "eval-811", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o4"], "text": "F"}
+{"id": "eval-812", "family": "negation", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o4"], "text": "D"}
+{"id": "eval-813", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o4"], "text": "F"}
+{"id": "eval-814", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-815", "family": "stack_order", "kind": "pick", "choice": "o0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "A"}
+{"id": "eval-816", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "B"}
+{"id": "eval-817", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "D"}
+{"id": "eval-818", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-819", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-820", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "G"}
+{"id": "eval-821", "family": "region", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-822", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-823", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-824", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-825", "family": "proximity", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-826", "family": "count", "kind": "place", "choice": "table", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-827", "family": "count", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "A"}
+{"id": "eval-828", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-829", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-830", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "C"}
+{"id": "eval-831", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-832", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o3"], "text": "E. the task is complete; stop"}
+{"id": "eval-833", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-834", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-835", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "B"}
+{"id": "eval-836", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o4"], "text": "F"}
+{"id": "eval-837", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o4"], "text": "D"}
+{"id": "eval-838", "family": "attribute", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o5"], "text": "B"}
+{"id": "eval-839", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-840", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-841", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-842", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-843", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-844", "family": "negation", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-845", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-846", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "C"}
+{"id": "eval-847", "family": "stack_order", "kind": "place", "choice": "on:o3", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "B"}
+{"id": "eval-848", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-849", "family": "stack_order", "kind": "place", "choice": "on:o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o2"], "text": "A"}
+{"id": "eval-850", "family": "region", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "B"}
+{"id": "eval-851", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-852", "family": "region", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-853", "family": "proximity", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "D"}
+{"id": "eval-854", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-855", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-856", "family": "count", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-857", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-858", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-859", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-860", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "C"}
+{"id": "eval-861", "family": "color_match", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-862", "family": "color_match", "kind": "place", "choice": "r2", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "C"}
+{"id": "eval-863", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o0", "o2", "o3"], "text": "E. the task is complete; stop"}
+{"id": "eval-864", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-865", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-866", "family": "shape_sort", "kind": "pick", "choice": "o1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o3"], "text": "B"}
+{"id": "eval-867", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-868", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-869", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "E"}
+{"id": "eval-870", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-871", "family": "attribute", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "E"}
+{"id": "eval-872", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-873", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-874", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-875", "family": "negation", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-876", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-877", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-878", "family": "stack_order", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "C"}
+{"id": "eval-879", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-880", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o4"], "text": "F"}
+{"id": "eval-881", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "F"}
+{"id": "eval-882", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-883", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-884", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-885", "family": "proximity", "kind": "pick", "choice": "o4", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "E"}
+{"id": "eval-886", "family": "proximity", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3", "o4"], "text": "G"}
+{"id": "eval-887", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-888", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o2"], "text": "G"}
+{"id": "eval-889", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-890", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-891", "family": "count", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-892", "family": "color_match", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "B"}
+{"id": "eval-893", "family": "color_match", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["o3"], "text": "E. the task is complete; stop"}
+{"id": "eval-894", "family": "color_match", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 9, "probs": null, "valid": ["done"], "text": "E. the task is complete; stop"}
+{"id": "eval-895", "family": "color_match", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-896", "family": "shape_sort", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3", "o4"], "text": "G"}
+{"id": "eval-897", "family": "shape_sort", "kind": "place", "choice": "r1", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-898", "family": "shape_sort", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r1"], "text": "A"}
+{"id": "eval-899", "family": "shape_sort", "kind": "pick", "choice": "o3", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2", "o3", "o5"], "text": "D"}
+{"id": "eval-900", "family": "attribute", "kind": "pick", "choice": "o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0"], "text": "A"}
+{"id": "eval-901", "family": "attribute", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-902", "family": "attribute", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "F"}
+{"id": "eval-903", "family": "negation", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o2", "o3", "o4"], "text": "B"}
+{"id": "eval-904", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3", "o4"], "text": "F"}
+{"id": "eval-905", "family": "negation", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o4"], "text": "F"}
+{"id": "eval-906", "family": "negation", "kind": "pick", "choice": "o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1", "o3", "o4"], "text": "B"}
+{"id": "eval-907", "family": "stack_order", "kind": "pick", "choice": "o2", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o2"], "text": "B"}
+{"id": "eval-908", "family": "stack_order", "kind": "place", "choice": "on:o0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o0"], "text": "A"}
+{"id": "eval-909", "family": "stack_order", "kind": "place", "choice": "on:o1", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["on:o1"], "text": "A"}
+{"id": "eval-910", "family": "stack_order", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "B"}
+{"id": "eval-911", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o1"], "text": "F"}
+{"id": "eval-912", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-913", "family": "region", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-914", "family": "region", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o3"], "text": "F"}
+{"id": "eval-915", "family": "proximity", "kind": "place", "choice": "r0", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "A"}
+{"id": "eval-916", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-917", "family": "proximity", "kind": "place", "choice": "r0", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["table"], "text": "A"}
+{"id": "eval-918", "family": "proximity", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-919", "family": "count", "kind": "pick", "choice": "done", "correct": true, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["done"], "text": "G"}
+{"id": "eval-920", "family": "count", "kind": "place", "choice": "table", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["r0"], "text": "B"}
+{"id": "eval-921", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}
+{"id": "eval-922", "family": "count", "kind": "pick", "choice": "done", "correct": false, "parse_fail": false, "latency_s": null, "ntok": 2, "probs": null, "valid": ["o0", "o1", "o2"], "text": "G"}

@@ -1,0 +1,10 @@
+(MainProcess pid=1739) INFO 11-11 04:04:33 [weight_utils.py:1144] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 28.75 GiB. Available RAM: 78.66 GiB.
+(MainProcess pid=1739) INFO 11-11 04:04:44 [model_runner.py:428] Model loading took 28.81 GiB memory and 121.524197 seconds
+[rank0]:     llm = LLM(args.model, gpu_memory_utilization=args.gpu_util, max_model_len=args.max_model_len, seed=0,
+[rank0]:     available_gpu_memory = self.model_executor.determine_available_memory()
+[rank0]:   File "/content/vv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 157, in determine_available_memory
+[rank0]:     return self.collective_rpc("determine_available_memory")
+[rank0]:   File "/content/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 700, in determine_available_memory
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+---
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: 'ninja'

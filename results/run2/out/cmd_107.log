@@ -1,0 +1,35 @@
+| kev4b | 0.710 | 0.761 | 0.606 | 0.607 | 0.841 | 0.031 | 0 | 0.031 + 0.00ms*tok |
+| kev4b_ft | 0.877 | 0.960 | 0.707 | 0.881 | 0.871 | 0.030 | 0 | 0.030 + 0.00ms*tok |
+| q27_letter | 0.790 | 0.811 | 0.747 | 0.726 | 0.871 | 0.156 | 1 | 0.156 + 0.00ms*tok |
+| q27_think | 0.910 | 0.910 | 0.909 | 0.923 | 0.894 | 21.451 | 1114 | -5.435 + 41.77ms*tok |
+| q4_think | 0.720 | 0.731 | 0.697 | 0.595 | 0.879 | 6.793 | 2292 | 0.557 + 7.34ms*tok |
+| q9_think | 0.717 | 0.736 | 0.677 | 0.583 | 0.886 | 12.831 | 2249 | 0.306 + 15.20ms*tok |
+| kev4b | 0.89 | 0.86 | 0.62 | 0.74 | 0.79 | 0.69 | 0.38 | 0.77 | 0.64 |
+| kev4b_ft | 1.00 | 0.97 | 1.00 | 0.77 | 1.00 | 0.83 | 0.50 | 0.87 | 0.92 |
+| q27_letter | 0.91 | 0.92 | 0.71 | 0.84 | 0.83 | 0.92 | 0.47 | 0.81 | 0.69 |
+| q27_think | 0.94 | 0.86 | 0.88 | 1.00 | 1.00 | 0.97 | 0.75 | 0.87 | 0.92 |
+| q4_think | 0.91 | 0.58 | 0.71 | 0.81 | 0.69 | 0.72 | 0.56 | 0.71 | 0.78 |
+| q9_think | 0.83 | 0.67 | 0.68 | 0.84 | 0.79 | 0.69 | 0.50 | 0.65 | 0.81 |
+  q27_letter: tau=0.5: coverage 0.97, acc on covered 0.804, acc on rest 0.333
+  q27_letter: tau=0.7: coverage 0.89, acc on covered 0.825, acc on rest 0.500
+  q27_letter: tau=0.9: coverage 0.77, acc on covered 0.849, acc on rest 0.588
+  q27_letter: cov@95%=0.29 cov@98%=0.17 ECE=0.137
+  q4_letter: tau=0.5: coverage 0.94, acc on covered 0.696, acc on rest 0.294
+  q4_letter: tau=0.7: coverage 0.74, acc on covered 0.770, acc on rest 0.397
+S1=kev4b_ft S2=q27_think n=300  S1 acc=0.877  S2 acc=0.910  S2 mean lat=41.09s
+  both correct 0.837, oracle-router upper bound 0.950
+  tau | escalated | acc | mean latency (s) | speed-up vs S2
+  0.30 | 0.01 | 0.880 | 0.85 | 48.4x
+  0.40 | 0.07 | 0.883 | 5.15 | 8.0x
+  0.50 | 0.14 | 0.887 | 9.32 | 4.4x
+  0.60 | 0.18 | 0.897 | 12.28 | 3.3x
+  0.70 | 0.25 | 0.907 | 17.06 | 2.4x
+  0.80 | 0.31 | 0.917 | 19.82 | 2.1x
+  0.90 | 0.37 | 0.917 | 23.15 | 1.8x
+  0.95 | 0.42 | 0.920 | 25.54 | 1.6x
+S1=kev4b S2=q27_think n=300  S1 acc=0.710  S2 acc=0.910  S2 mean lat=41.09s
+  both correct 0.690, oracle-router upper bound 0.930
+  tau | escalated | acc | mean latency (s) | speed-up vs S2
+  0.30 | 0.07 | 0.743 | 4.63 | 8.9x
+q27_think acc 0.91 parsed 0.997 acc_parsed 0.913 lat_med 21.45 tok 1114
+q27_letter acc 0.807 parsed 1.0 acc_parsed 0.807 lat_med 0.16 tok 1

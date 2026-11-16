@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "backend": "kev:jaredpalmer/kev-4b",
+ "obs": "text",
+ "n": 923,
+ "acc": 0.7280606717226435,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.029701619500087872,
+ "lat_p90_s": 0.030345351600089998,
+ "mean_out_tokens": 0.0,
+ "wall_s": 48.521909952163696,
+ "by_family": {
+  "attribute": 0.8608695652173913,
+  "color_match": 0.6896551724137931,
+  "count": 0.6339285714285714,
+  "negation": 0.6583333333333333,
+  "proximity": 0.5922330097087378,
+  "region": 0.7521367521367521,
+  "shape_sort": 0.925,
+  "stack_order": 0.6916666666666667
+ }
+}

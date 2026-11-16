@@ -1,0 +1,43 @@
++ pip install -q uv
++ uv venv -q /content/vv --python 3.12
++ uv pip install -q --python /content/vv/bin/python vllm==0.33.0 numpy
++ /content/vv/bin/python -c 'import vllm; print('\''vllm'\'', vllm.__version__)'
+vllm 0.33.0
++ set +x
+[04:01:48] start q27_letter
+[04:07:43] FAILED q27_letter
+[04:07:43] start q27_think
+[04:08:40] FAILED q27_think
+Traceback (most recent call last):
+  File "/content/dmrobot/cascade_sim.py", line 9, in <module>
+    S1, S2 = load(s1n), load(s2n)
+                        ~~~~^^^^^
+  File "/content/dmrobot/cascade_sim.py", line 7, in <lambda>
+    load = lambda n: {r["id"]: r for r in map(json.loads, list(open(f"{d}/{n}.jsonl"))[1:])}
+                                                               ~~~~^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/e1/q27_think.jsonl'
+[04:08:41] start q4_think_dynamic
+[04:12:08] FAILED q4_think_dynamic
+[04:12:08] start q4_think_static
+[04:12:53] FAILED q4_think_static
+[04:12:53] start q4_gen_static
+[04:13:38] FAILED q4_gen_static
+e1 kev4b                              acc=0.725 lat_median_s=0.031 mean_out_tokens=0 parse_fail=0.000
+e1 kev4b_ft                           acc=0.888 lat_median_s=0.030 mean_out_tokens=0 parse_fail=0.000
+e1 kev9b                              acc=0.788 lat_median_s=0.042 mean_out_tokens=0 parse_fail=0.000
+e1 q4_gen                             acc=0.668 lat_median_s=0.062 mean_out_tokens=2.000 parse_fail=0.000
+e1 q4_letter                          acc=0.669 lat_median_s=0.053 mean_out_tokens=1.000 parse_fail=0.000
+e1 q4_think                           acc=0.717 lat_median_s=5.539 mean_out_tokens=2291.505 parse_fail=0.217
+e1 q9_gen                             acc=0.722 lat_median_s=0.067 mean_out_tokens=2.000 parse_fail=0.000
+e1 q9_letter                          acc=0.722 lat_median_s=0.055 mean_out_tokens=1.000 parse_fail=0.000
+e1 q9_think                           acc=0.720 lat_median_s=10.057 mean_out_tokens=2249.335 parse_fail=0.222
+e2 kev4b_dynamic                      success=0.311 success@60s=0.311 success@120s=0.311 decision_acc=0.687 mean_sim_time_success=14.282 mean_think_time=0.218 escalation_rate=0.000
+e2 kev4b_ft_dynamic                   success=0.711 success@60s=0.700 success@120s=0.711 decision_acc=0.865 mean_sim_time_success=16.973 mean_think_time=0.255 escalation_rate=0.000
+e2 kev4b_ft_static                    success=0.722 success@60s=0.711 success@120s=0.722 decision_acc=0.875 mean_sim_time_success=13.510 mean_think_time=0.215 escalation_rate=0.000
+e2 kev4b_static                       success=0.400 success@60s=0.400 success@120s=0.400 decision_acc=0.690 mean_sim_time_success=15.689 mean_think_time=0.236 escalation_rate=0.000
+e2 oracle_dynamic                     success=1.000 success@60s=1.000 success@120s=1.000 decision_acc=1.000 mean_sim_time_success=17.780 mean_think_time=0.000 escalation_rate=0.000
+e2 oracle_static                      success=1.000 success@60s=1.000 success@120s=1.000 decision_acc=1.000 mean_sim_time_success=14.266 mean_think_time=0.000 escalation_rate=0.000
+e2 q4_gen_dynamic                     success=0.178 success@60s=0.178 success@120s=0.178 decision_acc=0.506 mean_sim_time_success=12.284 mean_think_time=0.288 escalation_rate=0.000
+e2 random_dynamic                     success=0.044 success@60s=0.033 success@120s=0.044 decision_acc=0.280 mean_sim_time_success=37.100 mean_think_time=0.000 escalation_rate=0.000
+e2 random_static                      success=0.044 success@60s=0.044 success@120s=0.044 decision_acc=0.299 mean_sim_time_success=33.060 mean_think_time=0.000 escalation_rate=0.000
+QUEUE_DONE

@@ -1,0 +1,40 @@
+[   377s] round 10: 98/144 finished
+[   490s] round 20: 124/144 finished
+[   543s] round 30: 134/144 finished
+{
+ "backend": "qev:/content/runs/el_base/merged",
+ "obs": "image",
+ "cascade_s2": null,
+ "tau": 0.6,
+ "done_check": null,
+ "realtime": 1,
+ "disturb": 0.05,
+ "wall_s": 551.443151473999,
+ "n": 144,
+ "success": 0.6111111111111112,
+ "decision_acc": 0.8399002843405644,
+ "mean_sim_time": 31.839374999997588,
+ "mean_think_time": 0.8658830328543243,
+ "mean_steps": 10.166666666666666,
+ "escalation_rate": 0.0,
+ "disturbances": 1.5902777777777777,
+ "ended": {
+  "done": 128,
+  "timeout": 0,
+  "step_limit": 16
+ },
+ "success@60s": 0.5833333333333334,
+ "success@120s": 0.6111111111111112,
+ "success@240s": 0.6111111111111112,
+ "by_family": {
+  "attribute": 0.9444444444444444,
+  "color_match": 0.4444444444444444,
+  "count": 0.7777777777777778,
+  "negation": 0.6666666666666666,
+  "proximity": 0.6111111111111112,
+  "region": 0.7777777777777778,
+  "shape_sort": 0.16666666666666666,
+  "stack_order": 0.5
+ },
+ "overrides": 0
+}

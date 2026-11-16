@@ -1,0 +1,5 @@
+train steps 74507
+step 0 loss 0.4318
+step 5000 loss 0.0273
+step 10000 loss 0.0235
+step 15000 loss 0.0087

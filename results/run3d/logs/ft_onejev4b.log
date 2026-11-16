@@ -1,0 +1,89 @@
+2026-11-11 09:34:53,438 INFO train.sft loaded 5663 rows from /content/dmrobot3d/data3d/train_onejev.jsonl (world size 1)
+2026-11-11 09:34:53,730 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-11 09:34:53,730 WARNING huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-11 09:34:53,735 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fconfig.json=&etag=%2299b84086bbd9506b7aaf9466de29b29f2b0b8ad1%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:54,032 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:54,038 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:54,284 INFO httpx HTTP Request: GET https://huggingface.co/api/models/OmniJev/OneJev1.6-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:54,531 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:54,537 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:54,779 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:55,009 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/chat_template.jinja "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:55,016 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/chat_template.jinja?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fchat_template.jinja=&etag=%22a585dec894e63da457d9440ec6aa7caa16d20860%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:55,255 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:55,495 INFO httpx HTTP Request: GET https://huggingface.co/api/models/OmniJev/OneJev1.6-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:55,725 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:55,731 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:55,962 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:56,197 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/chat_template.jinja "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:56,203 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/chat_template.jinja?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fchat_template.jinja=&etag=%22a585dec894e63da457d9440ec6aa7caa16d20860%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:56,429 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:56,662 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:56,668 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:56,898 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:57,143 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:57,148 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:57,391 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:57,629 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:57,636 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fconfig.json=&etag=%2299b84086bbd9506b7aaf9466de29b29f2b0b8ad1%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:57,899 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:57,906 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/tokenizer_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22875b7b0a3aabbd4e5e2888802dfbd5624a4a2060%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:58,137 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:34:58,144 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/tokenizer_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22875b7b0a3aabbd4e5e2888802dfbd5624a4a2060%22 "HTTP/1.1 200 OK"
+2026-11-11 09:34:58,391 INFO httpx HTTP Request: GET https://huggingface.co/api/models/OmniJev/OneJev1.6-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-11 09:34:58,626 INFO httpx HTTP Request: GET https://huggingface.co/api/models/OmniJev/OneJev1.6-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-11 09:35:00,480 INFO httpx HTTP Request: GET https://huggingface.co/api/models/OmniJev/OneJev1.6-4B "HTTP/1.1 200 OK"
+2026-11-11 09:35:00,746 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:35:00,752 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:35:00,989 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:35:01,220 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:35:01,463 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:35:01,469 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/processor_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 09:35:01,711 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:35:01,949 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 09:35:04,978 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:35:04,984 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fconfig.json=&etag=%2299b84086bbd9506b7aaf9466de29b29f2b0b8ad1%22 "HTTP/1.1 200 OK"
+2026-11-11 09:35:08,479 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:35:08,485 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/generation_config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fgeneration_config.json=&etag=%2231ec2a53cc9cde720b0a8fbc68b9c4e73ac5a18f%22 "HTTP/1.1 200 OK"
+2026-11-11 09:35:08,499 INFO train.sft model_type=qwen3_5 template_kwargs={'enable_thinking': False}
+2026-11-11 09:35:08,500 INFO train.sft LoRA target modules: 248 modules, kinds ['down_proj', 'gate_proj', 'in_proj_a', 'in_proj_b', 'in_proj_qkv', 'in_proj_z', 'k_proj', 'o_proj', 'out_proj', 'q_proj', 'up_proj', 'v_proj']
+2026-11-11 09:35:09,636 INFO train.sft LoRA autocast: 248 adapter layers take bf16 inputs; adapter weights stay fp32
+2026-11-11 09:35:09,649 INFO train.sft trainable 64.93M of 4604.20M parameters (1.410%)
+2026-11-11 09:35:14,655 INFO train.sft 353 steps per epoch, 250 total steps, 8 warmup, 0 rows dropped over max-len, planned in 5s
+train [..............................] 1/250 (0.4%) loss 2.2234 ce 1.5067 brier 0.7167 slot_acc 0.625 gnorm 12.350 lr 1.25e-05 rows/s 0.18 tok/s 74 s/step 89.5 mem 11.6G eta 6.2h
+train [..............................] 2/250 (0.8%) loss 1.1686 ce 0.8436 brier 0.3250 slot_acc 0.625 gnorm 9.590 lr 2.50e-05 rows/s 6.38 tok/s 2762 s/step 2.5 mem 12.3G eta 0.2h
+train [..............................] 3/250 (1.2%) loss 1.6850 ce 1.5550 brier 0.1300 slot_acc 0.562 gnorm 6.829 lr 3.75e-05 rows/s 7.15 tok/s 3220 s/step 2.2 mem 12.4G eta 0.2h
+train [..............................] 4/250 (1.6%) loss 1.6462 ce 1.0839 brier 0.5623 slot_acc 0.625 gnorm 12.511 lr 5.00e-05 rows/s 8.40 tok/s 3543 s/step 1.9 mem 12.4G eta 0.1h
+train [#.............................] 5/250 (2.0%) loss 1.1219 ce 0.6979 brier 0.4240 slot_acc 0.625 gnorm 10.291 lr 6.25e-05 rows/s 8.65 tok/s 3677 s/step 1.8 mem 12.4G eta 0.1h
+train [#.............................] 10/250 (4.0%) loss 1.9975 ce 1.4265 brier 0.5710 slot_acc 0.412 gnorm 11.190 lr 1.00e-04 rows/s 6.51 tok/s 2962 s/step 2.5 mem 12.6G eta 0.2h
+train [##............................] 20/250 (8.0%) loss 1.7576 ce 1.3128 brier 0.4448 slot_acc 0.506 gnorm 6.870 lr 9.94e-05 rows/s 6.96 tok/s 3221 s/step 2.3 mem 12.7G eta 0.1h
+train [####..........................] 30/250 (12.0%) loss 1.7482 ce 1.3302 brier 0.4180 slot_acc 0.475 gnorm 9.792 lr 9.80e-05 rows/s 6.82 tok/s 3178 s/step 2.3 mem 12.7G eta 0.1h
+train [#####.........................] 40/250 (16.0%) loss 1.2025 ce 0.8374 brier 0.3651 slot_acc 0.650 gnorm 5.060 lr 9.57e-05 rows/s 6.95 tok/s 3019 s/step 2.3 mem 12.7G eta 0.1h
+train [######........................] 50/250 (20.0%) loss 1.0580 ce 0.7085 brier 0.3495 slot_acc 0.713 gnorm 6.144 lr 9.28e-05 rows/s 7.24 tok/s 3178 s/step 2.2 mem 12.7G eta 0.1h
+train [#######.......................] 60/250 (24.0%) loss 1.1934 ce 0.8621 brier 0.3313 slot_acc 0.650 gnorm 10.568 lr 8.90e-05 rows/s 6.93 tok/s 3172 s/step 2.3 mem 12.7G eta 0.1h
+train [########......................] 70/250 (28.0%) loss 1.2164 ce 0.9076 brier 0.3087 slot_acc 0.613 gnorm 6.232 lr 8.47e-05 rows/s 6.82 tok/s 3074 s/step 2.3 mem 12.7G eta 0.1h
+train [##########....................] 80/250 (32.0%) loss 0.9427 ce 0.6442 brier 0.2985 slot_acc 0.675 gnorm 4.709 lr 7.97e-05 rows/s 7.27 tok/s 3166 s/step 2.2 mem 12.7G eta 0.1h
+train [###########...................] 90/250 (36.0%) loss 1.0217 ce 0.6933 brier 0.3284 slot_acc 0.694 gnorm 4.594 lr 7.42e-05 rows/s 7.14 tok/s 3164 s/step 2.2 mem 12.7G eta 0.1h
+train [############..................] 100/250 (40.0%) loss 1.2121 ce 0.8358 brier 0.3762 slot_acc 0.656 gnorm 5.929 lr 6.84e-05 rows/s 7.09 tok/s 3150 s/step 2.3 mem 12.7G eta 0.1h
+train [#############.................] 110/250 (44.0%) loss 1.0360 ce 0.7811 brier 0.2549 slot_acc 0.650 gnorm 5.554 lr 6.22e-05 rows/s 7.50 tok/s 3406 s/step 2.1 mem 12.7G eta 0.1h
+train [##############................] 120/250 (48.0%) loss 0.8492 ce 0.6220 brier 0.2272 slot_acc 0.750 gnorm 5.703 lr 5.58e-05 rows/s 8.22 tok/s 3635 s/step 1.9 mem 12.7G eta 0.1h
+train [################..............] 130/250 (52.0%) loss 1.0859 ce 0.7925 brier 0.2934 slot_acc 0.569 gnorm 4.518 lr 4.94e-05 rows/s 8.12 tok/s 3620 s/step 2.0 mem 12.7G eta 0.1h
+train [#################.............] 140/250 (56.0%) loss 1.0932 ce 0.7654 brier 0.3278 slot_acc 0.681 gnorm 7.215 lr 4.29e-05 rows/s 7.96 tok/s 3621 s/step 2.0 mem 12.7G eta 0.1h
+train [##################............] 150/250 (60.0%) loss 0.9972 ce 0.7041 brier 0.2932 slot_acc 0.706 gnorm 4.855 lr 3.65e-05 rows/s 8.05 tok/s 3597 s/step 2.0 mem 12.7G eta 0.1h
+train [###################...........] 160/250 (64.0%) loss 0.8800 ce 0.5973 brier 0.2827 slot_acc 0.688 gnorm 6.617 lr 3.04e-05 rows/s 8.15 tok/s 3608 s/step 2.0 mem 12.7G eta 0.0h
+train [####################..........] 170/250 (68.0%) loss 0.7126 ce 0.5723 brier 0.1403 slot_acc 0.750 gnorm 5.479 lr 2.46e-05 rows/s 8.02 tok/s 3675 s/step 2.0 mem 12.7G eta 0.0h
+train [######################........] 180/250 (72.0%) loss 0.8153 ce 0.6085 brier 0.2068 slot_acc 0.669 gnorm 5.650 lr 1.93e-05 rows/s 8.18 tok/s 3671 s/step 2.0 mem 12.7G eta 0.0h
+train [#######################.......] 190/250 (76.0%) loss 0.8718 ce 0.6243 brier 0.2474 slot_acc 0.713 gnorm 6.906 lr 1.44e-05 rows/s 8.08 tok/s 3686 s/step 2.0 mem 12.7G eta 0.0h
+train [########################......] 200/250 (80.0%) loss 0.9846 ce 0.7111 brier 0.2736 slot_acc 0.669 gnorm 7.272 lr 1.02e-05 rows/s 8.16 tok/s 3631 s/step 2.0 mem 12.7G eta 0.0h
+train [#########################.....] 210/250 (84.0%) loss 1.0528 ce 0.7379 brier 0.3148 slot_acc 0.644 gnorm 8.746 lr 6.59e-06 rows/s 8.05 tok/s 3699 s/step 2.0 mem 12.7G eta 0.0h
+train [##########################....] 220/250 (88.0%) loss 0.8269 ce 0.5933 brier 0.2336 slot_acc 0.725 gnorm 6.170 lr 3.74e-06 rows/s 8.22 tok/s 3629 s/step 1.9 mem 12.7G eta 0.0h
+train [############################..] 230/250 (92.0%) loss 0.7281 ce 0.5369 brier 0.1912 slot_acc 0.744 gnorm 4.827 lr 1.68e-06 rows/s 8.05 tok/s 3600 s/step 2.0 mem 12.7G eta 0.0h
+train [#############################.] 240/250 (96.0%) loss 0.8026 ce 0.6367 brier 0.1659 slot_acc 0.700 gnorm 3.869 lr 4.21e-07 rows/s 8.26 tok/s 3702 s/step 1.9 mem 12.7G eta 0.0h
+train [##############################] 250/250 (100.0%) loss 0.9371 ce 0.6437 brier 0.2934 slot_acc 0.706 gnorm 6.181 lr 0.00e+00 rows/s 8.37 tok/s 3692 s/step 1.9 mem 12.7G eta 0.0h
+2026-11-11 09:45:27,120 INFO httpx HTTP Request: HEAD https://huggingface.co/OmniJev/OneJev1.6-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 09:45:27,125 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/OmniJev/OneJev1.6-4B/a16abc067498ff3a15411bdb82f2517dbe43c565/config.json?%2FOmniJev%2FOneJev1.6-4B%2Fresolve%2Fmain%2Fconfig.json=&etag=%2299b84086bbd9506b7aaf9466de29b29f2b0b8ad1%22 "HTTP/1.1 200 OK"
+2026-11-11 09:45:27,791 INFO train.sft saved final adapter to /content/runs/onejev4b-robot3d/adapter
+done: 250 steps, 4000 examples, 612.2s, 6.53 examples/s
+2026-11-11 09:45:57,172 INFO train.sft merged model written to /content/runs/onejev4b-robot3d/merged
+merged model: /content/runs/onejev4b-robot3d/merged

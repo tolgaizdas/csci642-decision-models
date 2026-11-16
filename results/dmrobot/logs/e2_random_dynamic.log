@@ -1,0 +1,31 @@
+{
+ "backend": "random",
+ "model": null,
+ "s2_model": null,
+ "tau": 0.8,
+ "realtime": 1,
+ "disturb": 0.05,
+ "wall_s": 0.0291593074798584,
+ "n": 90,
+ "success": 0.044444444444444446,
+ "decision_acc": 0.27983884356436706,
+ "mean_sim_time_success": 37.09978647555782,
+ "mean_think_time": 0.0,
+ "mean_steps": 8.333333333333334,
+ "escalation_rate": 0.0,
+ "disturbances": 0.9666666666666667,
+ "success@60s": 0.03333333333333333,
+ "success@120s": 0.044444444444444446,
+ "success@240s": 0.044444444444444446,
+ "by_family": {
+  "attribute": 0.0,
+  "category_sort": 0.0,
+  "color_match": 0.0,
+  "commonsense": 0.0,
+  "count": 0.3,
+  "negation": 0.0,
+  "proximity": 0.0,
+  "region": 0.1,
+  "stack_order": 0.0
+ }
+}

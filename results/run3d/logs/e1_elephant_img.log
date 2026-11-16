@@ -1,0 +1,21 @@
+{
+ "backend": "qev:baselabs/elephant-1",
+ "obs": "image",
+ "n": 923,
+ "acc": 0.676056338028169,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.08184359500000937,
+ "lat_p90_s": 0.08296722780014534,
+ "mean_out_tokens": 0.0,
+ "wall_s": 76.98685598373413,
+ "by_family": {
+  "attribute": 0.7043478260869566,
+  "color_match": 0.4482758620689655,
+  "count": 0.7857142857142857,
+  "negation": 0.8,
+  "proximity": 0.5825242718446602,
+  "region": 0.7521367521367521,
+  "shape_sort": 0.5916666666666667,
+  "stack_order": 0.7333333333333333
+ }
+}

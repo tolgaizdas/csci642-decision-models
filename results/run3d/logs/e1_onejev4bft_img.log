@@ -1,0 +1,21 @@
+{
+ "backend": "qev:/content/runs/onejev4b-robot3d/merged",
+ "obs": "image",
+ "n": 923,
+ "acc": 0.819068255687974,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.0658655124998404,
+ "lat_p90_s": 0.06707671759995719,
+ "mean_out_tokens": 0.0,
+ "wall_s": 62.185704469680786,
+ "by_family": {
+  "attribute": 0.8608695652173913,
+  "color_match": 0.7155172413793104,
+  "count": 0.9553571428571429,
+  "negation": 0.8416666666666667,
+  "proximity": 0.6019417475728155,
+  "region": 0.8717948717948718,
+  "shape_sort": 0.75,
+  "stack_order": 0.9333333333333333
+ }
+}

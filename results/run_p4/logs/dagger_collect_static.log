@@ -1,0 +1,40 @@
+[   461s] round 10: 142/192 finished
+[   583s] round 20: 170/192 finished
+[   640s] round 30: 182/192 finished
+[   647s] round 40: 191/192 finished
+dumped 1767 states
+{
+ "backend": "qev:/content/runs/el_base/merged",
+ "obs": "image",
+ "cascade_s2": null,
+ "tau": 0.6,
+ "done_check": null,
+ "realtime": 0,
+ "disturb": 0.0,
+ "wall_s": 648.5962812900543,
+ "n": 192,
+ "success": 0.609375,
+ "decision_acc": 0.8411053562600959,
+ "mean_sim_time": 27.633333333331176,
+ "mean_think_time": 0.7762604043696797,
+ "mean_steps": 9.203125,
+ "escalation_rate": 0.0,
+ "disturbances": 0.0,
+ "ended": {
+  "done": 163,
+  "timeout": 0,
+  "step_limit": 29
+ },
+ "success@60s": 0.6041666666666666,
+ "success@120s": 0.609375,
+ "success@240s": 0.609375,
+ "by_family": {
+  "attribute": 0.84375,
+  "color_match": 0.25,
+  "count": 0.96875,
+  "region": 0.6875,
+  "shape_sort": 0.03125,
+  "stack_order": 0.875
+ },
+ "overrides": 0
+}

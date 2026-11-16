@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+delta: warm start from /root/.cache/huggingface/hub/models--jaredpalmer--kev-4b/snapshots/6cfce5c2fa4b4bd64026336ab649c5ca78857d52: 496 lora tensors and the pointer head loaded
+device=cuda world=1 trainable params=33.8M
+3999 training requests (holdout=[]), questions by type {'choice': 3999}
+ep0 step 10/200 loss 1.011 kl 0.000 anchor 0.000 0.753s/rec
+ep0 step 20/200 loss 1.107 kl 0.000 anchor 0.000 0.733s/rec
+ep0 step 30/200 loss 0.843 kl 0.000 anchor 0.000 0.730s/rec
+ep0 step 40/200 loss 0.793 kl 0.000 anchor 0.000 0.727s/rec
+ep0 step 50/200 loss 0.637 kl 0.000 anchor 0.000 0.725s/rec
+ep0 step 60/200 loss 0.642 kl 0.000 anchor 0.000 0.725s/rec
+ep0 step 70/200 loss 0.513 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 80/200 loss 0.582 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 90/200 loss 0.669 kl 0.000 anchor 0.000 0.723s/rec
+ep0 step 100/200 loss 0.462 kl 0.000 anchor 0.000 0.723s/rec
+ep0 step 110/200 loss 0.447 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 120/200 loss 0.275 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 130/200 loss 0.364 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 140/200 loss 0.336 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 150/200 loss 0.365 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 160/200 loss 0.339 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 170/200 loss 0.582 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 180/200 loss 0.425 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 190/200 loss 0.371 kl 0.000 anchor 0.000 0.724s/rec
+ep0 step 200/200 loss 0.420 kl 0.000 anchor 0.000 0.723s/rec
+saved /content/runs/kev4b-robot

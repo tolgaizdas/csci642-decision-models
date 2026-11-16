@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+loaded /content/runs/kev4b-robot fused True temperature 1.0
+{
+ "model": "/content/runs/kev4b-robot",
+ "mode": "kev",
+ "n": 1047,
+ "acc": 0.8882521489971347,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.02990245819091797,
+ "lat_p90_s": 0.03246726989746094,
+ "model_ms_median": 28.0,
+ "mean_out_tokens": 0,
+ "by_family": {
+  "attribute": 0.9821428571428571,
+  "category_sort": 0.9666666666666667,
+  "color_match": 0.9741379310344828,
+  "commonsense": 0.782608695652174,
+  "count": 0.990909090909091,
+  "negation": 0.8319327731092437,
+  "proximity": 0.6068376068376068,
+  "region": 0.9327731092436975,
+  "stack_order": 0.9327731092436975
+ }
+}

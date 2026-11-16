@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/content/dmrobot3d/closed_loop3d.py", line 122, in <module>
+    else: be = make_backend(a.backend, gpu_util=a.gpu_util, lat=json.loads(a.lat) if a.lat else None)
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/dmrobot3d/models3d.py", line 227, in make_backend
+    return QEV(model, adapter or None, quantize=kw.get("quantize"))
+  File "/content/dmrobot3d/models3d.py", line 56, in __init__
+    path = local_model_dir(model)
+  File "/content/OneJev_e/qev/mm_engine.py", line 46, in local_model_dir
+    return str(Path(snapshot_download(repo, allow_patterns=[f"{sub}/*"])) / sub)
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/kv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+    validate_repo_id(arg_value)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/content/kv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 139, in validate_repo_id
+    raise HFValidationError(
+    ...<3 lines>...
+    )
+huggingface_hub.errors.HFValidationError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: '/content'.

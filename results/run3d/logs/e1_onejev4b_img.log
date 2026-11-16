@@ -1,0 +1,21 @@
+{
+ "backend": "qev:OmniJev/OneJev1.6-4B",
+ "obs": "image",
+ "n": 923,
+ "acc": 0.5536294691224268,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.10084901200002605,
+ "lat_p90_s": 0.14874043939987586,
+ "mean_out_tokens": 0.0,
+ "wall_s": 103.39197754859924,
+ "by_family": {
+  "attribute": 0.6260869565217392,
+  "color_match": 0.22413793103448276,
+  "count": 0.6339285714285714,
+  "negation": 0.675,
+  "proximity": 0.49514563106796117,
+  "region": 0.6324786324786325,
+  "shape_sort": 0.5166666666666667,
+  "stack_order": 0.6166666666666667
+ }
+}

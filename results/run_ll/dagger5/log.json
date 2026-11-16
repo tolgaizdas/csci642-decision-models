@@ -1,0 +1,61 @@
+{
+ "mode": "dagger",
+ "demos": 5,
+ "curve": [
+  {
+   "it": 0,
+   "episodes": 5,
+   "samples": 173,
+   "loss": 0.11818039417266846,
+   "n": 200,
+   "success": 0.0,
+   "pick": 0.03,
+   "place_given_pick": 0.0,
+   "steps": 50.65
+  },
+  {
+   "it": 1,
+   "episodes": 15,
+   "samples": 655,
+   "loss": 0.1398564875125885,
+   "n": 200,
+   "success": 0.0,
+   "pick": 0.0,
+   "place_given_pick": 0.0,
+   "steps": 50.0
+  },
+  {
+   "it": 2,
+   "episodes": 25,
+   "samples": 1280,
+   "loss": 0.10709195584058762,
+   "n": 200,
+   "success": 0.0,
+   "pick": 0.595,
+   "place_given_pick": 0.0,
+   "steps": 60.735
+  },
+  {
+   "it": 3,
+   "episodes": 35,
+   "samples": 1950,
+   "loss": 0.12256459146738052,
+   "n": 200,
+   "success": 0.56,
+   "pick": 0.78,
+   "place_given_pick": 0.717948717948718,
+   "steps": 56.51
+  },
+  {
+   "it": 4,
+   "episodes": 45,
+   "samples": 2522,
+   "loss": 0.09420249611139297,
+   "n": 200,
+   "success": 0.68,
+   "pick": 0.895,
+   "place_given_pick": 0.7597765363128491,
+   "steps": 48.855
+  }
+ ]
+}

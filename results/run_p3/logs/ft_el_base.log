@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/OneJev_e/train/sft.py", line 947, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/content/OneJev_e/train/sft.py", line 591, in main
+    rows = common.load_rows(args.train_file, limit=args.limit, split=args.split)
+  File "/content/OneJev_e/train/common.py", line 27, in load_rows
+    with open(path, "r", encoding="utf-8") as fh:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data3d/train_onejev.jsonl'

@@ -1,0 +1,25 @@
+[   21s] 25: success 0.240
+[   41s] 50: success 0.280
+[   61s] 75: success 0.307
+[   81s] 100: success 0.310
+[  101s] 125: success 0.328
+[  121s] 150: success 0.313
+[  141s] 175: success 0.326
+[  161s] 200: success 0.345
+{
+ "backend": "qev:OmniJev/OneJev1.6-4B",
+ "n": 200,
+ "rounds": 3,
+ "k": 10,
+ "success": 0.345,
+ "round1_pick_ok": 0.27,
+ "round1_any_valid": 0.62,
+ "lat_per_scene_median_s": 0.2293211734995566,
+ "by_rel": {
+  "left": 0.4166666666666667,
+  "right": 0.5882352941176471,
+  "front": 0.28205128205128205,
+  "behind": 0.28125,
+  "between": 0.19148936170212766
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "mode": "bc",
+ "demos": 100,
+ "curve": [
+  {
+   "it": 0,
+   "episodes": 100,
+   "samples": 3676,
+   "loss": 0.024531766772270203,
+   "n": 200,
+   "success": 0.88,
+   "pick": 0.905,
+   "place_given_pick": 0.9723756906077348,
+   "steps": 38.87
+  }
+ ]
+}

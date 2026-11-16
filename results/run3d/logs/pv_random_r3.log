@@ -1,0 +1,25 @@
+[   16s] 25: success 0.160
+[   31s] 50: success 0.100
+[   46s] 75: success 0.133
+[   61s] 100: success 0.140
+[   76s] 125: success 0.144
+[   91s] 150: success 0.133
+[  106s] 175: success 0.137
+[  121s] 200: success 0.145
+{
+ "backend": "random",
+ "n": 200,
+ "rounds": 3,
+ "k": 10,
+ "success": 0.145,
+ "round1_pick_ok": 0.12,
+ "round1_any_valid": 0.62,
+ "lat_per_scene_median_s": 0.0,
+ "by_rel": {
+  "left": 0.16666666666666666,
+  "right": 0.2647058823529412,
+  "front": 0.07692307692307693,
+  "behind": 0.25,
+  "between": 0.02127659574468085
+ }
+}

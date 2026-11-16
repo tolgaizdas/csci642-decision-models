@@ -1,0 +1,31 @@
+{
+ "backend": "oracle",
+ "model": null,
+ "s2_model": null,
+ "tau": 0.8,
+ "realtime": 1,
+ "disturb": 0.05,
+ "wall_s": 0.0287473201751709,
+ "n": 90,
+ "success": 1.0,
+ "decision_acc": 1.0,
+ "mean_sim_time_success": 17.78004348922835,
+ "mean_think_time": 0.0,
+ "mean_steps": 7.788888888888889,
+ "escalation_rate": 0.0,
+ "disturbances": 0.9222222222222223,
+ "success@60s": 1.0,
+ "success@120s": 1.0,
+ "success@240s": 1.0,
+ "by_family": {
+  "attribute": 1.0,
+  "category_sort": 1.0,
+  "color_match": 1.0,
+  "commonsense": 1.0,
+  "count": 1.0,
+  "negation": 1.0,
+  "proximity": 1.0,
+  "region": 1.0,
+  "stack_order": 1.0
+ }
+}

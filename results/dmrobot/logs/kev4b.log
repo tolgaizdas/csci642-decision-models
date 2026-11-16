@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+loaded jaredpalmer/kev-4b fused True temperature 2.406050072164233
+{
+ "model": "jaredpalmer/kev-4b",
+ "mode": "kev",
+ "n": 1047,
+ "acc": 0.7249283667621776,
+ "parse_fail": 0.0,
+ "lat_median_s": 0.030689001083374023,
+ "lat_p90_s": 0.03318791389465332,
+ "model_ms_median": 28.1,
+ "mean_out_tokens": 0,
+ "by_family": {
+  "attribute": 0.8303571428571429,
+  "category_sort": 0.7583333333333333,
+  "color_match": 0.6724137931034483,
+  "commonsense": 0.7304347826086957,
+  "count": 0.7363636363636363,
+  "negation": 0.7478991596638656,
+  "proximity": 0.5213675213675214,
+  "region": 0.8235294117647058,
+  "stack_order": 0.7058823529411765
+ }
+}

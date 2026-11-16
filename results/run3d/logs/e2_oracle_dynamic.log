@@ -1,0 +1,39 @@
+[    84s] round 10: 38/48 finished
+[    92s] round 20: 48/48 finished
+{
+ "backend": "oracle",
+ "obs": "image",
+ "cascade_s2": null,
+ "tau": 0.6,
+ "done_check": null,
+ "realtime": 1,
+ "disturb": 0.05,
+ "wall_s": 91.86728525161743,
+ "n": 48,
+ "success": 1.0,
+ "decision_acc": 1.0,
+ "mean_sim_time": 21.400000000000983,
+ "mean_think_time": 0.0,
+ "mean_steps": 7.458333333333333,
+ "escalation_rate": 0.0,
+ "disturbances": 1.0,
+ "ended": {
+  "done": 48,
+  "timeout": 0,
+  "step_limit": 0
+ },
+ "success@60s": 0.9791666666666666,
+ "success@120s": 1.0,
+ "success@240s": 1.0,
+ "by_family": {
+  "attribute": 1.0,
+  "color_match": 1.0,
+  "count": 1.0,
+  "negation": 1.0,
+  "proximity": 1.0,
+  "region": 1.0,
+  "shape_sort": 1.0,
+  "stack_order": 1.0
+ },
+ "overrides": 0
+}

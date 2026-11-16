@@ -1,0 +1,92 @@
+2026-11-11 13:43:39,087 INFO train.sft loaded 5663 rows from /content/dmrobot3d/data3d/train_onejev.jsonl (world size 1)
+2026-11-11 13:43:39,368 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-11 13:43:39,368 WARNING huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-11 13:43:39,375 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fconfig.json=&etag=%2298295053fab64c0a71b1c2bbba06c2e31ed33cfb%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:39,662 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:39,669 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:39,907 INFO httpx HTTP Request: GET https://huggingface.co/api/models/baselabs/elephant-1/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:40,134 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:40,141 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:40,373 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:40,614 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/chat_template.jinja "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:40,623 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/chat_template.jinja?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fchat_template.jinja=&etag=%22a585dec894e63da457d9440ec6aa7caa16d20860%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:40,863 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:41,104 INFO httpx HTTP Request: GET https://huggingface.co/api/models/baselabs/elephant-1/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:41,340 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:41,346 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:41,579 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:41,820 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/chat_template.jinja "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:41,826 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/chat_template.jinja?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fchat_template.jinja=&etag=%22a585dec894e63da457d9440ec6aa7caa16d20860%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:42,071 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:42,304 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:42,311 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:42,549 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:42,791 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:42,796 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:43,034 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:43,265 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:43,271 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fconfig.json=&etag=%2298295053fab64c0a71b1c2bbba06c2e31ed33cfb%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:43,518 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:43,525 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/tokenizer_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Ftokenizer_config.json=&etag=%22a60ae1a905ad7a2edaa995dbb0fc81a1c4fc42ee%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:43,760 INFO httpx HTTP Request: GET https://huggingface.co/api/models/baselabs/elephant-1/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:43,999 INFO httpx HTTP Request: GET https://huggingface.co/api/models/baselabs/elephant-1/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-11 13:43:44,237 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/tokenizer.model "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:44,481 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:44,717 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/special_tokens_map.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:46,596 INFO httpx HTTP Request: GET https://huggingface.co/api/models/baselabs/elephant-1 "HTTP/1.1 200 OK"
+2026-11-11 13:43:46,874 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:46,880 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:47,115 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:47,348 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:47,584 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/processor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:47,589 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/processor_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fprocessor_config.json=&etag=%2243c4343ec493f200e452f87a7c6649ecdfcce1ac%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:47,827 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:48,055 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:43:51,579 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:43:51,585 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fconfig.json=&etag=%2298295053fab64c0a71b1c2bbba06c2e31ed33cfb%22 "HTTP/1.1 200 OK"
+2026-11-11 13:43:51,824 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-11-11 13:44:09,818 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:44:09,824 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/generation_config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fgeneration_config.json=&etag=%225db0e6e75e3df4676fba6e8e0cd836f1b125e862%22 "HTTP/1.1 200 OK"
+2026-11-11 13:44:09,838 INFO train.sft model_type=qwen3_5 template_kwargs={'enable_thinking': False}
+2026-11-11 13:44:09,840 INFO train.sft readout: attention causal, scores slot_lm
+2026-11-11 13:44:09,842 INFO train.sft LoRA target modules: 248 modules, kinds ['down_proj', 'gate_proj', 'in_proj_a', 'in_proj_b', 'in_proj_qkv', 'in_proj_z', 'k_proj', 'o_proj', 'out_proj', 'q_proj', 'up_proj', 'v_proj']
+2026-11-11 13:44:11,021 INFO train.sft LoRA autocast: 248 adapter layers take bf16 inputs; adapter weights stay fp32
+2026-11-11 13:44:11,035 INFO train.sft trainable 86.56M of 9496.37M parameters (0.911%)
+2026-11-11 13:44:15,779 INFO train.sft 353 steps per epoch, 250 total steps, 8 warmup, 0 rows dropped over max-len, planned in 5s
+train [..............................] 1/250 (0.4%) loss 1.8914 ce 1.2081 brier 0.6833 slot_acc 0.625 gnorm 15.296 lr 1.25e-05 rows/s 3.07 tok/s 1268 s/step 5.2 mem 22.0G eta 0.4h
+train [..............................] 2/250 (0.8%) loss 0.7207 ce 0.5528 brier 0.1679 slot_acc 0.750 gnorm 7.498 lr 2.50e-05 rows/s 5.84 tok/s 2525 s/step 2.7 mem 22.8G eta 0.2h
+train [..............................] 3/250 (1.2%) loss 1.5636 ce 1.4347 brier 0.1288 slot_acc 0.500 gnorm 6.212 lr 3.75e-05 rows/s 5.82 tok/s 2620 s/step 2.7 mem 23.0G eta 0.2h
+train [..............................] 4/250 (1.6%) loss 1.2918 ce 0.7978 brier 0.4940 slot_acc 0.562 gnorm 13.269 lr 5.00e-05 rows/s 6.13 tok/s 2585 s/step 2.6 mem 23.0G eta 0.2h
+train [#.............................] 5/250 (2.0%) loss 1.6563 ce 1.1273 brier 0.5290 slot_acc 0.625 gnorm 12.204 lr 6.25e-05 rows/s 6.28 tok/s 2668 s/step 2.5 mem 23.0G eta 0.2h
+train [#.............................] 10/250 (4.0%) loss 1.5228 ce 1.0725 brier 0.4502 slot_acc 0.512 gnorm 13.212 lr 1.00e-04 rows/s 5.81 tok/s 2644 s/step 2.8 mem 23.3G eta 0.2h
+train [##............................] 20/250 (8.0%) loss 1.6683 ce 1.2440 brier 0.4243 slot_acc 0.481 gnorm 7.514 lr 9.94e-05 rows/s 5.66 tok/s 2623 s/step 2.8 mem 23.4G eta 0.2h
+train [####..........................] 30/250 (12.0%) loss 1.3654 ce 1.0628 brier 0.3026 slot_acc 0.550 gnorm 9.253 lr 9.80e-05 rows/s 5.69 tok/s 2650 s/step 2.8 mem 23.4G eta 0.2h
+train [#####.........................] 40/250 (16.0%) loss 1.1315 ce 0.7757 brier 0.3559 slot_acc 0.631 gnorm 6.015 lr 9.57e-05 rows/s 5.99 tok/s 2604 s/step 2.7 mem 23.4G eta 0.2h
+train [######........................] 50/250 (20.0%) loss 1.0109 ce 0.6747 brier 0.3362 slot_acc 0.725 gnorm 6.783 lr 9.28e-05 rows/s 5.97 tok/s 2621 s/step 2.7 mem 23.4G eta 0.1h
+train [#######.......................] 60/250 (24.0%) loss 1.1829 ce 0.8600 brier 0.3229 slot_acc 0.662 gnorm 7.706 lr 8.90e-05 rows/s 5.78 tok/s 2648 s/step 2.8 mem 23.4G eta 0.1h
+train [########......................] 70/250 (28.0%) loss 1.1533 ce 0.8619 brier 0.2914 slot_acc 0.606 gnorm 6.323 lr 8.47e-05 rows/s 5.86 tok/s 2642 s/step 2.7 mem 23.4G eta 0.1h
+train [##########....................] 80/250 (32.0%) loss 0.9268 ce 0.6277 brier 0.2990 slot_acc 0.694 gnorm 5.161 lr 7.97e-05 rows/s 6.04 tok/s 2633 s/step 2.6 mem 23.4G eta 0.1h
+train [###########...................] 90/250 (36.0%) loss 0.9609 ce 0.6516 brier 0.3093 slot_acc 0.700 gnorm 5.999 lr 7.42e-05 rows/s 5.85 tok/s 2592 s/step 2.7 mem 23.4G eta 0.1h
+train [############..................] 100/250 (40.0%) loss 1.0406 ce 0.7162 brier 0.3244 slot_acc 0.694 gnorm 6.222 lr 6.84e-05 rows/s 5.94 tok/s 2639 s/step 2.7 mem 23.4G eta 0.1h
+train [#############.................] 110/250 (44.0%) loss 1.0231 ce 0.7644 brier 0.2588 slot_acc 0.650 gnorm 7.943 lr 6.22e-05 rows/s 5.84 tok/s 2652 s/step 2.7 mem 23.4G eta 0.1h
+train [##############................] 120/250 (48.0%) loss 0.7548 ce 0.5509 brier 0.2039 slot_acc 0.781 gnorm 4.257 lr 5.58e-05 rows/s 5.97 tok/s 2640 s/step 2.7 mem 23.4G eta 0.1h
+train [################..............] 130/250 (52.0%) loss 0.9995 ce 0.7235 brier 0.2759 slot_acc 0.656 gnorm 4.806 lr 4.94e-05 rows/s 5.92 tok/s 2638 s/step 2.7 mem 23.4G eta 0.1h
+train [#################.............] 140/250 (56.0%) loss 0.9087 ce 0.6362 brier 0.2725 slot_acc 0.681 gnorm 8.575 lr 4.29e-05 rows/s 5.79 tok/s 2635 s/step 2.8 mem 23.4G eta 0.1h
+train [##################............] 150/250 (60.0%) loss 0.9960 ce 0.6996 brier 0.2963 slot_acc 0.719 gnorm 5.321 lr 3.65e-05 rows/s 5.85 tok/s 2614 s/step 2.7 mem 23.4G eta 0.1h
+train [###################...........] 160/250 (64.0%) loss 0.7384 ce 0.5112 brier 0.2272 slot_acc 0.800 gnorm 5.247 lr 3.04e-05 rows/s 5.98 tok/s 2649 s/step 2.7 mem 23.4G eta 0.1h
+train [####################..........] 170/250 (68.0%) loss 0.7291 ce 0.5818 brier 0.1473 slot_acc 0.769 gnorm 7.759 lr 2.46e-05 rows/s 5.80 tok/s 2657 s/step 2.8 mem 23.4G eta 0.1h
+train [######################........] 180/250 (72.0%) loss 0.8033 ce 0.6050 brier 0.1983 slot_acc 0.762 gnorm 4.366 lr 1.93e-05 rows/s 5.87 tok/s 2634 s/step 2.7 mem 23.4G eta 0.1h
+train [#######################.......] 190/250 (76.0%) loss 0.7505 ce 0.5426 brier 0.2080 slot_acc 0.775 gnorm 6.789 lr 1.44e-05 rows/s 5.78 tok/s 2638 s/step 2.8 mem 23.4G eta 0.0h
+train [########################......] 200/250 (80.0%) loss 1.0342 ce 0.7545 brier 0.2796 slot_acc 0.725 gnorm 8.357 lr 1.02e-05 rows/s 5.90 tok/s 2623 s/step 2.7 mem 23.4G eta 0.0h
+train [#########################.....] 210/250 (84.0%) loss 0.9738 ce 0.6956 brier 0.2782 slot_acc 0.731 gnorm 6.799 lr 6.59e-06 rows/s 5.77 tok/s 2650 s/step 2.8 mem 23.4G eta 0.0h
+train [##########################....] 220/250 (88.0%) loss 0.6580 ce 0.4758 brier 0.1821 slot_acc 0.794 gnorm 4.808 lr 3.74e-06 rows/s 5.93 tok/s 2616 s/step 2.7 mem 23.4G eta 0.0h
+train [############################..] 230/250 (92.0%) loss 0.7773 ce 0.5677 brier 0.2096 slot_acc 0.719 gnorm 5.908 lr 1.68e-06 rows/s 5.88 tok/s 2626 s/step 2.7 mem 23.4G eta 0.0h
+train [#############################.] 240/250 (96.0%) loss 0.7228 ce 0.5703 brier 0.1526 slot_acc 0.781 gnorm 3.416 lr 4.21e-07 rows/s 5.88 tok/s 2632 s/step 2.7 mem 23.4G eta 0.0h
+train [##############################] 250/250 (100.0%) loss 0.8935 ce 0.6145 brier 0.2790 slot_acc 0.738 gnorm 6.294 lr 0.00e+00 rows/s 6.02 tok/s 2653 s/step 2.7 mem 23.4G eta 0.0h
+2026-11-11 13:55:39,753 INFO httpx HTTP Request: HEAD https://huggingface.co/baselabs/elephant-1/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-11 13:55:39,759 INFO httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/baselabs/elephant-1/b3f8a93462fb1051a9de031e94a7ff380e254072/config.json?%2Fbaselabs%2Felephant-1%2Fresolve%2Fmain%2Fconfig.json=&etag=%2298295053fab64c0a71b1c2bbba06c2e31ed33cfb%22 "HTTP/1.1 200 OK"
+2026-11-11 13:55:40,436 INFO train.sft saved final adapter to /content/runs/elephant-robot3d/adapter
+done: 250 steps, 4000 examples, 683.7s, 5.85 examples/s
+2026-11-11 13:56:44,340 INFO train.sft merged model written to /content/runs/elephant-robot3d/merged
+merged model: /content/runs/elephant-robot3d/merged

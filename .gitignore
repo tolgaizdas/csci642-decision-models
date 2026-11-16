@@ -10,3 +10,6 @@ dmrobot3d/data3d/
 *.safetensors
 *.tgz
 *.zip
+
+# Small controller checkpoints that back the report videos are kept
+!results/**/*.pt

@@ -1,0 +1,39 @@
+[   122s] round 10: 35/48 finished
+[   150s] round 20: 43/48 finished
+{
+ "backend": "qev:/content/runs/elephant-robot3d/merged",
+ "obs": "image",
+ "cascade_s2": null,
+ "tau": 0.6,
+ "done_check": null,
+ "realtime": 1,
+ "disturb": 0.05,
+ "wall_s": 155.42643857002258,
+ "n": 48,
+ "success": 0.7083333333333334,
+ "decision_acc": 0.8089415967433702,
+ "mean_sim_time": 28.292166666667793,
+ "mean_think_time": 0.7861910128964004,
+ "mean_steps": 9.229166666666666,
+ "escalation_rate": 0.0,
+ "disturbances": 1.3125,
+ "ended": {
+  "done": 45,
+  "timeout": 0,
+  "step_limit": 3
+ },
+ "success@60s": 0.6875,
+ "success@120s": 0.7083333333333334,
+ "success@240s": 0.7083333333333334,
+ "by_family": {
+  "attribute": 1.0,
+  "color_match": 0.3333333333333333,
+  "count": 1.0,
+  "negation": 1.0,
+  "proximity": 0.8333333333333334,
+  "region": 1.0,
+  "shape_sort": 0.0,
+  "stack_order": 0.5
+ },
+ "overrides": 0
+}

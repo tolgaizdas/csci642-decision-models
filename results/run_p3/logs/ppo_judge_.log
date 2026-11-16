@@ -1,0 +1,6 @@
+usage: ll_rl.py [-h] --init INIT [--demos_from DEMOS_FROM]
+                [--reward {priv,judge,judge01,none}] [--judge JUDGE]
+                [--iters ITERS] [--eps EPS] [--eval_n EVAL_N]
+                [--eval_every EVAL_EVERY] [--procs PROCS] [--bc_w BC_W]
+                [--lr LR] --out OUT
+ll_rl.py: error: unrecognized arguments: judge:qev:/content/runs/el_judge/merged priv:none

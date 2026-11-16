@@ -50,10 +50,11 @@ dmrobot3d/        Phases 2-4
   replay3d.py, compose_video.py, grid_video.py   re-render logged episodes as videos (works on a laptop)
   report_data*.py                      collect results into JSON for the report pages
   colab/                               the exact job scripts we ran on Colab (setup + one script per experiment)
-report/           report pages (HTML) with videos and images
+report/           report pages (HTML) with videos and images; make_ppo_figure.py, libero_aggregate.py redraw report results
+results/          raw results behind every report number, with an index (results/README.md)
 ```
 
-**Not in the repo:** raw results (`colab_results/`, about 1.8 GB), downloaded datasets (`data_ext/`), model weights, and the MuJoCo Menagerie Panda model. The setup scripts download the datasets, weights and Panda model. Ask Tolga for the raw results.
+**Not in the repo:** downloaded datasets (`data_ext/`), model weights (including our LoRA adapters), rendered images and videos of every episode, and the MuJoCo Menagerie Panda model. The setup scripts download the datasets, weights and Panda model. The result logs, scores and summaries are in `results/`.
 
 ## Compute
 

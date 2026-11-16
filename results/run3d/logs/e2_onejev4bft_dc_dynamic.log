@@ -1,0 +1,40 @@
+[   128s] round 10: 28/48 finished
+[   176s] round 20: 38/48 finished
+[   201s] round 30: 42/48 finished
+{
+ "backend": "qev:/content/runs/onejev4b-robot3d/merged",
+ "obs": "image",
+ "cascade_s2": null,
+ "tau": 0.6,
+ "done_check": 0.5,
+ "realtime": 1,
+ "disturb": 0.05,
+ "wall_s": 210.43507647514343,
+ "n": 48,
+ "success": 0.5208333333333334,
+ "decision_acc": 0.7236590942573585,
+ "mean_sim_time": 41.514041666656446,
+ "mean_think_time": 0.9590579143121735,
+ "mean_steps": 13.083333333333334,
+ "escalation_rate": 0.0,
+ "disturbances": 1.9791666666666667,
+ "ended": {
+  "done": 37,
+  "timeout": 0,
+  "step_limit": 11
+ },
+ "success@60s": 0.5,
+ "success@120s": 0.5208333333333334,
+ "success@240s": 0.5208333333333334,
+ "by_family": {
+  "attribute": 0.6666666666666666,
+  "color_match": 0.0,
+  "count": 1.0,
+  "negation": 0.16666666666666666,
+  "proximity": 0.5,
+  "region": 1.0,
+  "shape_sort": 0.0,
+  "stack_order": 0.8333333333333334
+ },
+ "overrides": 7
+}
