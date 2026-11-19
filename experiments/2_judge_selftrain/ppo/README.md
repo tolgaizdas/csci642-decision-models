@@ -67,3 +67,45 @@ Completed runs are skipped. Interrupted runs restart from BC; optimizer-state re
 Use a fresh `PPO_RAW` directory when changing budgets or the initialization, and a distinct `PPO_JUDGE_TAG` for a
 different judge. The report rejects mixed settings within one method. The LIBERO `run_all.sh` and existing SLURM
 submission chain keep running only the LIBERO experiment; launch this PPO path explicitly.
+
+## Smaller judges: Joey-1 and Qwen3.5-2B
+
+[Joey-1](https://huggingface.co/baselabs/joey-1) is the 2B decision-model sibling of Elephant-1, based on
+[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B). The smaller-model workflow compares:
+
+- `joey_zs`: fixed, zero-shot Joey-1; reward is its yes/no decision probability.
+- `qwen2b_rm`: Qwen3.5-2B with the same trained scalar reward head and LoRA recipe as the existing Qwen3.5-4B
+  baseline: the same 3,000 training questions, 150 steps × 16 rows, r=32, alpha=64, and frozen vision tower.
+
+These are different judge-training regimes, recorded explicitly in the names; the PPO recipe is matched.
+Both use the saved BC-40 initialization and demos from `dmrobot3d/data3d/rm_baseline/bc40`, 50 PPO iterations,
+128 episodes per iteration, evaluation every 10 iterations on the same 200 held-out scenes, seeds 0/1/2,
+12 simulation workers, BC weight 0.5, and policy learning rate 1e-4. Defaults are in `small_config.sh`.
+
+```bash
+# Existing decision-model environment + MuJoCo/Panda assets must be installed (ppo/setup.sh).
+# Preview the submissions, then submit one GPU job per model and a dependent CPU report.
+bash experiments/2_judge_selftrain/ppo/submit_small.sh --dry-run
+bash experiments/2_judge_selftrain/ppo/submit_small.sh
+
+# Or run directly on an allocated GPU:
+bash experiments/2_judge_selftrain/ppo/run_small.sh joey
+bash experiments/2_judge_selftrain/ppo/run_small.sh qwen
+bash experiments/2_judge_selftrain/ppo/run_small.sh report
+```
+
+The Qwen job trains its reward model before PPO; both jobs first evaluate their judge on the same 800 held-out
+questions. These labels are for diagnostics, not judge training or PPO reward. Weights download through the
+existing Hugging Face setup when first needed. The three jobs are recorded in
+`experiments/work/selftrain_ppo_small/logs/submissions.txt`.
+
+Large outputs are in `experiments/work/selftrain_ppo_small/`, with reward models under `models/`, judge diagnostics
+under `judge_eval/`, and controller checkpoints under `runs/judge_<tag>/s<seed>/`. The combined report goes to
+`results/ppo_small/`. Override `JOEY`, `QWEN_SMALL`, `QWEN_SMALL_TAG`, `SMALL_INIT`, `JUDGE_TRAIN`, `JUDGE_TEST`,
+or the usual `PPO_*` settings; use a fresh model tag/directory for different Qwen sizes or training settings.
+`SMALL_MODELS=joey` or `SMALL_MODELS=qwen` submits just that model.
+
+Joey uses `qev_cfg:`: the new multimodal path honors the checkpoint's block-attention settings, optional trained
+readout head, and calibration. The pinned runtime's old `qev:` image path does not load those settings. Whole-prompt
+inference is used for `qev_cfg:` so the two attention blocks are preserved; its CUDA-graph and prefix-fork shortcuts
+are disabled. The historical `qev:` path is unchanged.

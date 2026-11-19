@@ -124,15 +124,27 @@ def logp(pi, o, a):
 class Judge:
     def __init__(self, spec):
         from PIL import Image
-        import models3d
+        self.Image = Image
         kind, name = spec.split(":", 1)
+        self.rm = None
+        if kind == "rm":   # ordinary-VLM reward model with a scalar head (reward_model.py); yes/no success question only
+            from reward_model import RewardScorer
+            self.rm = RewardScorer(name)
+            return
+        if kind not in ("qev", "qev_cfg"):
+            raise ValueError(f"Unknown judge backend {kind!r}; use qev:, qev_cfg:, or rm:")
+        import models3d
         adapter = None
         if "+" in name: name, adapter = name.split("+", 1)
-        self.be = models3d.QEV(name, adapter=adapter)
+        self.be = models3d.QEV(name, adapter=adapter, configured=(kind == "qev_cfg"))
         self.Image = Image
 
     def __call__(self, eps, mode="yesno"):
         """yesno: P(yes) to the success question. outcome: dict P(outcome) over mutually exclusive outcomes."""
+        if self.rm is not None:
+            if mode != "yesno": raise ValueError("an rm: judge only scores the yes/no success question")
+            imgs = [self.Image.fromarray(e["img"]) if isinstance(e["img"], np.ndarray) else e["img"] for e in eps]
+            return self.rm.score(imgs, [e["q"] for e in eps])
         out = []
         for e in eps:
             img = self.Image.fromarray(e["img"]) if isinstance(e["img"], np.ndarray) else e["img"]
@@ -147,6 +159,7 @@ class Judge:
         return {o["key"]: float(p) for o, p in zip(opts, probs)}
 
     def p_yes(self, img, q, mode="choice"):
+        if self.rm is not None: return self.rm.score([img], [q])[0]
         it = {"state": JUDGE_STATE, "image": img, "instructions": q, "options": YESNO}
         if mode == "noul":
             return self.be.noul(it, q)[0]

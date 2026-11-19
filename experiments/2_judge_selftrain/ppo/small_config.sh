@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Matched to the completed Qwen3.5-4B scalar reward-model PPO baseline.
+# shellcheck disable=SC2034
+small_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+small_init="${SMALL_INIT:-${PPO_INIT:-}}"
+source "$small_dir/../../common/paths.sh"
+export PPO_RAW="${PPO_RAW:-$WORK/selftrain_ppo_small}"
+export PPO_ITERS="${PPO_ITERS:-50}" PPO_PROCS="${PPO_PROCS:-12}"
+export PPO_RESULTS="${PPO_RESULTS:-$small_dir/../results/ppo_small}"
+source "$small_dir/config.sh"
+RM_BASELINE="${RM_BASELINE:-$PPO_CODE/data3d/rm_baseline}"
+export PPO_INIT="${small_init:-$RM_BASELINE/bc40}"
+JOEY="${JOEY:-baselabs/joey-1}"
+QWEN_SMALL="${QWEN_SMALL:-Qwen/Qwen3.5-2B}"
+QWEN_SMALL_TAG="${QWEN_SMALL_TAG:-qwen2b_rm}"
+QWEN_SMALL_DIR="${QWEN_SMALL_DIR:-$PPO_RAW/models/$QWEN_SMALL_TAG}"
+JUDGE_TRAIN="${JUDGE_TRAIN:-$RM_BASELINE/judge3d/train}"
+JUDGE_TEST="${JUDGE_TEST:-$RM_BASELINE/judge3d/test}"
+RM_STEPS="${RM_STEPS:-150}"
+SMALL_MODELS="${SMALL_MODELS:-joey qwen}"

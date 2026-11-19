@@ -50,9 +50,12 @@ def data_uri(img):
 
 # ----------------------------------------------------------------------------------------------- OneJev engine
 class QEV:
-    def __init__(self, model, adapter=None, quantize=None, cuda_graphs=True):
+    def __init__(self, model, adapter=None, quantize=None, cuda_graphs=True, configured=False):
         import torch
         from qev.mm_engine import MMDecisionEngine, local_model_dir
+        if configured:
+            from configured_mm_engine import ConfiguredMMDecisionEngine
+            MMDecisionEngine = ConfiguredMMDecisionEngine
         path = local_model_dir(model)
         if adapter:   # merge a LoRA adapter from OneJev's trainer into a local copy of the base weights
             path = merge_adapter(path, adapter)
