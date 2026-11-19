@@ -1,5 +1,9 @@
 # Experiment 2: Elephant-1 as a judge for robot self-training
 
+The original **SkillTable-3D judge-reward PPO experiment** is also available in [ppo/](ppo/README.md).
+It trains the robot controller using a fixed judge's reward and has separate scripts, outputs, and reports.
+The LIBERO filtered-BC experiment below keeps its existing workflow.
+
 ## What it tests
 
 A robot practices, Elephant-1 grades the result of each practice attempt, and the robot learns only from the

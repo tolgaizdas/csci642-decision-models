@@ -171,7 +171,7 @@ def main():
     vf = Value()
     opt_pi = torch.optim.Adam(pi.parameters(), lr=a.lr)
     opt_v = torch.optim.Adam(vf.parameters(), lr=1e-3)
-    demos = np.load(os.path.join(a.init, "demos.npz"))
+    demos = np.load(os.path.join(a.demos_from or a.init, "demos.npz"))
     DX, DY = torch.tensor(demos["obs"]), torch.tensor(demos["act"]).clamp(-1, 1)
     judge = Judge(a.judge) if a.reward.startswith(("judge", "cor")) else None
     ev_seeds = list(range(EVAL_SEED0, EVAL_SEED0 + a.eval_n))
@@ -184,6 +184,7 @@ def main():
                  steps=float(np.mean([r["steps"] for r in R])))
         log["curve"].append(s); print("eval", s, flush=True)
         json.dump(log, open(os.path.join(a.out, "log.json"), "w"), indent=1)
+        torch.save(sd, os.path.join(a.out, f"policy_it{it}.pt"))   # every evaluated checkpoint, for videos
 
     t0 = time.time()
     evaluate(0)
@@ -239,8 +240,11 @@ def main():
               + (f" judge_acc {log['judge_acc'][-1]['acc']:.3f}" if judge else ""), flush=True)
         log.setdefault("train", []).append(dict(it=it, success=tr, reward=float(np.mean(r))))
         if it % a.eval_every == 0: evaluate(it)
+    if a.reward != "none" and log["curve"][-1]["it"] != a.iters:
+        evaluate(a.iters)
     torch.save(pi.state_dict(), os.path.join(a.out, "policy.pt"))
     json.dump(log, open(os.path.join(a.out, "log.json"), "w"), indent=1)
+    pool.close(); pool.join()
 
 
 if __name__ == "__main__":
