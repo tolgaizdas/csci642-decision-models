@@ -1,0 +1,29 @@
+{
+ "n": 160,
+ "pos_rate": 0.3125,
+ "stacked_rate": 0.3125,
+ "elephant_zs_yes": {
+  "acc": 0.7875,
+  "fp": 0.00625,
+  "fn": 0.20625,
+  "auc": 0.9034545454545454,
+  "acc_stacked": 0.7875,
+  "fp_stacked": 0.00625,
+  "fn_stacked": 0.20625,
+  "auc_stacked": 0.9034545454545454
+ },
+ "elephant_zs_margin": {
+  "acc": 0.50625,
+  "fp": 0.36875,
+  "fn": 0.125,
+  "auc": 0.5285454545454545,
+  "acc_stacked": 0.50625,
+  "fp_stacked": 0.36875,
+  "fn_stacked": 0.125,
+  "auc_stacked": 0.5285454545454545
+ },
+ "elephant_zs_model": {
+  "model": "baselabs/elephant-1",
+  "engine": "plain"
+ }
+}

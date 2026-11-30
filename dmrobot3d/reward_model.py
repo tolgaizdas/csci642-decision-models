@@ -26,13 +26,16 @@ import numpy as np
 import torch
 
 
-def prompt_text(q):
-    from ll_rl import JUDGE_STATE   # the judge's state text; the image goes in the message itself
-    return JUDGE_STATE.replace(": <image:1>", " (shown above).") + f"\n\nQuestion: {q}\nAnswer yes or no."
+def prompt_text(q, state=None):
+    """state: the judge's scene text ending in ': <image:1>' (default: SkillTable's ll_rl.JUDGE_STATE)"""
+    if state is None:
+        from ll_rl import JUDGE_STATE   # the judge's state text; the image goes in the message itself
+        state = JUDGE_STATE
+    return state.replace(": <image:1>", " (shown above).") + f"\n\nQuestion: {q}\nAnswer yes or no."
 
 
-def chat_prompt(proc, q):
-    msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt_text(q)}]}]
+def chat_prompt(proc, q, state=None):
+    msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt_text(q, state)}]}]
     return proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
 
 
@@ -62,7 +65,8 @@ def load_rows(d):
     rows = []
     for line in open(os.path.join(d, "items.jsonl")):
         r = json.loads(line)
-        rows.append({"image": os.path.join(d, r["image"]), "q": r["q"], "label": float(r["label"])})
+        rows.append({"image": os.path.join(d, r["image"]), "q": r["q"], "label": float(r["label"]),
+                     "scene": r.get("scene")})   # per-row scene text (multi-task data); else --state / SkillTable's
     return rows
 
 
@@ -78,7 +82,7 @@ def train(a):
     print(f"{len(rows)} training rows, {sum(r['label'] for r in rows):.0f} positive", flush=True)
     proc = AutoProcessor.from_pretrained(a.base)
     proc.tokenizer.padding_side = "right"
-    ex = chat_prompt(proc, rows[0]["q"])
+    ex = chat_prompt(proc, rows[0]["q"], rows[0]["scene"] or a.state)
     if "</think>" not in ex[-40:]: raise SystemExit("chat template ignored enable_thinking=False")
     print("prompt ends with:", repr(ex[-90:]), flush=True)
 
@@ -112,7 +116,7 @@ def train(a):
             if pos + a.micro_batch > len(order):   # reshuffle every epoch
                 order, pos = list(range(len(rows))), 0; rng.shuffle(order)
             batch = [rows[i] for i in order[pos:pos + a.micro_batch]]; pos += a.micro_batch
-            enc = proc(text=[chat_prompt(proc, r["q"]) for r in batch],
+            enc = proc(text=[chat_prompt(proc, r["q"], r["scene"] or a.state) for r in batch],
                        images=[Image.open(r["image"]).convert("RGB") for r in batch], padding=True, return_tensors="pt").to(a.device)
             y = torch.tensor([r["label"] for r in batch], device=a.device)
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
@@ -148,13 +152,16 @@ class RewardScorer:
         self.backbone = PeftModel.from_pretrained(bb, os.path.join(d, "adapter")).merge_and_unload().eval()
         self.head = torch.nn.Linear(cfg["hidden"], 1).to(device)
         self.head.load_state_dict(torch.load(os.path.join(d, "head.pt"), map_location=device))
-        self.device, self.batch = device, batch
+        self.device, self.batch, self.state = device, batch, cfg.get("state")
 
     @torch.no_grad()
-    def score(self, imgs, qs):
+    def score(self, imgs, qs, scenes=None):
+        """scenes: per-image scene text (multi-task); default the training config's --state"""
+        scenes = scenes or [self.state] * len(qs)
         out = []
         for i in range(0, len(imgs), self.batch):
-            enc = self.proc(text=[chat_prompt(self.proc, q) for q in qs[i:i + self.batch]], images=list(imgs[i:i + self.batch]),
+            enc = self.proc(text=[chat_prompt(self.proc, q, sc or self.state)
+                                  for q, sc in zip(qs[i:i + self.batch], scenes[i:i + self.batch])], images=list(imgs[i:i + self.batch]),
                             padding=True, return_tensors="pt").to(self.device)
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
                 out += torch.sigmoid(reward_logits(self.backbone, self.head, enc)).tolist()
@@ -194,6 +201,7 @@ if __name__ == "__main__":
     t.add_argument("--lr", type=float, default=1e-4); t.add_argument("--head_lr", type=float, default=1e-3)
     t.add_argument("--warmup", type=int, default=4); t.add_argument("--lora_r", type=int, default=32)
     t.add_argument("--lora_alpha", type=int, default=64); t.add_argument("--device", default="cuda:0")
+    t.add_argument("--state", default=None, help="scene text ending in ': <image:1>' (default: SkillTable's ll_rl.JUDGE_STATE)")
     d = sub.add_parser("demos"); d.set_defaults(func=demos)
     d.add_argument("--out", required=True); d.add_argument("--n", type=int, default=40); d.add_argument("--procs", type=int, default=8)
     d.add_argument("--expect", type=int, default=1478)

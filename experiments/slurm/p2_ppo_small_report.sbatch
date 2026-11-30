@@ -8,4 +8,4 @@
 #SBATCH --export=NONE
 set -euo pipefail
 source slurm/_job_env.sh
-bash 2_judge_selftrain/ppo/run_small.sh report
+bash 2_judge_selftrain/ppo/small_judges/run_small.sh report

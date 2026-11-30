@@ -1,4 +1,7 @@
 # Sourced at the top of every job in this folder. Jobs are submitted by submit_all.sh with --chdir=experiments/.
+# Resolve this before any module setup can change the working directory. SLURM_SUBMIT_DIR is the caller's
+# directory and need not equal sbatch's --chdir (the PPO launchers can be called from the repository root).
+job_exp_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 set +u                          # Lmod's shell functions are not nounset-safe
 module purge
 module load gcc/13.3.0          # C compiler for triton's JIT launchers; the Pythons themselves come from uv venvs
@@ -9,7 +12,7 @@ if [ -z "${SLURM_JOB_GPUS:-}${CUDA_VISIBLE_DEVICES:-}" ]; then
   export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
 fi
 set -u
-cd "${SLURM_SUBMIT_DIR:?submit with slurm/submit_all.sh}"
+cd "$job_exp_root" || return 1
 export TMPDIR="/scratch1/$USER/tmp/$SLURM_JOB_ID"
 mkdir -p "$TMPDIR"
 trap 'rm -rf "$TMPDIR"' EXIT

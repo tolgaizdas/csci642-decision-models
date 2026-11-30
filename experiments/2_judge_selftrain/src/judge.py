@@ -31,6 +31,22 @@ def auc(y, s):
     return float((pos[:, None] > neg[None, :]).mean() + 0.5 * (pos[:, None] == neg[None, :]).mean())
 
 
+def load_engine(model):
+    from qev.mm_engine import MMDecisionEngine, local_model_dir
+    return MMDecisionEngine(local_model_dir(model), device="cuda:0", cuda_graphs=True, gpu_preprocess=True)
+
+
+def ask(eng, img, target, scene):
+    """both questions about one photo in one forward pass -> (p_yes, {item or 'none': P(item is inside the basket)})"""
+    from qev.schema import SystemOneRequest
+    opts = {nice(o): o for o in scene}; opts[NOTHING] = "none"
+    req = SystemOneRequest.model_validate({"state": STATE, "questions": {
+        "yn": {"type": "choice", "instructions": f"Is the {nice(target)} inside the basket?", "criteria": {"yes": None, "no": None}},
+        "oc": {"type": "choice", "instructions": "Which item is inside the basket?", "criteria": {k: None for k in opts}}}})
+    resp, _ = eng.decide(req, media=[{"type": "image", "image": img}])
+    return float(resp.answers["yn"].probabilities["yes"]), {opts[k]: float(v) for k, v in resp.answers["oc"].probabilities.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rollouts", required=True)
@@ -38,21 +54,13 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     from PIL import Image
-    from qev.mm_engine import MMDecisionEngine, local_model_dir
-    from qev.schema import SystemOneRequest
-    eng = MMDecisionEngine(local_model_dir(a.model), device="cuda:0", cuda_graphs=True, gpu_preprocess=True)
+    eng = load_engine(a.model)
     os.makedirs(a.out, exist_ok=True)
     items = [json.loads(l) for l in open(os.path.join(a.rollouts, "items.jsonl"))]
     S = []
     for it in items:
         img = Image.open(os.path.join(a.rollouts, it["image"])).convert("RGB")
-        opts = {nice(o): o for o in it["scene"]}; opts[NOTHING] = "none"
-        req = SystemOneRequest.model_validate({"state": STATE, "questions": {
-            "yn": {"type": "choice", "instructions": f"Is the {nice(it['target'])} inside the basket?", "criteria": {"yes": None, "no": None}},
-            "oc": {"type": "choice", "instructions": "Which item is inside the basket?", "criteria": {k: None for k in opts}}}})
-        resp, _ = eng.decide(req, media=[{"type": "image", "image": img}])
-        py = float(resp.answers["yn"].probabilities["yes"])
-        pd = {opts[k]: float(v) for k, v in resp.answers["oc"].probabilities.items()}
+        py, pd = ask(eng, img, it["target"], it["scene"])
         pc = pd.get(it["target"], 0.0)
         S.append(dict(image=it["image"], task=it["task"], success=it["success"], success_at_end=it.get("success_at_end"),
                       p_yes=py, p_cor=pc, outcome_probs=pd))

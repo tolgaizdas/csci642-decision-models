@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-spec = importlib.util.spec_from_file_location("ppo_report", Path(__file__).parents[1] / "src/ppo_report.py")
+spec = importlib.util.spec_from_file_location("ppo_report", Path(__file__).parents[1] / "ppo/shared/ppo_report.py")
 report = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report)
 

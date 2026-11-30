@@ -10,4 +10,4 @@
 set -euo pipefail
 source slurm/_job_env.sh
 export PPO_PROCS="${SLURM_CPUS_PER_TASK:-12}"
-bash 2_judge_selftrain/ppo/run_small.sh "${1:?model is joey or qwen}"
+bash 2_judge_selftrain/ppo/small_judges/run_small.sh "${1:?model is joey, joey_ft, or qwen}"

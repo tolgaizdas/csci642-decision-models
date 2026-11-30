@@ -50,7 +50,31 @@ def gen(a):
     print("judge items", n)
 
 
+def outcome_rows(a):
+    """one 'where is object N now?' row per image: every possible location is an option, the target is spread over the
+    true ones (the same options, in the same order, that ll_rl's cor / cor_margin reward asks at PPO time)"""
+    from ll_rl import outcome_options, outcome_question
+    seen, n = set(), 0
+    with open(a.dst, "w") as f:
+        for l in open(f"{a.src}/items.jsonl"):
+            r = json.loads(l)
+            if r["image"] in seen: continue
+            seen.add(r["image"])
+            if "truth" not in r: raise SystemExit("items.jsonl has no 'truth' field: regenerate it with judge3d.py gen")
+            opts = outcome_options(list(r["truth"]))
+            true = [o["desc"] for o in opts if r["truth"][o["key"]]]
+            if not true: continue
+            f.write(json.dumps({"id": f"judge-outcome-{r['seed']}", "task": "skilltable3d_judge_outcome", "source": "skilltable3d",
+                                "split": "train", "state": JUDGE_STATE,
+                                "question": {"type": "choice", "instructions": outcome_question(r["oid"]),
+                                             "criteria": {o["desc"]: None for o in opts}},
+                                "target": {d: 1.0 / len(true) for d in true},
+                                "media": [{"type": "image", "path": r["image"], "h": 384, "w": 512}]}) + "\n"); n += 1
+    print("outcome rows", n)
+
+
 def rows(a):
+    if getattr(a, "kind", "yesno") == "outcome": return outcome_rows(a)
     with open(a.dst, "w") as f:
         for l in open(f"{a.src}/items.jsonl"):
             r = json.loads(l)
@@ -115,6 +139,7 @@ if __name__ == "__main__":
     g = sub.add_parser("gen"); g.add_argument("--policies", required=True); g.add_argument("--seed0", type=int, required=True)
     g.add_argument("--n", type=int, default=400); g.add_argument("--procs", type=int, default=8); g.add_argument("--out", required=True)
     r = sub.add_parser("rows"); r.add_argument("src"); r.add_argument("dst")
+    r.add_argument("--kind", default="yesno", choices=["yesno", "outcome"], help="outcome: 'where is object N now?' rows")
     e = sub.add_parser("eval"); e.add_argument("data"); e.add_argument("--judge", required=True)
     e.add_argument("--mode", default="choice", choices=["choice", "noul", "mc"]); e.add_argument("--out", required=True)
     e.add_argument("--perm", action="store_true", help="mc: reverse the option order")

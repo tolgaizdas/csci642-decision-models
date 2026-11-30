@@ -1,0 +1,14 @@
+{
+ "train_n": 50,
+ "train_pos": 22,
+ "test_n": 500,
+ "pos_rate": 0.12,
+ "acc": 0.792,
+ "fp": 0.202,
+ "fn": 0.006,
+ "auc": 0.8901893939393939,
+ "acc_stacked": 0.816,
+ "fp_stacked": 0.176,
+ "fn_stacked": 0.008,
+ "auc_stacked": 0.907768684177135
+}

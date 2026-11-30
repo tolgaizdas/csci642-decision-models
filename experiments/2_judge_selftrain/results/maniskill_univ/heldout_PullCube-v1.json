@@ -1,0 +1,159 @@
+{
+ "n": 200,
+ "pos_rate": 0.45,
+ "stacked_rate": 0.45,
+ "qwen4b_rm": {
+  "acc": 0.995,
+  "fp": 0.005,
+  "fn": 0.0,
+  "auc": 0.99989898989899,
+  "acc_stacked": 0.995,
+  "fp_stacked": 0.005,
+  "fn_stacked": 0.0,
+  "auc_stacked": 0.99989898989899
+ },
+ "elephant_zs_yes": {
+  "acc": 0.885,
+  "fp": 0.005,
+  "fn": 0.11,
+  "auc": 0.9867676767676767,
+  "acc_stacked": 0.885,
+  "fp_stacked": 0.005,
+  "fn_stacked": 0.11,
+  "auc_stacked": 0.9867676767676767
+ },
+ "elephant_zs_margin": {
+  "acc": 0.82,
+  "fp": 0.0,
+  "fn": 0.18,
+  "auc": 0.8968686868686868,
+  "acc_stacked": 0.82,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.18,
+  "auc_stacked": 0.8968686868686868
+ },
+ "elephant_zs_model": {
+  "model": "baselabs/elephant-1",
+  "engine": "plain"
+ },
+ "joey_zs_yes": {
+  "acc": 0.9,
+  "fp": 0.005,
+  "fn": 0.095,
+  "auc": 0.981919191919192,
+  "acc_stacked": 0.9,
+  "fp_stacked": 0.005,
+  "fn_stacked": 0.095,
+  "auc_stacked": 0.981919191919192
+ },
+ "joey_zs_margin": {
+  "acc": 0.635,
+  "fp": 0.0,
+  "fn": 0.365,
+  "auc": 0.9307070707070707,
+  "acc_stacked": 0.635,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.365,
+  "auc_stacked": 0.9307070707070707
+ },
+ "joey_zs_model": {
+  "model": "baselabs/joey-1",
+  "engine": "configured"
+ },
+ "elephant_yesft_yes": {
+  "acc": 1.0,
+  "fp": 0.0,
+  "fn": 0.0,
+  "auc": 1.0,
+  "acc_stacked": 1.0,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.0,
+  "auc_stacked": 1.0
+ },
+ "elephant_yesft_margin": {
+  "acc": 1.0,
+  "fp": 0.0,
+  "fn": 0.0,
+  "auc": 1.0,
+  "acc_stacked": 1.0,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.0,
+  "auc_stacked": 1.0
+ },
+ "elephant_yesft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_yes/merged",
+  "engine": "configured"
+ },
+ "elephant_outcomeft_yes": {
+  "acc": 1.0,
+  "fp": 0.0,
+  "fn": 0.0,
+  "auc": 1.0,
+  "acc_stacked": 1.0,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.0,
+  "auc_stacked": 1.0
+ },
+ "elephant_outcomeft_margin": {
+  "acc": 1.0,
+  "fp": 0.0,
+  "fn": 0.0,
+  "auc": 1.0,
+  "acc_stacked": 1.0,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.0,
+  "auc_stacked": 1.0
+ },
+ "elephant_outcomeft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_outcome/merged",
+  "engine": "configured"
+ },
+ "joey_yesft_yes": {
+  "acc": 0.985,
+  "fp": 0.0,
+  "fn": 0.015,
+  "auc": 0.9997979797979798,
+  "acc_stacked": 0.985,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.015,
+  "auc_stacked": 0.9997979797979798
+ },
+ "joey_yesft_margin": {
+  "acc": 0.965,
+  "fp": 0.0,
+  "fn": 0.035,
+  "auc": 0.9938383838383839,
+  "acc_stacked": 0.965,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.035,
+  "auc_stacked": 0.9938383838383839
+ },
+ "joey_yesft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+  "engine": "configured"
+ },
+ "joey_outcomeft_yes": {
+  "acc": 0.97,
+  "fp": 0.03,
+  "fn": 0.0,
+  "auc": 0.99989898989899,
+  "acc_stacked": 0.97,
+  "fp_stacked": 0.03,
+  "fn_stacked": 0.0,
+  "auc_stacked": 0.99989898989899
+ },
+ "joey_outcomeft_margin": {
+  "acc": 0.99,
+  "fp": 0.005,
+  "fn": 0.005,
+  "auc": 0.99989898989899,
+  "acc_stacked": 0.99,
+  "fp_stacked": 0.005,
+  "fn_stacked": 0.005,
+  "auc_stacked": 0.99989898989899
+ },
+ "joey_outcomeft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
+  "engine": "configured"
+ }
+}

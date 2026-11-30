@@ -4,6 +4,53 @@ The original **SkillTable-3D judge-reward PPO experiment** is also available in 
 It trains the robot controller using a fixed judge's reward and has separate scripts, outputs, and reports.
 The LIBERO filtered-BC experiment below keeps its existing workflow.
 
+## Layout
+
+Seven pipelines live here. **A** (the LIBERO filtered-BC experiment this README describes) stays at the top level;
+**B-G** are PPO experiments, one folder each under [ppo/](ppo/). Inside a folder, `*_config.sh` holds the settings,
+`run_*.sh` does the work (inside an allocation), and `submit_*.sh` sends it to SLURM (`--dry-run` prints the
+commands). The `.sbatch` wrappers they call are in `../slurm/p2_*.sbatch`.
+
+```
+2_judge_selftrain/
+  setup.sh config.sh 01_*.sh ... 06_*.sh run_all.sh    A: LIBERO filtered BC
+  src/        libero_bc.py judge.py filters.py aggregate.py          (A's code)
+  ppo/
+    skilltable3d/   B: SkillTable-3D judge-reward PPO; its config.sh is also the base for C and D
+    small_judges/   C: Joey-1 zero-shot / fine-tuned, Qwen3.5-2B reward model
+    mammoth/        D: Mammoth-1 with the outcome-margin reward
+    elephant_cor/   D: Elephant-1 with the outcome-margin reward, zero-shot / fine-tuned
+    libero_ppo/     E: LIBERO-Object PPO (A's controller), with libero_ppo.py, judge_server.py
+    maniskill/      F: ManiSkill3 StackCube PPO, with ms_ppo.py, ms_judge_server.py, ms_rm_eval.py, ms_sft_rows.py
+    univ/           G: one judge across ManiSkill tasks, with univ_report.py, univ_transfer_report.py
+    shared/         ppo_report.py (B-F reports), finetune_joey.py (C, F, G)
+  third_party/maniskill_ppo/ppo.py                          ManiSkill's own PPO baseline, used by G
+  tests/  results/
+```
+
+| # | Sub-experiment | Folder | Large outputs (`$WORK/`) | Report (`results/`) |
+|---|---|---|---|---|
+| A | **LIBERO filtered BC**: the judge picks which practice attempts to keep | top level | `selftrain/` | `summary.md`, `runs.json`, `summary.json`, `p1/` |
+| B | **SkillTable-3D judge-reward PPO**: Elephant-1 zero-shot vs. simulator reward | `ppo/skilltable3d/` | `selftrain_ppo/` | `ppo/` |
+| C | **Smaller judges** on SkillTable-3D | `ppo/small_judges/` | `selftrain_ppo_small/` | `ppo_small/` |
+| D | **Outcome-margin judges** on SkillTable-3D | `ppo/mammoth/`, `ppo/elephant_cor/` | `selftrain_ppo_mammoth/`, `selftrain_ppo_elephant_cor/` | `ppo_mammoth/`, `ppo_elephant_cor/` |
+| E | **LIBERO-Object PPO**: A's controller, judge reward vs. simulator reward | `ppo/libero_ppo/` | `selftrain_ppo_libero/` | `ppo_libero/` |
+| F | **ManiSkill3 PPO** (StackCube): judge, fine-tuned judge and reward-model baselines | `ppo/maniskill/` (`submit_maniskill.sh`, `_baselines.sh`, `_judges.sh`, `_more.sh`) | `selftrain_ppo_maniskill/` | `ppo_maniskill/`, `ppo_maniskill_long/` |
+| G | **Universal judge across ManiSkill tasks**, with held-out and transfer variants | `ppo/univ/` | `maniskill_univ/` | `maniskill_univ/` |
+
+Notes:
+
+- **Dependencies between folders.** A never reads from `ppo/`. B's `config.sh` is sourced by C and D. E reads A's
+  `RAW/base` policy and `RAW/demos.npz` and imports A's `src/libero_bc.py` and `src/judge.py`. G sources F's config and
+  runs F's Python code.
+- **Where each is documented.** A: this file. B, C, D: [ppo/README.md](ppo/README.md). E, F, G: the header comment of
+  `ppo/libero_ppo/run_libero.sh`, `ppo/maniskill/run_maniskill.sh` and `ppo/univ/run_univ.sh` (usage and variants).
+- **Tests** (`tests/`): `test_ppo_report.py` (the shared B-F report), `test_small_ppo.py` (C and D launchers),
+  `test_finetune_joey.py`, `test_configured_mm.py`. Run with `python -m unittest discover -s tests`.
+- **Paths are load-bearing.** `../slurm/*.sbatch` and the tests refer to scripts by path (for example
+  `2_judge_selftrain/ppo/small_judges/run_small.sh`), and each config writes its report to a fixed `results/` folder.
+  Moving a script means updating those too.
+
 ## What it tests
 
 A robot practices, Elephant-1 grades the result of each practice attempt, and the robot learns only from the
