@@ -1,0 +1,77 @@
+{
+ "task": "PickCube-v1",
+ "seed": 7,
+ "rows": 4,
+ "columns": [
+  {
+   "label": "Start policy",
+   "overall_success": 0.5820000171661377,
+   "layouts_success": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Ground truth (sim)",
+   "overall_success": 0.9380000233650208,
+   "layouts_success": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Dense (ManiSkill)",
+   "overall_success": 0.19600000977516174,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Qwen3.5-4B RM",
+   "overall_success": 0.3760000169277191,
+   "layouts_success": [
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Elephant-1 ft yes/no",
+   "overall_success": 0.8660000562667847,
+   "layouts_success": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "label": "Joey-1 ft margin",
+   "overall_success": 0.8980000615119934,
+   "layouts_success": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Joey-1 zs yes/no",
+   "overall_success": 0.0020000000949949026,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

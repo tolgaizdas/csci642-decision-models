@@ -1,0 +1,37 @@
+{
+  "cor_margin_mammoth_zs": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/../dmrobot3d/data3d/rm_baseline/bc40",
+      "demos_from": null,
+      "reward": "cor_margin",
+      "seed": 0,
+      "judge": "qev_cfg:baselabs/mammoth-1",
+      "iters": 50,
+      "eps": 128,
+      "eval_n": 200,
+      "eval_every": 10,
+      "procs": 12,
+      "bc_w": 0.5,
+      "lr": 0.0001,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_mammoth/runs/cor_margin_mammoth_zs/s0"
+    },
+    "initial": {
+      "mean": 0.73,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.8583333333333333,
+      "sd": 0.028867513459481315
+    },
+    "gain": {
+      "mean": 0.12833333333333333,
+      "sd": 0.028867513459481315
+    }
+  }
+}

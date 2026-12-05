@@ -1,0 +1,15 @@
+{
+ "n": 200,
+ "pos_rate": 0.45,
+ "stacked_rate": 0.45,
+ "qwen4b_rm": {
+  "acc": 0.97,
+  "fp": 0.025,
+  "fn": 0.005,
+  "auc": 0.9952020202020202,
+  "acc_stacked": 0.97,
+  "fp_stacked": 0.025,
+  "fn_stacked": 0.005,
+  "auc_stacked": 0.9952020202020202
+ }
+}

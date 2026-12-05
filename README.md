@@ -30,6 +30,10 @@ Everything runs on open models. No paid APIs.
 
 The criteria themselves are in `dmrobot3d/PLAN_phase3.md` and `dmrobot3d/PLAN_phase4.md`.
 
+**Re-running the three main results:** see [experiments/](experiments/README.md). It has one folder per result, runs on
+any Linux machine without Colab, and adds the controls and statistics the original runs were missing (a random-choice
+control for the judge, matched episode counts, a zero-shot Elephant-1 baseline, several seeds, and confidence intervals).
+
 ## Repository layout
 
 ```

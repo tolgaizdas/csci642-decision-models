@@ -1,0 +1,30 @@
+{
+ "n": 200,
+ "pos_rate": 0.45,
+ "stacked_rate": 0.45,
+ "qwen_zs_yes": {
+  "acc": 0.555,
+  "fp": 0.0,
+  "fn": 0.445,
+  "auc": 0.9487878787878787,
+  "acc_stacked": 0.555,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.445,
+  "auc_stacked": 0.9487878787878787
+ },
+ "qwen_zs_margin": {
+  "acc": 0.76,
+  "fp": 0.035,
+  "fn": 0.205,
+  "auc": 0.8697474747474748,
+  "acc_stacked": 0.76,
+  "fp_stacked": 0.035,
+  "fn_stacked": 0.205,
+  "auc_stacked": 0.8697474747474748
+ },
+ "qwen_zs_model": {
+  "model": "Qwen/Qwen3.5-4B",
+  "kind": "zero-shot VLM",
+  "sec_per_photo": 0.09861921072006226
+ }
+}

@@ -1,0 +1,131 @@
+{
+  "judge_margin": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/base",
+      "demos": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/demos.npz",
+      "k": 5,
+      "reward": "judge_margin",
+      "judge": "baselabs/elephant-1",
+      "judge_py": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/venvs/dm/bin/python",
+      "onejev": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/OneJev",
+      "seed": 0,
+      "iters": 50,
+      "eps": 128,
+      "eval_per_task": 50,
+      "eval_every": 10,
+      "procs": 16,
+      "bc_w": 0.5,
+      "lr": 3e-06,
+      "init_std": 0.05,
+      "grip": "det",
+      "target_kl": 0.02,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_libero/runs/judge_margin/s0",
+      "eval_n": 500,
+      "demos_from": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/demos.npz"
+    },
+    "initial": {
+      "mean": 0.452,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.29933333333333334,
+      "sd": 0.031005375877955956
+    },
+    "gain": {
+      "mean": -0.15266666666666667,
+      "sd": 0.031005375877955956
+    }
+  },
+  "judge_yes": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/base",
+      "demos": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/demos.npz",
+      "k": 5,
+      "reward": "judge_yes",
+      "judge": "baselabs/elephant-1",
+      "judge_py": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/venvs/dm/bin/python",
+      "onejev": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/OneJev",
+      "seed": 0,
+      "iters": 50,
+      "eps": 128,
+      "eval_per_task": 50,
+      "eval_every": 10,
+      "procs": 16,
+      "bc_w": 0.5,
+      "lr": 3e-06,
+      "init_std": 0.05,
+      "grip": "det",
+      "target_kl": 0.02,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_libero/runs/judge_yes/s0",
+      "eval_n": 500,
+      "demos_from": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/demos.npz"
+    },
+    "initial": {
+      "mean": 0.452,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.4286666666666667,
+      "sd": 0.06123180001709351
+    },
+    "gain": {
+      "mean": -0.023333333333333334,
+      "sd": 0.06123180001709351
+    }
+  },
+  "priv": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/base",
+      "demos": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/demos.npz",
+      "k": 5,
+      "reward": "priv",
+      "judge": "baselabs/elephant-1",
+      "judge_py": null,
+      "onejev": "",
+      "seed": 0,
+      "iters": 50,
+      "eps": 128,
+      "eval_per_task": 50,
+      "eval_every": 10,
+      "procs": 16,
+      "bc_w": 0.5,
+      "lr": 3e-06,
+      "init_std": 0.05,
+      "grip": "det",
+      "target_kl": 0.02,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_libero/runs/priv/s0",
+      "eval_n": 500,
+      "demos_from": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain/demos.npz"
+    },
+    "initial": {
+      "mean": 0.452,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.7973333333333333,
+      "sd": 0.025166114784235794
+    },
+    "gain": {
+      "mean": 0.3453333333333333,
+      "sd": 0.025166114784235794
+    }
+  }
+}

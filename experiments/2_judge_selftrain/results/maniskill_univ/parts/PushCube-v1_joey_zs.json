@@ -1,0 +1,29 @@
+{
+ "n": 200,
+ "pos_rate": 0.45,
+ "stacked_rate": 0.45,
+ "joey_zs_yes": {
+  "acc": 0.835,
+  "fp": 0.01,
+  "fn": 0.155,
+  "auc": 0.9707070707070707,
+  "acc_stacked": 0.835,
+  "fp_stacked": 0.01,
+  "fn_stacked": 0.155,
+  "auc_stacked": 0.9707070707070707
+ },
+ "joey_zs_margin": {
+  "acc": 0.69,
+  "fp": 0.0,
+  "fn": 0.31,
+  "auc": 0.860909090909091,
+  "acc_stacked": 0.69,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.31,
+  "auc_stacked": 0.860909090909091
+ },
+ "joey_zs_model": {
+  "model": "baselabs/joey-1",
+  "engine": "configured"
+ }
+}

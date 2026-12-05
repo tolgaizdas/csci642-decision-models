@@ -124,15 +124,27 @@ def logp(pi, o, a):
 class Judge:
     def __init__(self, spec):
         from PIL import Image
-        import models3d
+        self.Image = Image
         kind, name = spec.split(":", 1)
+        self.rm = None
+        if kind == "rm":   # ordinary-VLM reward model with a scalar head (reward_model.py); yes/no success question only
+            from reward_model import RewardScorer
+            self.rm = RewardScorer(name)
+            return
+        if kind not in ("qev", "qev_cfg"):
+            raise ValueError(f"Unknown judge backend {kind!r}; use qev:, qev_cfg:, or rm:")
+        import models3d
         adapter = None
         if "+" in name: name, adapter = name.split("+", 1)
-        self.be = models3d.QEV(name, adapter=adapter)
+        self.be = models3d.QEV(name, adapter=adapter, configured=(kind == "qev_cfg"))
         self.Image = Image
 
     def __call__(self, eps, mode="yesno"):
         """yesno: P(yes) to the success question. outcome: dict P(outcome) over mutually exclusive outcomes."""
+        if self.rm is not None:
+            if mode != "yesno": raise ValueError("an rm: judge only scores the yes/no success question")
+            imgs = [self.Image.fromarray(e["img"]) if isinstance(e["img"], np.ndarray) else e["img"] for e in eps]
+            return self.rm.score(imgs, [e["q"] for e in eps])
         out = []
         for e in eps:
             img = self.Image.fromarray(e["img"]) if isinstance(e["img"], np.ndarray) else e["img"]
@@ -147,6 +159,7 @@ class Judge:
         return {o["key"]: float(p) for o, p in zip(opts, probs)}
 
     def p_yes(self, img, q, mode="choice"):
+        if self.rm is not None: return self.rm.score([img], [q])[0]
         it = {"state": JUDGE_STATE, "image": img, "instructions": q, "options": YESNO}
         if mode == "noul":
             return self.be.noul(it, q)[0]
@@ -171,7 +184,7 @@ def main():
     vf = Value()
     opt_pi = torch.optim.Adam(pi.parameters(), lr=a.lr)
     opt_v = torch.optim.Adam(vf.parameters(), lr=1e-3)
-    demos = np.load(os.path.join(a.init, "demos.npz"))
+    demos = np.load(os.path.join(a.demos_from or a.init, "demos.npz"))
     DX, DY = torch.tensor(demos["obs"]), torch.tensor(demos["act"]).clamp(-1, 1)
     judge = Judge(a.judge) if a.reward.startswith(("judge", "cor")) else None
     ev_seeds = list(range(EVAL_SEED0, EVAL_SEED0 + a.eval_n))
@@ -240,8 +253,11 @@ def main():
               + (f" judge_acc {log['judge_acc'][-1]['acc']:.3f}" if judge else ""), flush=True)
         log.setdefault("train", []).append(dict(it=it, success=tr, reward=float(np.mean(r))))
         if it % a.eval_every == 0: evaluate(it)
+    if a.reward != "none" and log["curve"][-1]["it"] != a.iters:
+        evaluate(a.iters)
     torch.save(pi.state_dict(), os.path.join(a.out, "policy.pt"))
     json.dump(log, open(os.path.join(a.out, "log.json"), "w"), indent=1)
+    pool.close(); pool.join()
 
 
 if __name__ == "__main__":

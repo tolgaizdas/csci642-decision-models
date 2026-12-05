@@ -1,0 +1,6 @@
+elephant_ft_s0 926 s
+elephant_ft_s1 756 s
+elephant_ft_s2 747 s
+qwen9b_ft_s0 1077 s
+qwen9b_ft_s1 1049 s
+qwen9b_ft_s2 1058 s

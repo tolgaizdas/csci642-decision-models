@@ -1,0 +1,88 @@
+[
+ {
+  "task": "PullCube-v1",
+  "image": "img/start_25.png",
+  "policy": "start",
+  "labels_match": true,
+  "photo_diff": 0.0,
+  "used": true,
+  "scores": {
+   "elephant_outcomeft_yes": 0.24503,
+   "elephant_outcomeft_margin": -0.77372,
+   "elephant_yesft_yes": 0.45003,
+   "elephant_yesft_margin": -0.14737,
+   "elephant_zs_yes": 0.49127,
+   "elephant_zs_margin": -0.93378,
+   "joey_outcomeft_yes": 0.72543,
+   "joey_outcomeft_margin": -0.4512,
+   "joey_yesft_yes": 0.04164,
+   "joey_yesft_margin": -0.95672,
+   "joey_zs_yes": 0.50979,
+   "joey_zs_margin": -0.84955,
+   "qwen_zs_yes": 0.01075,
+   "qwen_zs_margin": -0.54447,
+   "qwen4b_rm": 0.97266,
+   "roboreward_progress": 0.24986
+  }
+ },
+ {
+  "task": "StackCube-v1",
+  "used": false
+ },
+ {
+  "task": "PickCube-v1",
+  "image": "img/zs_joey_yes_5.png",
+  "policy": "zs_joey_yes",
+  "labels_match": true,
+  "photo_diff": 0.0,
+  "used": true,
+  "scores": {
+   "elephant_outcomeft_yes": 0.06539,
+   "elephant_outcomeft_margin": -0.9653,
+   "elephant_yesft_yes": 0.01662,
+   "elephant_yesft_margin": -0.81249,
+   "elephant_zs_yes": 0.22054,
+   "elephant_zs_margin": -0.45751,
+   "joey_outcomeft_yes": 0.38355,
+   "joey_outcomeft_margin": -0.49378,
+   "joey_yesft_yes": 0.13554,
+   "joey_yesft_margin": -0.96307,
+   "joey_zs_yes": 0.5964,
+   "joey_zs_margin": -0.67288,
+   "qwen_zs_yes": 0.06575,
+   "qwen_zs_margin": -0.50094,
+   "qwen4b_rm": 0.62109,
+   "roboreward_progress": 0.28556
+  }
+ },
+ {
+  "task": "TwoRobotStackCube-v1",
+  "used": false
+ },
+ {
+  "task": "PlaceSphere-v1",
+  "image": "img/ft_joey_margin_25.png",
+  "policy": "ft_joey_margin",
+  "labels_match": true,
+  "photo_diff": 0.0,
+  "used": true,
+  "scores": {
+   "elephant_outcomeft_yes": 0.77671,
+   "elephant_outcomeft_margin": 0.83737,
+   "elephant_yesft_yes": 0.88594,
+   "elephant_yesft_margin": 0.63141,
+   "elephant_zs_yes": 0.04016,
+   "elephant_zs_margin": -0.97512,
+   "joey_outcomeft_yes": 0.9319,
+   "joey_outcomeft_margin": 0.80139,
+   "joey_yesft_yes": 0.95034,
+   "joey_yesft_margin": 0.03056,
+   "joey_zs_yes": 0.26488,
+   "joey_zs_margin": -0.92325,
+   "qwen_zs_yes": 0.00123,
+   "qwen_zs_margin": -0.95303,
+   "qwen4b_rm": 0.01855,
+   "roboreward_progress": 0.00016
+  }
+ }
+]
