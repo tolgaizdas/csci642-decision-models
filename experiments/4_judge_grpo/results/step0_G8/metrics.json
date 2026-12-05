@@ -1,0 +1,39 @@
+{
+ "model": "baselabs/elephant-1",
+ "G": 8,
+ "n_groups": 200,
+ "orderings": 2,
+ "seed": 0,
+ "share_groups_with_success": 0.735,
+ "pointwise": {
+  "pick_success": 0.2857142857142857,
+  "top_success": 0.7278911564625851,
+  "n_groups_with_success": 147,
+  "none_correct": 0.8867924528301887,
+  "n_groups_all_fail": 53,
+  "within_group_auc": 0.8835034013605442,
+  "n_mixed_groups": 147,
+  "noise_to_signal": 0.21155112487918043,
+  "threshold": 0.5
+ },
+ "groupwise": {
+  "pick_success": 0.5986394557823129,
+  "top_success": 0.6938775510204082,
+  "n_groups_with_success": 147,
+  "none_correct": 0.7358490566037735,
+  "n_groups_all_fail": 53,
+  "within_group_auc": 0.8929178814382897,
+  "n_mixed_groups": 147,
+  "noise_to_signal": 0.42664792669531243,
+  "position_mass": [
+   0.032060115000000014,
+   0.080002655,
+   0.07053799250000002,
+   0.07026982500000001,
+   0.08441210249999999,
+   0.09055442750000003,
+   0.10778511750000001,
+   0.10230271000000003
+  ]
+ }
+}

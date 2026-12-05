@@ -1,4 +1,5 @@
 """Guard against reporting incomplete PPO runs or combining incompatible experiments."""
+
 import importlib.util
 import json
 from pathlib import Path
@@ -14,8 +15,10 @@ class ReportTests(unittest.TestCase):
     def make_run(self, root, seed=0, final_it=3, completed=True):
         path = Path(root) / "priv" / f"s{seed}"
         path.mkdir(parents=True)
-        log = {"args": {"reward": "priv", "seed": seed, "iters": 3, "eps": 4},
-               "curve": [{"it": 0, "success": 0.5}, {"it": final_it, "success": 0.75}]}
+        log = {
+            "args": {"reward": "priv", "seed": seed, "iters": 3, "eps": 4},
+            "curve": [{"it": 0, "success": 0.5}, {"it": final_it, "success": 0.75}],
+        }
         (path / "log.json").write_text(json.dumps(log))
         if completed:
             (path / "policy.pt").touch()

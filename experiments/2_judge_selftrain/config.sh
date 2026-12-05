@@ -18,6 +18,10 @@ NOISE="${NOISE:-0.1}"                  # action noise during practice
 PRACTICE_SEEDS="${PRACTICE_SEEDS:-1}"  # 1 = the original 300 attempts; "1 2 3" also measures practice-to-practice variation
 TRAIN_SEEDS="${TRAIN_SEEDS:-0 1 2}"
 TOPK="${TOPK:-1 3 5}"                  # attempts kept per task; fixed in advance, all reported
+
+VLM_JUDGE="${VLM_JUDGE:-Qwen/Qwen3.5-9B}"  # baseline judge (03b_judge_vlm.sh): a general VLM, zero-shot
+VLM_TAG="${VLM_TAG:-qwen9b}"              # its rules: qwen9b_top{k}, qwen9b_yesno_top{k}, qwen9b_t0.5
+
 # Rules to retrain with (each costs ~15 min on 8 CPU cores per training seed and practice seed). See src/filters.py.
 RULES="${RULES:-all oracle judge_top1 judge_top3 judge_top5 random_top1 random_top3 random_top5 oracle_top3 judge_t0.5}"
 

@@ -155,5 +155,57 @@
  "joey_outcomeft_model": {
   "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
   "engine": "configured"
+ },
+ "qwen_zs_yes": {
+  "acc": 0.6186440677966102,
+  "fp": 0.3135593220338983,
+  "fn": 0.06779661016949153,
+  "auc": 0.09659090909090909,
+  "acc_stacked": 0.6186440677966102,
+  "fp_stacked": 0.3135593220338983,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.09659090909090909
+ },
+ "qwen_zs_margin": {
+  "acc": 0.2711864406779661,
+  "fp": 0.6864406779661016,
+  "fn": 0.0423728813559322,
+  "auc": 0.325,
+  "acc_stacked": 0.2711864406779661,
+  "fp_stacked": 0.6864406779661016,
+  "fn_stacked": 0.0423728813559322,
+  "auc_stacked": 0.325
+ },
+ "qwen_zs_model": {
+  "model": "Qwen/Qwen3.5-4B",
+  "kind": "zero-shot VLM",
+  "sec_per_photo": 0.12353926998073772
+ },
+ "roboreward_progress": {
+  "acc": 0.9322033898305084,
+  "fp": 0.0,
+  "fn": 0.06779661016949153,
+  "auc": 0.48409090909090907,
+  "acc_stacked": 0.9322033898305084,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.48409090909090907
+ },
+ "roboreward_model": {
+  "model": "teetone/RoboReward-8B",
+  "kind": "RoboReward",
+  "digit_mass": 0.9999983704696267,
+  "mean_progress": 0.045777005928754506,
+  "sec_per_photo": 0.10330019967030671
+ },
+ "qwen9b_rm": {
+  "acc": 0.9322033898305084,
+  "fp": 0.0,
+  "fn": 0.06779661016949153,
+  "auc": 0.9823863636363636,
+  "acc_stacked": 0.9322033898305084,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.9823863636363636
  }
 }

@@ -1,0 +1,67 @@
+{
+ "task": "PlaceSphere-v1",
+ "seed": 7,
+ "rows": 4,
+ "columns": [
+  {
+   "label": "Start policy",
+   "overall_success": 0.0820000022649765,
+   "layouts_success": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Ground truth (sim)",
+   "overall_success": 0.9960000514984131,
+   "layouts_success": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Dense (ManiSkill)",
+   "overall_success": 0.0,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Qwen3.5-4B RM",
+   "overall_success": 0.46400001645088196,
+   "layouts_success": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Elephant-1 ft margin",
+   "overall_success": 0.42600002884864807,
+   "layouts_success": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "label": "Joey-1 ft yes/no",
+   "overall_success": 0.39400002360343933,
+   "layouts_success": [
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

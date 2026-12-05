@@ -250,5 +250,149 @@
   "kept_success": 10,
   "kept_failures": 5,
   "tasks_with_kept_success": 4
+ },
+ {
+  "rule": "qwen9b_top1",
+  "description": "the judge's 1 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 7,
+  "kept_failures": 3,
+  "tasks_with_kept_success": 7
+ },
+ {
+  "rule": "qwen9b_top3",
+  "description": "the judge's 3 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 20,
+  "kept_failures": 10,
+  "tasks_with_kept_success": 8
+ },
+ {
+  "rule": "qwen9b_top5",
+  "description": "the judge's 5 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 29,
+  "kept_failures": 21,
+  "tasks_with_kept_success": 9
+ },
+ {
+  "rule": "qwen9b_t0.5",
+  "description": "every attempt with p_cor >= 0.5 (pre-registered rule)",
+  "label": "success",
+  "kept": 19,
+  "kept_success": 13,
+  "kept_failures": 6,
+  "tasks_with_kept_success": 5
+ },
+ {
+  "rule": "qwen9b_yesno_top1",
+  "description": "the judge's 1 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 8,
+  "kept_failures": 2,
+  "tasks_with_kept_success": 8
+ },
+ {
+  "rule": "qwen9b_yesno_top3",
+  "description": "the judge's 3 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 20,
+  "kept_failures": 10,
+  "tasks_with_kept_success": 9
+ },
+ {
+  "rule": "qwen9b_yesno_top5",
+  "description": "the judge's 5 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 27,
+  "kept_failures": 23,
+  "tasks_with_kept_success": 9
+ },
+ {
+  "rule": "qwen9b_yesno_t0.5",
+  "description": "every attempt with p_yes >= 0.5 (pre-registered rule)",
+  "label": "success",
+  "kept": 11,
+  "kept_success": 9,
+  "kept_failures": 2,
+  "tasks_with_kept_success": 3
+ },
+ {
+  "rule": "elephant_bidir_top1",
+  "description": "the judge's 1 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 7,
+  "kept_failures": 3,
+  "tasks_with_kept_success": 7
+ },
+ {
+  "rule": "elephant_bidir_top3",
+  "description": "the judge's 3 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 20,
+  "kept_failures": 10,
+  "tasks_with_kept_success": 8
+ },
+ {
+  "rule": "elephant_bidir_top5",
+  "description": "the judge's 5 best attempts per task (p_cor)",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 28,
+  "kept_failures": 22,
+  "tasks_with_kept_success": 9
+ },
+ {
+  "rule": "elephant_bidir_t0.5",
+  "description": "every attempt with p_cor >= 0.5 (pre-registered rule)",
+  "label": "success",
+  "kept": 23,
+  "kept_success": 17,
+  "kept_failures": 6,
+  "tasks_with_kept_success": 4
+ },
+ {
+  "rule": "elephant_bidir_yesno_top1",
+  "description": "the judge's 1 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 10,
+  "kept_success": 5,
+  "kept_failures": 5,
+  "tasks_with_kept_success": 5
+ },
+ {
+  "rule": "elephant_bidir_yesno_top3",
+  "description": "the judge's 3 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 30,
+  "kept_success": 12,
+  "kept_failures": 18,
+  "tasks_with_kept_success": 5
+ },
+ {
+  "rule": "elephant_bidir_yesno_top5",
+  "description": "the judge's 5 best attempts per task (p_yes)",
+  "label": "success",
+  "kept": 50,
+  "kept_success": 17,
+  "kept_failures": 33,
+  "tasks_with_kept_success": 6
+ },
+ {
+  "rule": "elephant_bidir_yesno_t0.5",
+  "description": "every attempt with p_yes >= 0.5 (pre-registered rule)",
+  "label": "success",
+  "kept": 16,
+  "kept_success": 10,
+  "kept_failures": 6,
+  "tasks_with_kept_success": 4
  }
 ]

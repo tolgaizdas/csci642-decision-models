@@ -36,6 +36,46 @@
    "kept_failures_mean": 254.0,
    "gap_closed_all_to_oracle": 0.0
   },
+  "elephant_bidir_t0.5": {
+   "runs": 3,
+   "success_mean": 0.434,
+   "success_sd": 0.045210618221829244,
+   "success_at_end_mean": 0.4053333333333333,
+   "success_at_end_sd": 0.04406056437828883,
+   "kept_mean": 23.0,
+   "kept_failures_mean": 6.0,
+   "gap_closed_all_to_oracle": 0.32132963988919666
+  },
+  "elephant_bidir_top1": {
+   "runs": 3,
+   "success_mean": 0.5973333333333333,
+   "success_sd": 0.02640706976045117,
+   "success_at_end_mean": 0.5733333333333333,
+   "success_at_end_sd": 0.036018513757973575,
+   "kept_mean": 10.0,
+   "kept_failures_mean": 3.0,
+   "gap_closed_all_to_oracle": 1.0
+  },
+  "elephant_bidir_top3": {
+   "runs": 3,
+   "success_mean": 0.5433333333333333,
+   "success_sd": 0.011015141094572214,
+   "success_at_end_mean": 0.5366666666666666,
+   "success_at_end_sd": 0.02610236260060249,
+   "kept_mean": 30.0,
+   "kept_failures_mean": 10.0,
+   "gap_closed_all_to_oracle": 0.7756232686980611
+  },
+  "elephant_bidir_top5": {
+   "runs": 3,
+   "success_mean": 0.5013333333333333,
+   "success_sd": 0.03401960219246156,
+   "success_at_end_mean": 0.48133333333333334,
+   "success_at_end_sd": 0.026407069760451145,
+   "kept_mean": 50.0,
+   "kept_failures_mean": 22.0,
+   "gap_closed_all_to_oracle": 0.6011080332409972
+  },
   "judge_t0.5": {
    "runs": 3,
    "success_mean": 0.42,
@@ -95,6 +135,46 @@
    "kept_mean": 28.0,
    "kept_failures_mean": 0.0,
    "gap_closed_all_to_oracle": 1.063711911357341
+  },
+  "qwen9b_t0.5": {
+   "runs": 3,
+   "success_mean": 0.502,
+   "success_sd": 0.05702630971753304,
+   "success_at_end_mean": 0.48933333333333334,
+   "success_at_end_sd": 0.056296832356122276,
+   "kept_mean": 19.0,
+   "kept_failures_mean": 6.0,
+   "gap_closed_all_to_oracle": 0.6038781163434904
+  },
+  "qwen9b_top1": {
+   "runs": 3,
+   "success_mean": 0.51,
+   "success_sd": 0.05902541825349479,
+   "success_at_end_mean": 0.49533333333333335,
+   "success_at_end_sd": 0.045092497528228956,
+   "kept_mean": 10.0,
+   "kept_failures_mean": 3.0,
+   "gap_closed_all_to_oracle": 0.6371191135734073
+  },
+  "qwen9b_top3": {
+   "runs": 3,
+   "success_mean": 0.5506666666666665,
+   "success_sd": 0.05270041113059112,
+   "success_at_end_mean": 0.5273333333333333,
+   "success_at_end_sd": 0.03139001964531617,
+   "kept_mean": 30.0,
+   "kept_failures_mean": 10.0,
+   "gap_closed_all_to_oracle": 0.8060941828254844
+  },
+  "qwen9b_top5": {
+   "runs": 3,
+   "success_mean": 0.4726666666666666,
+   "success_sd": 0.025324559884296764,
+   "success_at_end_mean": 0.4526666666666666,
+   "success_at_end_sd": 0.03646002377033418,
+   "kept_mean": 50.0,
+   "kept_failures_mean": 21.0,
+   "gap_closed_all_to_oracle": 0.4819944598337949
   },
   "random_top1": {
    "runs": 3,
@@ -194,6 +274,138 @@
    "b_wins": 1,
    "verdict": "no clear difference"
   },
+  "qwen9b_top1 vs random_top1 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.09333333333333332,
+   "ci95": [
+    -0.2658003616463744,
+    0.45246702831304103
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "qwen9b_top1 vs random_top1 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.09000000000000002,
+   "ci95": [
+    -0.24342003124587464,
+    0.4234200312458747
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top1 vs qwen9b_top1 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.017333333333333367,
+   "ci95": [
+    -0.13356507767810755,
+    0.16823174434477428
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top1 vs qwen9b_top1 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.015999999999999997,
+   "ci95": [
+    -0.09297158118212906,
+    0.12497158118212906
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top1 vs random_top1 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.18066666666666664,
+   "ci95": [
+    -0.010890684572532144,
+    0.37222401790586546
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top1 vs random_top1 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.168,
+   "ci95": [
+    0.008073441338427578,
+    0.32792655866157244
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top1 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.24066666666666667,
+   "ci95": [
+    0.08701213927775067,
+    0.39432119405558264
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top1 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.21599999999999997,
+   "ci95": [
+    0.047284350550005766,
+    0.38471564944999415
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top1 vs judge_top1 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.06999999999999995,
+   "ci95": [
+    0.03897062572335683,
+    0.10102937427664307
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top1 vs judge_top1 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.06199999999999998,
+   "ci95": [
+    -0.017963279330786112,
+    0.14196327933078606
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top1 vs qwen9b_top1 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.08733333333333332,
+   "ci95": [
+    -0.09107836186378962,
+    0.26574502853045623
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top1 vs qwen9b_top1 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.07799999999999997,
+   "ci95": [
+    -0.09844049100286854,
+    0.2544404910028685
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
   "judge_top3 vs random_top3 [success]": {
    "pairs": 3,
    "mean_diff": 0.166,
@@ -282,6 +494,138 @@
    "b_wins": 1,
    "verdict": "no clear difference"
   },
+  "qwen9b_top3 vs random_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.17866666666666664,
+   "ci95": [
+    0.04897247319431239,
+    0.30836086013902086
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "qwen9b_top3 vs random_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.15733333333333335,
+   "ci95": [
+    0.03238980889484511,
+    0.2822768577718216
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "judge_top3 vs qwen9b_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": -0.01266666666666664,
+   "ci95": [
+    -0.1422656484339286,
+    0.11693231510059533
+   ],
+   "a_wins": 1,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top3 vs qwen9b_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": -0.020000000000000018,
+   "ci95": [
+    -0.12748890554843334,
+    0.08748890554843329
+   ],
+   "a_wins": 1,
+   "b_wins": 2,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top3 vs random_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.17133333333333337,
+   "ci95": [
+    0.016877542763848896,
+    0.32578912390281783
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top3 vs random_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.16666666666666666,
+   "ci95": [
+    0.01675309989641799,
+    0.3165802334369153
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top3 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.18666666666666668,
+   "ci95": [
+    0.11920723893578702,
+    0.2541260943975463
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top3 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.17933333333333334,
+   "ci95": [
+    0.14138444036163025,
+    0.21728222630503644
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top3 vs judge_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.005333333333333375,
+   "ci95": [
+    -0.034827999999999845,
+    0.0454946666666666
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top3 vs judge_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.029333333333333322,
+   "ci95": [
+    0.01899020857445244,
+    0.039676458092214206
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top3 vs qwen9b_top3 [success]": {
+   "pairs": 3,
+   "mean_diff": -0.0073333333333332655,
+   "ci95": [
+    -0.14929610817393874,
+    0.13462944150727219
+   ],
+   "a_wins": 1,
+   "b_wins": 2,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top3 vs qwen9b_top3 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.009333333333333305,
+   "ci95": [
+    -0.09865205940928623,
+    0.11731872607595284
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
   "judge_top5 vs random_top5 [success]": {
    "pairs": 3,
    "mean_diff": 0.1153333333333333,
@@ -346,6 +690,138 @@
    ],
    "a_wins": 1,
    "b_wins": 2,
+   "verdict": "no clear difference"
+  },
+  "qwen9b_top5 vs random_top5 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.11133333333333334,
+   "ci95": [
+    -0.15486594982706725,
+    0.37753261649373393
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "qwen9b_top5 vs random_top5 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.09866666666666667,
+   "ci95": [
+    -0.14828871436759583,
+    0.3456220477009292
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top5 vs qwen9b_top5 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.003999999999999966,
+   "ci95": [
+    -0.03574941133316735,
+    0.04374941133316729
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "judge_top5 vs qwen9b_top5 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.01933333333333333,
+   "ci95": [
+    -0.061601713227336444,
+    0.1002683798940031
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top5 vs random_top5 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.13999999999999999,
+   "ci95": [
+    -0.1690181207459093,
+    0.4490181207459093
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top5 vs random_top5 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.12733333333333333,
+   "ci95": [
+    -0.12215822009839666,
+    0.3768248867650633
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top5 vs all [success]": {
+   "pairs": 3,
+   "mean_diff": 0.14466666666666667,
+   "ci95": [
+    0.054360602593181276,
+    0.23497273074015207
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top5 vs all [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.124,
+   "ci95": [
+    0.03694175617821524,
+    0.21105824382178476
+   ],
+   "a_wins": 3,
+   "b_wins": 0,
+   "verdict": "A better"
+  },
+  "elephant_bidir_top5 vs judge_top5 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.024666666666666687,
+   "ci95": [
+    -0.07573666666666673,
+    0.1250700000000001
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top5 vs judge_top5 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.009333333333333341,
+   "ci95": [
+    -0.0486818596231481,
+    0.06734852628981478
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top5 vs qwen9b_top5 [success]": {
+   "pairs": 3,
+   "mean_diff": 0.028666666666666656,
+   "ci95": [
+    -0.09226047869688596,
+    0.14959381203021926
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
+   "verdict": "no clear difference"
+  },
+  "elephant_bidir_top5 vs qwen9b_top5 [success_at_end]": {
+   "pairs": 3,
+   "mean_diff": 0.028666666666666674,
+   "ci95": [
+    -0.10652638343248269,
+    0.16385971676581604
+   ],
+   "a_wins": 2,
+   "b_wins": 1,
    "verdict": "no clear difference"
   }
  }

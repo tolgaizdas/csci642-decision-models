@@ -1,0 +1,58 @@
+[
+ {
+  "file": "StackCube_rm_qwen_29_qwen.mp4",
+  "task": "StackCube-v1",
+  "kind": "only",
+  "image": "img/rm_qwen_29.png",
+  "policy": "rm_qwen",
+  "label": false,
+  "dist_cm": 18.507,
+  "scores": {
+   "elephant_outcomeft_yes": 0.9909,
+   "elephant_outcomeft_margin": 0.86663,
+   "elephant_yesft_yes": 0.00208,
+   "elephant_yesft_margin": -0.99269,
+   "elephant_zs_yes": 0.9938,
+   "elephant_zs_margin": 0.91355,
+   "joey_outcomeft_yes": 0.99665,
+   "joey_outcomeft_margin": -0.58307,
+   "joey_yesft_yes": 0.27272,
+   "joey_yesft_margin": -0.68361,
+   "joey_zs_yes": 0.99398,
+   "joey_zs_margin": 0.89849,
+   "qwen_zs_yes": 0.96358,
+   "qwen_zs_margin": 0.73881,
+   "qwen4b_rm": 0.98828,
+   "qwen9b_rm": 0.98438,
+   "roboreward_progress": 0.0003
+  }
+ },
+ {
+  "file": "TwoRobotStackCube_ft_elephant_yes_32_qwen.mp4",
+  "task": "TwoRobotStackCube-v1",
+  "kind": "only",
+  "image": "img/ft_elephant_yes_32.png",
+  "policy": "ft_elephant_yes",
+  "label": true,
+  "dist_cm": 5.972,
+  "scores": {
+   "elephant_outcomeft_yes": 0.88079,
+   "elephant_outcomeft_margin": 0.98346,
+   "elephant_yesft_yes": 0.60111,
+   "elephant_yesft_margin": 0.66333,
+   "elephant_zs_yes": 0.92013,
+   "elephant_zs_margin": 0.75448,
+   "joey_outcomeft_yes": 0.72322,
+   "joey_outcomeft_margin": 0.74087,
+   "joey_yesft_yes": 0.41258,
+   "joey_yesft_margin": 0.79793,
+   "joey_zs_yes": 0.31676,
+   "joey_zs_margin": 0.21316,
+   "qwen_zs_yes": 0.34774,
+   "qwen_zs_margin": 0.62446,
+   "qwen4b_rm": 0.08643,
+   "qwen9b_rm": 0.88281,
+   "roboreward_progress": 0.45415
+  }
+ }
+]

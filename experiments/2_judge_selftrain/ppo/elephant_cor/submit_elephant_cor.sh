@@ -9,11 +9,24 @@ common=(--parsable --account="${ACCOUNT:-robinjia_875}" --partition="${PARTITION
         --output="$WORK/slurm_logs/%x-%j.out")
 ids=()
 for mode in ${EL_MODES:-zs ft}; do
-  cmd=(sbatch "${common[@]}" --job-name="p2_ppo_elephant_cor_$mode" "$@" "$EXP_ROOT/slurm/p2_ppo_elephant_cor.sbatch" "$mode")
-  if [ "$dry" = 1 ]; then printf '%q ' "${cmd[@]}"; echo; ids+=(12345)
-  else job=$("${cmd[@]}"); ids+=("$job"); echo "elephant_cor $mode $job" | tee -a "$PPO_LOGS/submissions.txt"; fi
+  cmd=(sbatch "${common[@]}" --job-name="p2_ppo_elephant_cor_$mode" "$@"
+       "$EXP_ROOT/slurm/p2_ppo_elephant_cor.sbatch" "$mode")
+  if [ "$dry" = 1 ]; then
+    printf '%q ' "${cmd[@]}"; echo
+    ids+=(12345)
+  else
+    job=$("${cmd[@]}")
+    ids+=("$job")
+    echo "elephant_cor $mode $job" | tee -a "$PPO_LOGS/submissions.txt"
+  fi
 done
+
+# The report runs after every PPO job succeeds.
 dep=$(IFS=:; echo "${ids[*]}")
 cmd=(sbatch "${common[@]}" --dependency="afterok:$dep" "$EXP_ROOT/slurm/p2_ppo_elephant_cor_report.sbatch")
-if [ "$dry" = 1 ]; then printf '%q ' "${cmd[@]}"; echo
-else job=$("${cmd[@]}"); echo "report $job" | tee -a "$PPO_LOGS/submissions.txt"; fi
+if [ "$dry" = 1 ]; then
+  printf '%q ' "${cmd[@]}"; echo
+else
+  job=$("${cmd[@]}")
+  echo "report $job" | tee -a "$PPO_LOGS/submissions.txt"
+fi

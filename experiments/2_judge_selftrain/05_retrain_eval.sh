@@ -10,11 +10,14 @@ for P in $PRACTICE_SEEDS; do
     for S in $TRAIN_SEEDS; do
       d="$RAW/p$P/$rule/s$S"
       [ -s "$d/eval/summary.json" ] && { echo "exists: p$P/$rule/s$S"; continue; }
-      keep="$RAW/p$P/filters/${rule}_s$S.json"            # random rules: one draw per training seed
+
+      # Random rules have one draw per training seed; the others one keep-list for all seeds.
+      keep="$RAW/p$P/filters/${rule}_s$S.json"
       [ -f "$keep" ] || keep="$RAW/p$P/filters/$rule.json"
       [ -f "$keep" ] || { echo "SKIP p$P/$rule: no keep-list $keep (judge rules need 03_judge.sh)"; continue; }
-      run_logged "$LOGS/retrain_p${P}_${rule}_s$S.log" lb "$SRC/libero_bc.py" retrain --demos "$RAW/demos.npz" --k "$K_DEMOS" \
-        --add "$RAW/p$P/practice" --keep "$keep" --seed "$S" --out "$d/pol"
+
+      run_logged "$LOGS/retrain_p${P}_${rule}_s$S.log" lb "$SRC/libero_bc.py" retrain \
+        --demos "$RAW/demos.npz" --k "$K_DEMOS" --add "$RAW/p$P/practice" --keep "$keep" --seed "$S" --out "$d/pol"
       run_logged "$LOGS/eval_p${P}_${rule}_s$S.log" lb "$SRC/libero_bc.py" rollout --policy "$d/pol" --mode eval \
         --procs "$NPROC" --out "$d/eval"
       echo "  p$P/$rule/s$S: $(tr -d '\n ' < "$d/eval/summary.json" | cut -c1-80)"

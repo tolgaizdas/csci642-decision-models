@@ -1,0 +1,40 @@
+{
+ "n": 300,
+ "success_rate": 0.15333333333333332,
+ "model": "baselabs/elephant-1",
+ "kind": "decision",
+ "batch": 16,
+ "configured": true,
+ "attention": {
+  "attention": "block_bidirectional",
+  "prefix_tokens": 247,
+  "suffix_tokens": 37,
+  "prefix_change": 0.0,
+  "earlier_suffix_change": 3.6875,
+  "changed_token_change": 17.6875
+ },
+ "timing": {
+  "gpu": "NVIDIA RTX A6000",
+  "photos": 300,
+  "batch": 16,
+  "read_images_sec": 1.873377339914441,
+  "load_model_sec": 14.502145702950656,
+  "warmup_sec": 2.331617102958262,
+  "inference_sec": 44.03399081621319,
+  "sec_per_photo": 0.1467799693873773,
+  "total_sec": 62.74113096203655,
+  "peak_gpu_gb": 20.371703624725342
+ },
+ "p_yes": {
+  "auc": 0.6339438548442314,
+  "acc_at_0.5": 0.86,
+  "false_pos_rate_at_0.5": 0.023622047244094488,
+  "false_neg_rate_at_0.5": 0.782608695652174
+ },
+ "p_cor": {
+  "auc": 0.9020883259157823,
+  "acc_at_0.5": 0.8833333333333333,
+  "false_pos_rate_at_0.5": 0.023622047244094488,
+  "false_neg_rate_at_0.5": 0.6304347826086957
+ }
+}

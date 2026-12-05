@@ -1,0 +1,22 @@
+{
+ "n": 160,
+ "pos_rate": 0.3125,
+ "stacked_rate": 0.3125,
+ "roboreward_progress": {
+  "acc": 0.6875,
+  "fp": 0.0,
+  "fn": 0.3125,
+  "auc": 0.5132727272727273,
+  "acc_stacked": 0.6875,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.3125,
+  "auc_stacked": 0.5132727272727273
+ },
+ "roboreward_model": {
+  "model": "teetone/RoboReward-8B",
+  "kind": "RoboReward",
+  "digit_mass": 0.9999975644052028,
+  "mean_progress": 0.06071379137678927,
+  "sec_per_photo": 0.08826753348112107
+ }
+}

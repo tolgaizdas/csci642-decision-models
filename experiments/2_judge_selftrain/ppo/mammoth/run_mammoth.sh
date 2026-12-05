@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Mammoth-1 judge PPO on the BC-40 start policy: check the GPU, then run the skilltable3d pipeline.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/mammoth_config.sh"
 for f in "$PPO_INIT/policy.pt" "$PPO_INIT/demos.npz"; do
@@ -11,7 +12,9 @@ if not torch.cuda.is_available():
     raise SystemExit('Mammoth PPO needs an allocated CUDA GPU; submit with ppo/mammoth/submit_mammoth.sh')
 gpu = torch.cuda.get_device_properties(0)
 if gpu.total_memory < 70 * 1024**3:
-    raise SystemExit(f'Mammoth BF16 run requires an 80 GB GPU; allocated {gpu.name} has {gpu.total_memory / 1024**3:.1f} GiB')
+    raise SystemExit(
+        f'Mammoth BF16 run requires an 80 GB GPU; allocated {gpu.name} has {gpu.total_memory / 1024**3:.1f} GiB'
+    )
 print(f'Mammoth GPU: {gpu.name}, {gpu.total_memory / 1024**3:.1f} GiB', flush=True)
 PY
 bash "$PPO_DIR/run_all.sh"

@@ -34,13 +34,18 @@ case "$model" in
 import json, sys
 from pathlib import Path
 cfg = json.loads(Path(sys.argv[1]).read_text())
-if cfg['base'] != sys.argv[2] or cfg['steps'] != int(sys.argv[3]) or Path(cfg['data']).resolve() != Path(sys.argv[4]).resolve():
+if (
+    cfg['base'] != sys.argv[2]
+    or cfg['steps'] != int(sys.argv[3])
+    or Path(cfg['data']).resolve() != Path(sys.argv[4]).resolve()
+):
     raise SystemExit('Reward model settings changed: use a fresh QWEN_SMALL_DIR')
 PY
     export PPO_JUDGE="rm:$QWEN_SMALL_DIR" PPO_JUDGE_TAG="$QWEN_SMALL_TAG"
     ;;
   *) echo "Unknown smaller model: $model" >&2; exit 1 ;;
 esac
+
 run_logged "$PPO_LOGS/${PPO_JUDGE_TAG}_judge_eval.log" ppo_python "$PPO_CODE/judge3d.py" eval \
   "$JUDGE_TEST" --judge "$PPO_JUDGE" --out "$PPO_RAW/judge_eval/$PPO_JUDGE_TAG.json"
 export PPO_REWARDS=judge
