@@ -1,0 +1,19 @@
+{
+ "model": "baselabs/elephant-1",
+ "G": 8,
+ "n_groups": 200,
+ "orderings": 2,
+ "seed": 0,
+ "share_groups_with_success": 0.735,
+ "pointwise": {
+  "pick_success": 0.2857142857142857,
+  "top_success": 0.7278911564625851,
+  "n_groups_with_success": 147,
+  "none_correct": 0.8867924528301887,
+  "n_groups_all_fail": 53,
+  "within_group_auc": 0.8835034013605442,
+  "n_mixed_groups": 147,
+  "noise_to_signal": 0.21155112487918043,
+  "threshold": 0.5
+ }
+}

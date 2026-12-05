@@ -1,0 +1,72 @@
+{
+  "cor_margin_elephant_outcome_ft": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/dmrobot3d/data3d/rm_baseline/bc40",
+      "demos_from": null,
+      "reward": "cor_margin",
+      "seed": 0,
+      "judge": "qev:/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_elephant_cor/models/elephant_outcome_ft/merged",
+      "iters": 50,
+      "eps": 128,
+      "eval_n": 200,
+      "eval_every": 10,
+      "procs": 12,
+      "bc_w": 0.5,
+      "lr": 0.0001,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_elephant_cor/runs/cor_margin_elephant_outcome_ft/s0"
+    },
+    "initial": {
+      "mean": 0.725,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.8916666666666667,
+      "sd": 0.00763762615825974
+    },
+    "gain": {
+      "mean": 0.1666666666666667,
+      "sd": 0.00763762615825974
+    }
+  },
+  "cor_margin_elephant_zs": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/dmrobot3d/data3d/rm_baseline/bc40",
+      "demos_from": null,
+      "reward": "cor_margin",
+      "seed": 0,
+      "judge": "qev:baselabs/elephant-1",
+      "iters": 50,
+      "eps": 128,
+      "eval_n": 200,
+      "eval_every": 10,
+      "procs": 12,
+      "bc_w": 0.5,
+      "lr": 0.0001,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_elephant_cor/runs/cor_margin_elephant_zs/s0"
+    },
+    "initial": {
+      "mean": 0.725,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.8083333333333333,
+      "sd": 0.029297326385411538
+    },
+    "gain": {
+      "mean": 0.08333333333333333,
+      "sd": 0.029297326385411538
+    }
+  }
+}

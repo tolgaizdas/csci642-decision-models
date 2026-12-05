@@ -1,0 +1,16 @@
+{
+ "mlp_rm": {
+  "train_n": 500,
+  "train_pos": 225,
+  "test_n": 200,
+  "pos_rate": 0.45,
+  "acc": 0.905,
+  "fp": 0.06,
+  "fn": 0.035,
+  "auc": 0.9773737373737373,
+  "acc_stacked": 0.905,
+  "fp_stacked": 0.06,
+  "fn_stacked": 0.035,
+  "auc_stacked": 0.9773737373737373
+ }
+}

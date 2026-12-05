@@ -1,0 +1,67 @@
+{
+ "task": "StackCube-v1",
+ "seed": 7,
+ "rows": 4,
+ "columns": [
+  {
+   "label": "Start policy",
+   "overall_success": 0.15000000596046448,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "label": "Ground truth (sim)",
+   "overall_success": 0.534000039100647,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "label": "Dense (ManiSkill)",
+   "overall_success": 0.5220000147819519,
+   "layouts_success": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Qwen3.5-4B RM",
+   "overall_success": 0.42000001668930054,
+   "layouts_success": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "label": "Elephant-1 zs yes/no",
+   "overall_success": 0.5160000324249268,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "label": "Joey-1 ft margin",
+   "overall_success": 0.49800002574920654,
+   "layouts_success": [
+    0,
+    0,
+    0,
+    1
+   ]
+  }
+ ]
+}

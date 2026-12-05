@@ -1,0 +1,29 @@
+{
+ "n": 200,
+ "pos_rate": 0.45,
+ "stacked_rate": 0.48,
+ "joey_yesft_yes": {
+  "acc": 0.965,
+  "fp": 0.03,
+  "fn": 0.005,
+  "auc": 0.9892929292929293,
+  "acc_stacked": 0.995,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.005,
+  "auc_stacked": 0.9997996794871795
+ },
+ "joey_yesft_margin": {
+  "acc": 0.955,
+  "fp": 0.03,
+  "fn": 0.015,
+  "auc": 0.9824242424242424,
+  "acc_stacked": 0.985,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.015,
+  "auc_stacked": 0.9987980769230769
+ },
+ "joey_yesft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+  "engine": "configured"
+ }
+}

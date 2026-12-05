@@ -1,0 +1,107 @@
+{
+  "judge_joey_ft": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/dmrobot3d/data3d/rm_baseline/bc40",
+      "demos_from": null,
+      "reward": "judge",
+      "seed": 0,
+      "judge": "qev_cfg:/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_small/models/joey_ft/merged",
+      "iters": 50,
+      "eps": 128,
+      "eval_n": 200,
+      "eval_every": 10,
+      "procs": 12,
+      "bc_w": 0.5,
+      "lr": 0.0001,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_small/runs/judge_joey_ft/s0"
+    },
+    "initial": {
+      "mean": 0.725,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.8833333333333333,
+      "sd": 0.005773502691896263
+    },
+    "gain": {
+      "mean": 0.15833333333333335,
+      "sd": 0.005773502691896263
+    }
+  },
+  "judge_joey_zs": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/dmrobot3d/data3d/rm_baseline/bc40",
+      "demos_from": null,
+      "reward": "judge",
+      "seed": 0,
+      "judge": "qev_cfg:baselabs/joey-1",
+      "iters": 50,
+      "eps": 128,
+      "eval_n": 200,
+      "eval_every": 10,
+      "procs": 12,
+      "bc_w": 0.5,
+      "lr": 0.0001,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_small/runs/judge_joey_zs/s0"
+    },
+    "initial": {
+      "mean": 0.725,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.7033333333333334,
+      "sd": 0.07285830998131466
+    },
+    "gain": {
+      "mean": -0.02166666666666665,
+      "sd": 0.07285830998131466
+    }
+  },
+  "judge_qwen2b_rm": {
+    "n": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "args": {
+      "init": "/project2/robinjia_875/lijc/csci642-decision-models/dmrobot3d/data3d/rm_baseline/bc40",
+      "demos_from": null,
+      "reward": "judge",
+      "seed": 0,
+      "judge": "rm:/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_small/models/qwen2b_rm",
+      "iters": 50,
+      "eps": 128,
+      "eval_n": 200,
+      "eval_every": 10,
+      "procs": 12,
+      "bc_w": 0.5,
+      "lr": 0.0001,
+      "out": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/selftrain_ppo_small/runs/judge_qwen2b_rm/s0"
+    },
+    "initial": {
+      "mean": 0.725,
+      "sd": 0.0
+    },
+    "final": {
+      "mean": 0.885,
+      "sd": 0.010000000000000009
+    },
+    "gain": {
+      "mean": 0.16000000000000003,
+      "sd": 0.010000000000000009
+    }
+  }
+}

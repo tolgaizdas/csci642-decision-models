@@ -1,0 +1,211 @@
+{
+ "n": 118,
+ "pos_rate": 0.06779661016949153,
+ "stacked_rate": 0.06779661016949153,
+ "qwen4b_rm": {
+  "acc": 0.9745762711864406,
+  "fp": 0.0,
+  "fn": 0.025423728813559324,
+  "auc": 0.9965909090909091,
+  "acc_stacked": 0.9745762711864406,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.025423728813559324,
+  "auc_stacked": 0.9965909090909091
+ },
+ "elephant_zs_yes": {
+  "acc": 0.15254237288135594,
+  "fp": 0.788135593220339,
+  "fn": 0.059322033898305086,
+  "auc": 0.11136363636363636,
+  "acc_stacked": 0.15254237288135594,
+  "fp_stacked": 0.788135593220339,
+  "fn_stacked": 0.059322033898305086,
+  "auc_stacked": 0.11136363636363636
+ },
+ "elephant_zs_margin": {
+  "acc": 0.5169491525423728,
+  "fp": 0.4152542372881356,
+  "fn": 0.06779661016949153,
+  "auc": 0.16136363636363638,
+  "acc_stacked": 0.5169491525423728,
+  "fp_stacked": 0.4152542372881356,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.16136363636363638
+ },
+ "elephant_zs_model": {
+  "model": "baselabs/elephant-1",
+  "engine": "plain"
+ },
+ "joey_zs_yes": {
+  "acc": 0.7966101694915254,
+  "fp": 0.13559322033898305,
+  "fn": 0.06779661016949153,
+  "auc": 0.08863636363636364,
+  "acc_stacked": 0.7966101694915254,
+  "fp_stacked": 0.13559322033898305,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.08863636363636364
+ },
+ "joey_zs_margin": {
+  "acc": 0.8983050847457628,
+  "fp": 0.03389830508474576,
+  "fn": 0.06779661016949153,
+  "auc": 0.25,
+  "acc_stacked": 0.8983050847457628,
+  "fp_stacked": 0.03389830508474576,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.25
+ },
+ "joey_zs_model": {
+  "model": "baselabs/joey-1",
+  "engine": "configured"
+ },
+ "elephant_yesft_yes": {
+  "acc": 1.0,
+  "fp": 0.0,
+  "fn": 0.0,
+  "auc": 1.0,
+  "acc_stacked": 1.0,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.0,
+  "auc_stacked": 1.0
+ },
+ "elephant_yesft_margin": {
+  "acc": 0.9915254237288136,
+  "fp": 0.00847457627118644,
+  "fn": 0.0,
+  "auc": 1.0,
+  "acc_stacked": 0.9915254237288136,
+  "fp_stacked": 0.00847457627118644,
+  "fn_stacked": 0.0,
+  "auc_stacked": 1.0
+ },
+ "elephant_yesft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_yes/merged",
+  "engine": "configured"
+ },
+ "elephant_outcomeft_yes": {
+  "acc": 0.5254237288135594,
+  "fp": 0.4152542372881356,
+  "fn": 0.059322033898305086,
+  "auc": 0.4125,
+  "acc_stacked": 0.5254237288135594,
+  "fp_stacked": 0.4152542372881356,
+  "fn_stacked": 0.059322033898305086,
+  "auc_stacked": 0.4125
+ },
+ "elephant_outcomeft_margin": {
+  "acc": 0.940677966101695,
+  "fp": 0.0,
+  "fn": 0.059322033898305086,
+  "auc": 1.0,
+  "acc_stacked": 0.940677966101695,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.059322033898305086,
+  "auc_stacked": 1.0
+ },
+ "elephant_outcomeft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_outcome/merged",
+  "engine": "configured"
+ },
+ "joey_yesft_yes": {
+  "acc": 0.9745762711864406,
+  "fp": 0.00847457627118644,
+  "fn": 0.01694915254237288,
+  "auc": 0.9897727272727272,
+  "acc_stacked": 0.9745762711864406,
+  "fp_stacked": 0.00847457627118644,
+  "fn_stacked": 0.01694915254237288,
+  "auc_stacked": 0.9897727272727272
+ },
+ "joey_yesft_margin": {
+  "acc": 0.9491525423728814,
+  "fp": 0.0,
+  "fn": 0.05084745762711865,
+  "auc": 0.9931818181818182,
+  "acc_stacked": 0.9491525423728814,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.05084745762711865,
+  "auc_stacked": 0.9931818181818182
+ },
+ "joey_yesft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+  "engine": "configured"
+ },
+ "joey_outcomeft_yes": {
+  "acc": 0.9322033898305084,
+  "fp": 0.0,
+  "fn": 0.06779661016949153,
+  "auc": 0.9113636363636364,
+  "acc_stacked": 0.9322033898305084,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.9113636363636364
+ },
+ "joey_outcomeft_margin": {
+  "acc": 0.940677966101695,
+  "fp": 0.0,
+  "fn": 0.059322033898305086,
+  "auc": 0.9875,
+  "acc_stacked": 0.940677966101695,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.059322033898305086,
+  "auc_stacked": 0.9875
+ },
+ "joey_outcomeft_model": {
+  "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
+  "engine": "configured"
+ },
+ "qwen_zs_yes": {
+  "acc": 0.6186440677966102,
+  "fp": 0.3135593220338983,
+  "fn": 0.06779661016949153,
+  "auc": 0.09659090909090909,
+  "acc_stacked": 0.6186440677966102,
+  "fp_stacked": 0.3135593220338983,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.09659090909090909
+ },
+ "qwen_zs_margin": {
+  "acc": 0.2711864406779661,
+  "fp": 0.6864406779661016,
+  "fn": 0.0423728813559322,
+  "auc": 0.325,
+  "acc_stacked": 0.2711864406779661,
+  "fp_stacked": 0.6864406779661016,
+  "fn_stacked": 0.0423728813559322,
+  "auc_stacked": 0.325
+ },
+ "qwen_zs_model": {
+  "model": "Qwen/Qwen3.5-4B",
+  "kind": "zero-shot VLM",
+  "sec_per_photo": 0.12353926998073772
+ },
+ "roboreward_progress": {
+  "acc": 0.9322033898305084,
+  "fp": 0.0,
+  "fn": 0.06779661016949153,
+  "auc": 0.48409090909090907,
+  "acc_stacked": 0.9322033898305084,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.48409090909090907
+ },
+ "roboreward_model": {
+  "model": "teetone/RoboReward-8B",
+  "kind": "RoboReward",
+  "digit_mass": 0.9999983704696267,
+  "mean_progress": 0.045777005928754506,
+  "sec_per_photo": 0.10330019967030671
+ },
+ "qwen9b_rm": {
+  "acc": 0.9322033898305084,
+  "fp": 0.0,
+  "fn": 0.06779661016949153,
+  "auc": 0.9823863636363636,
+  "acc_stacked": 0.9322033898305084,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.06779661016949153,
+  "auc_stacked": 0.9823863636363636
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 500,
+ "pos_rate": 0.12,
+ "stacked_rate": 0.158,
+ "qwen4b_rm": {
+  "acc": 0.96,
+  "fp": 0.04,
+  "fn": 0.0,
+  "auc": 0.9799810606060606,
+  "acc_stacked": 0.998,
+  "fp_stacked": 0.002,
+  "fn_stacked": 0.0,
+  "auc_stacked": 0.9998195977028774
+ },
+ "elephant_yes": {
+  "acc": 0.938,
+  "fp": 0.062,
+  "fn": 0.0,
+  "auc": 0.9748295454545455,
+  "acc_stacked": 0.976,
+  "fp_stacked": 0.024,
+  "fn_stacked": 0.0,
+  "auc_stacked": 0.9993385249105505
+ },
+ "elephant_margin": {
+  "acc": 0.954,
+  "fp": 0.046,
+  "fn": 0.0,
+  "auc": 0.9767045454545454,
+  "acc_stacked": 0.992,
+  "fp_stacked": 0.008,
+  "fn_stacked": 0.0,
+  "auc_stacked": 0.9998195977028774
+ }
+}

@@ -1,0 +1,13 @@
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) python/3.11.9
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) python/3.11.9
+
+job 7288168 (p4_grpo_sim) on c05-01.hpc.usc.edu, 12 cpus, started Tue Dec  1 22:31:47 PST 2026
+NVIDIA RTX A6000, 49140 MiB
+NVIDIA RTX A6000, 49140 MiB
+[22:31:47] start: grpo_k5_sim_s0
+[2026-12-02T02:11:27.844] error: *** JOB 7288168 ON c05-01 CANCELLED AT 2026-12-02T02:11:27 DUE to SIGNAL Terminated ***

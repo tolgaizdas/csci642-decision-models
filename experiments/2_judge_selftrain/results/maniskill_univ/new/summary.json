@@ -1,0 +1,1234 @@
+{
+ "start": {
+  "PickCube-v1": {
+   "source": "released checkpoint",
+   "success": 0.5820000171661377,
+   "usable": true
+  },
+  "PlaceSphere-v1": {
+   "source": "from-scratch ManiSkill PPO, ckpt_26.pt (below the 10% bar on purpose: the next saved checkpoint is ~90%)",
+   "success": 0.0820000022649765,
+   "usable": true
+  },
+  "TwoRobotStackCube-v1": {
+   "source": "released checkpoint",
+   "success": 0.5640000104904175,
+   "usable": true
+  },
+  "RollBall-v1": {
+   "source": "dense-reward PPO from the released checkpoint, iteration 90",
+   "success": 0.006000000052154064,
+   "usable": false,
+   "reached_target": false,
+   "curve": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     0.0020000000949949026
+    ],
+    [
+     20,
+     0.0
+    ],
+    [
+     30,
+     0.0
+    ],
+    [
+     40,
+     0.0020000000949949026
+    ],
+    [
+     50,
+     0.0
+    ],
+    [
+     60,
+     0.0
+    ],
+    [
+     70,
+     0.0
+    ],
+    [
+     80,
+     0.004000000189989805
+    ],
+    [
+     90,
+     0.006000000052154064
+    ],
+    [
+     100,
+     0.0020000000949949026
+    ],
+    [
+     110,
+     0.0
+    ],
+    [
+     120,
+     0.0020000000949949026
+    ],
+    [
+     130,
+     0.004000000189989805
+    ],
+    [
+     140,
+     0.004000000189989805
+    ],
+    [
+     150,
+     0.0020000000949949026
+    ],
+    [
+     160,
+     0.0020000000949949026
+    ],
+    [
+     170,
+     0.0
+    ],
+    [
+     180,
+     0.0
+    ],
+    [
+     190,
+     0.0020000000949949026
+    ],
+    [
+     200,
+     0.0020000000949949026
+    ],
+    [
+     210,
+     0.0
+    ],
+    [
+     220,
+     0.004000000189989805
+    ],
+    [
+     230,
+     0.0020000000949949026
+    ],
+    [
+     240,
+     0.0
+    ],
+    [
+     250,
+     0.006000000052154064
+    ],
+    [
+     260,
+     0.0
+    ],
+    [
+     270,
+     0.0
+    ],
+    [
+     280,
+     0.0
+    ],
+    [
+     290,
+     0.0020000000949949026
+    ],
+    [
+     300,
+     0.004000000189989805
+    ]
+   ]
+  }
+ },
+ "heldout": {
+  "PickCube-v1": {
+   "n": 200,
+   "pos_rate": 0.45,
+   "stacked_rate": 0.45,
+   "qwen4b_rm": {
+    "acc": 0.895,
+    "fp": 0.04,
+    "fn": 0.065,
+    "auc": 0.9465656565656566,
+    "acc_stacked": 0.895,
+    "fp_stacked": 0.04,
+    "fn_stacked": 0.065,
+    "auc_stacked": 0.9465656565656566
+   },
+   "elephant_zs_yes": {
+    "acc": 0.64,
+    "fp": 0.04,
+    "fn": 0.32,
+    "auc": 0.8309090909090909,
+    "acc_stacked": 0.64,
+    "fp_stacked": 0.04,
+    "fn_stacked": 0.32,
+    "auc_stacked": 0.8309090909090909
+   },
+   "elephant_zs_margin": {
+    "acc": 0.535,
+    "fp": 0.025,
+    "fn": 0.44,
+    "auc": 0.6106060606060606,
+    "acc_stacked": 0.535,
+    "fp_stacked": 0.025,
+    "fn_stacked": 0.44,
+    "auc_stacked": 0.6106060606060606
+   },
+   "elephant_zs_model": {
+    "model": "baselabs/elephant-1",
+    "engine": "plain"
+   },
+   "joey_zs_yes": {
+    "acc": 0.525,
+    "fp": 0.03,
+    "fn": 0.445,
+    "auc": 0.6736363636363636,
+    "acc_stacked": 0.525,
+    "fp_stacked": 0.03,
+    "fn_stacked": 0.445,
+    "auc_stacked": 0.6736363636363636
+   },
+   "joey_zs_margin": {
+    "acc": 0.55,
+    "fp": 0.0,
+    "fn": 0.45,
+    "auc": 0.6160606060606061,
+    "acc_stacked": 0.55,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.45,
+    "auc_stacked": 0.6160606060606061
+   },
+   "joey_zs_model": {
+    "model": "baselabs/joey-1",
+    "engine": "configured"
+   },
+   "elephant_yesft_yes": {
+    "acc": 0.79,
+    "fp": 0.03,
+    "fn": 0.18,
+    "auc": 0.9542424242424242,
+    "acc_stacked": 0.79,
+    "fp_stacked": 0.03,
+    "fn_stacked": 0.18,
+    "auc_stacked": 0.9542424242424242
+   },
+   "elephant_yesft_margin": {
+    "acc": 0.75,
+    "fp": 0.03,
+    "fn": 0.22,
+    "auc": 0.8546464646464647,
+    "acc_stacked": 0.75,
+    "fp_stacked": 0.03,
+    "fn_stacked": 0.22,
+    "auc_stacked": 0.8546464646464647
+   },
+   "elephant_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_yes/merged",
+    "engine": "configured"
+   },
+   "elephant_outcomeft_yes": {
+    "acc": 0.595,
+    "fp": 0.03,
+    "fn": 0.375,
+    "auc": 0.9263636363636364,
+    "acc_stacked": 0.595,
+    "fp_stacked": 0.03,
+    "fn_stacked": 0.375,
+    "auc_stacked": 0.9263636363636364
+   },
+   "elephant_outcomeft_margin": {
+    "acc": 0.565,
+    "fp": 0.025,
+    "fn": 0.41,
+    "auc": 0.8724242424242424,
+    "acc_stacked": 0.565,
+    "fp_stacked": 0.025,
+    "fn_stacked": 0.41,
+    "auc_stacked": 0.8724242424242424
+   },
+   "elephant_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_outcome/merged",
+    "engine": "configured"
+   },
+   "joey_yesft_yes": {
+    "acc": 0.84,
+    "fp": 0.035,
+    "fn": 0.125,
+    "auc": 0.9357575757575758,
+    "acc_stacked": 0.84,
+    "fp_stacked": 0.035,
+    "fn_stacked": 0.125,
+    "auc_stacked": 0.9357575757575758
+   },
+   "joey_yesft_margin": {
+    "acc": 0.61,
+    "fp": 0.0,
+    "fn": 0.39,
+    "auc": 0.8010101010101011,
+    "acc_stacked": 0.61,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.39,
+    "auc_stacked": 0.8010101010101011
+   },
+   "joey_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+    "engine": "configured"
+   },
+   "joey_outcomeft_yes": {
+    "acc": 0.84,
+    "fp": 0.035,
+    "fn": 0.125,
+    "auc": 0.9417171717171717,
+    "acc_stacked": 0.84,
+    "fp_stacked": 0.035,
+    "fn_stacked": 0.125,
+    "auc_stacked": 0.9417171717171717
+   },
+   "joey_outcomeft_margin": {
+    "acc": 0.615,
+    "fp": 0.015,
+    "fn": 0.37,
+    "auc": 0.8898989898989899,
+    "acc_stacked": 0.615,
+    "fp_stacked": 0.015,
+    "fn_stacked": 0.37,
+    "auc_stacked": 0.8898989898989899
+   },
+   "joey_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
+    "engine": "configured"
+   },
+   "qwen_zs_yes": {
+    "acc": 0.555,
+    "fp": 0.0,
+    "fn": 0.445,
+    "auc": 0.9487878787878787,
+    "acc_stacked": 0.555,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.445,
+    "auc_stacked": 0.9487878787878787
+   },
+   "qwen_zs_margin": {
+    "acc": 0.76,
+    "fp": 0.035,
+    "fn": 0.205,
+    "auc": 0.8697474747474748,
+    "acc_stacked": 0.76,
+    "fp_stacked": 0.035,
+    "fn_stacked": 0.205,
+    "auc_stacked": 0.8697474747474748
+   },
+   "qwen_zs_model": {
+    "model": "Qwen/Qwen3.5-4B",
+    "kind": "zero-shot VLM",
+    "sec_per_photo": 0.09861921072006226
+   },
+   "roboreward_progress": {
+    "acc": 0.55,
+    "fp": 0.0,
+    "fn": 0.45,
+    "auc": 0.7791919191919192,
+    "acc_stacked": 0.55,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.45,
+    "auc_stacked": 0.7791919191919192
+   },
+   "roboreward_model": {
+    "model": "teetone/RoboReward-8B",
+    "kind": "RoboReward",
+    "digit_mass": 0.9999927496910095,
+    "mean_progress": 0.21940230110653705,
+    "sec_per_photo": 0.08700939774513244
+   },
+   "qwen9b_rm": {
+    "acc": 0.91,
+    "fp": 0.045,
+    "fn": 0.045,
+    "auc": 0.9427272727272727,
+    "acc_stacked": 0.91,
+    "fp_stacked": 0.045,
+    "fn_stacked": 0.045,
+    "auc_stacked": 0.9427272727272727
+   }
+  },
+  "PlaceSphere-v1": {
+   "n": 200,
+   "pos_rate": 0.45,
+   "stacked_rate": 0.45,
+   "qwen4b_rm": {
+    "acc": 0.98,
+    "fp": 0.02,
+    "fn": 0.0,
+    "auc": 0.9863636363636364,
+    "acc_stacked": 0.98,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.0,
+    "auc_stacked": 0.9863636363636364
+   },
+   "elephant_zs_yes": {
+    "acc": 0.58,
+    "fp": 0.005,
+    "fn": 0.415,
+    "auc": 0.8001010101010101,
+    "acc_stacked": 0.58,
+    "fp_stacked": 0.005,
+    "fn_stacked": 0.415,
+    "auc_stacked": 0.8001010101010101
+   },
+   "elephant_zs_margin": {
+    "acc": 0.585,
+    "fp": 0.055,
+    "fn": 0.36,
+    "auc": 0.8222222222222222,
+    "acc_stacked": 0.585,
+    "fp_stacked": 0.055,
+    "fn_stacked": 0.36,
+    "auc_stacked": 0.8222222222222222
+   },
+   "elephant_zs_model": {
+    "model": "baselabs/elephant-1",
+    "engine": "plain"
+   },
+   "joey_zs_yes": {
+    "acc": 0.545,
+    "fp": 0.005,
+    "fn": 0.45,
+    "auc": 0.7751515151515151,
+    "acc_stacked": 0.545,
+    "fp_stacked": 0.005,
+    "fn_stacked": 0.45,
+    "auc_stacked": 0.7751515151515151
+   },
+   "joey_zs_margin": {
+    "acc": 0.55,
+    "fp": 0.0,
+    "fn": 0.45,
+    "auc": 0.5956565656565657,
+    "acc_stacked": 0.55,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.45,
+    "auc_stacked": 0.5956565656565657
+   },
+   "joey_zs_model": {
+    "model": "baselabs/joey-1",
+    "engine": "configured"
+   },
+   "elephant_yesft_yes": {
+    "acc": 0.98,
+    "fp": 0.02,
+    "fn": 0.0,
+    "auc": 0.9844444444444445,
+    "acc_stacked": 0.98,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.0,
+    "auc_stacked": 0.9844444444444445
+   },
+   "elephant_yesft_margin": {
+    "acc": 0.97,
+    "fp": 0.03,
+    "fn": 0.0,
+    "auc": 0.9878787878787879,
+    "acc_stacked": 0.97,
+    "fp_stacked": 0.03,
+    "fn_stacked": 0.0,
+    "auc_stacked": 0.9878787878787879
+   },
+   "elephant_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_yes/merged",
+    "engine": "configured"
+   },
+   "elephant_outcomeft_yes": {
+    "acc": 0.98,
+    "fp": 0.02,
+    "fn": 0.0,
+    "auc": 0.9849494949494949,
+    "acc_stacked": 0.98,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.0,
+    "auc_stacked": 0.9849494949494949
+   },
+   "elephant_outcomeft_margin": {
+    "acc": 0.98,
+    "fp": 0.02,
+    "fn": 0.0,
+    "auc": 0.9875757575757576,
+    "acc_stacked": 0.98,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.0,
+    "auc_stacked": 0.9875757575757576
+   },
+   "elephant_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_outcome/merged",
+    "engine": "configured"
+   },
+   "joey_yesft_yes": {
+    "acc": 0.81,
+    "fp": 0.025,
+    "fn": 0.165,
+    "auc": 0.9633333333333334,
+    "acc_stacked": 0.81,
+    "fp_stacked": 0.025,
+    "fn_stacked": 0.165,
+    "auc_stacked": 0.9633333333333334
+   },
+   "joey_yesft_margin": {
+    "acc": 0.545,
+    "fp": 0.01,
+    "fn": 0.445,
+    "auc": 0.7554545454545455,
+    "acc_stacked": 0.545,
+    "fp_stacked": 0.01,
+    "fn_stacked": 0.445,
+    "auc_stacked": 0.7554545454545455
+   },
+   "joey_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+    "engine": "configured"
+   },
+   "joey_outcomeft_yes": {
+    "acc": 0.695,
+    "fp": 0.02,
+    "fn": 0.285,
+    "auc": 0.9612121212121212,
+    "acc_stacked": 0.695,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.285,
+    "auc_stacked": 0.9612121212121212
+   },
+   "joey_outcomeft_margin": {
+    "acc": 0.58,
+    "fp": 0.02,
+    "fn": 0.4,
+    "auc": 0.9511111111111111,
+    "acc_stacked": 0.58,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.4,
+    "auc_stacked": 0.9511111111111111
+   },
+   "joey_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
+    "engine": "configured"
+   },
+   "qwen_zs_yes": {
+    "acc": 0.55,
+    "fp": 0.0,
+    "fn": 0.45,
+    "auc": 0.9938383838383837,
+    "acc_stacked": 0.55,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.45,
+    "auc_stacked": 0.9938383838383837
+   },
+   "qwen_zs_margin": {
+    "acc": 0.555,
+    "fp": 0.0,
+    "fn": 0.445,
+    "auc": 0.795,
+    "acc_stacked": 0.555,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.445,
+    "auc_stacked": 0.795
+   },
+   "qwen_zs_model": {
+    "model": "Qwen/Qwen3.5-4B",
+    "kind": "zero-shot VLM",
+    "sec_per_photo": 0.09590432524681092
+   },
+   "roboreward_progress": {
+    "acc": 0.55,
+    "fp": 0.0,
+    "fn": 0.45,
+    "auc": 0.7283838383838384,
+    "acc_stacked": 0.55,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.45,
+    "auc_stacked": 0.7283838383838384
+   },
+   "roboreward_model": {
+    "model": "teetone/RoboReward-8B",
+    "kind": "RoboReward",
+    "digit_mass": 0.9999991574883461,
+    "mean_progress": 0.00101221987474847,
+    "sec_per_photo": 0.08790640115737915
+   },
+   "qwen9b_rm": {
+    "acc": 0.98,
+    "fp": 0.02,
+    "fn": 0.0,
+    "auc": 0.9907575757575758,
+    "acc_stacked": 0.98,
+    "fp_stacked": 0.02,
+    "fn_stacked": 0.0,
+    "auc_stacked": 0.9907575757575758
+   }
+  },
+  "TwoRobotStackCube-v1": {
+   "n": 200,
+   "pos_rate": 0.45,
+   "stacked_rate": 0.47,
+   "qwen4b_rm": {
+    "acc": 0.8,
+    "fp": 0.065,
+    "fn": 0.135,
+    "auc": 0.9202020202020201,
+    "acc_stacked": 0.78,
+    "fp_stacked": 0.065,
+    "fn_stacked": 0.155,
+    "auc_stacked": 0.9137896427137696
+   },
+   "elephant_zs_yes": {
+    "acc": 0.835,
+    "fp": 0.09,
+    "fn": 0.075,
+    "auc": 0.9219191919191919,
+    "acc_stacked": 0.825,
+    "fp_stacked": 0.085,
+    "fn_stacked": 0.09,
+    "auc_stacked": 0.9156965074267363
+   },
+   "elephant_zs_margin": {
+    "acc": 0.805,
+    "fp": 0.17,
+    "fn": 0.025,
+    "auc": 0.9176767676767676,
+    "acc_stacked": 0.805,
+    "fp_stacked": 0.16,
+    "fn_stacked": 0.035,
+    "auc_stacked": 0.9028502609393818
+   },
+   "elephant_zs_model": {
+    "model": "baselabs/elephant-1",
+    "engine": "plain"
+   },
+   "joey_zs_yes": {
+    "acc": 0.815,
+    "fp": 0.105,
+    "fn": 0.08,
+    "auc": 0.8955555555555555,
+    "acc_stacked": 0.795,
+    "fp_stacked": 0.105,
+    "fn_stacked": 0.1,
+    "auc_stacked": 0.8854877559213168
+   },
+   "joey_zs_margin": {
+    "acc": 0.79,
+    "fp": 0.14,
+    "fn": 0.07,
+    "auc": 0.8607070707070708,
+    "acc_stacked": 0.78,
+    "fp_stacked": 0.135,
+    "fn_stacked": 0.085,
+    "auc_stacked": 0.8408269771176234
+   },
+   "joey_zs_model": {
+    "model": "baselabs/joey-1",
+    "engine": "configured"
+   },
+   "elephant_yesft_yes": {
+    "acc": 0.805,
+    "fp": 0.035,
+    "fn": 0.16,
+    "auc": 0.910959595959596,
+    "acc_stacked": 0.785,
+    "fp_stacked": 0.035,
+    "fn_stacked": 0.18,
+    "auc_stacked": 0.9079185066238459
+   },
+   "elephant_yesft_margin": {
+    "acc": 0.825,
+    "fp": 0.105,
+    "fn": 0.07,
+    "auc": 0.9031313131313131,
+    "acc_stacked": 0.815,
+    "fp_stacked": 0.1,
+    "fn_stacked": 0.085,
+    "auc_stacked": 0.8985347250100362
+   },
+   "elephant_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_yes/merged",
+    "engine": "configured"
+   },
+   "elephant_outcomeft_yes": {
+    "acc": 0.8,
+    "fp": 0.04,
+    "fn": 0.16,
+    "auc": 0.8951515151515151,
+    "acc_stacked": 0.79,
+    "fp_stacked": 0.035,
+    "fn_stacked": 0.175,
+    "auc_stacked": 0.89542352468888
+   },
+   "elephant_outcomeft_margin": {
+    "acc": 0.815,
+    "fp": 0.1,
+    "fn": 0.085,
+    "auc": 0.8908080808080808,
+    "acc_stacked": 0.805,
+    "fp_stacked": 0.095,
+    "fn_stacked": 0.1,
+    "auc_stacked": 0.8839823364110799
+   },
+   "elephant_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_outcome/merged",
+    "engine": "configured"
+   },
+   "joey_yesft_yes": {
+    "acc": 0.84,
+    "fp": 0.05,
+    "fn": 0.11,
+    "auc": 0.9263636363636364,
+    "acc_stacked": 0.82,
+    "fp_stacked": 0.05,
+    "fn_stacked": 0.13,
+    "auc_stacked": 0.9217181854676837
+   },
+   "joey_yesft_margin": {
+    "acc": 0.78,
+    "fp": 0.19,
+    "fn": 0.03,
+    "auc": 0.906060606060606,
+    "acc_stacked": 0.78,
+    "fp_stacked": 0.18,
+    "fn_stacked": 0.04,
+    "auc_stacked": 0.8918105178643115
+   },
+   "joey_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+    "engine": "configured"
+   },
+   "joey_outcomeft_yes": {
+    "acc": 0.85,
+    "fp": 0.095,
+    "fn": 0.055,
+    "auc": 0.9147474747474748,
+    "acc_stacked": 0.84,
+    "fp_stacked": 0.09,
+    "fn_stacked": 0.07,
+    "auc_stacked": 0.9102769971898835
+   },
+   "joey_outcomeft_margin": {
+    "acc": 0.87,
+    "fp": 0.09,
+    "fn": 0.04,
+    "auc": 0.9228282828282828,
+    "acc_stacked": 0.86,
+    "fp_stacked": 0.085,
+    "fn_stacked": 0.055,
+    "auc_stacked": 0.9183059012444801
+   },
+   "joey_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
+    "engine": "configured"
+   },
+   "qwen_zs_yes": {
+    "acc": 0.82,
+    "fp": 0.05,
+    "fn": 0.13,
+    "auc": 0.9301010101010101,
+    "acc_stacked": 0.8,
+    "fp_stacked": 0.05,
+    "fn_stacked": 0.15,
+    "auc_stacked": 0.9230228823765556
+   },
+   "qwen_zs_margin": {
+    "acc": 0.8,
+    "fp": 0.19,
+    "fn": 0.01,
+    "auc": 0.9298484848484848,
+    "acc_stacked": 0.82,
+    "fp_stacked": 0.17,
+    "fn_stacked": 0.01,
+    "auc_stacked": 0.9257828181453231
+   },
+   "qwen_zs_model": {
+    "model": "Qwen/Qwen3.5-4B",
+    "kind": "zero-shot VLM",
+    "sec_per_photo": 0.10187119960784913
+   },
+   "roboreward_progress": {
+    "acc": 0.55,
+    "fp": 0.0,
+    "fn": 0.45,
+    "auc": 0.7863636363636364,
+    "acc_stacked": 0.53,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.47,
+    "auc_stacked": 0.7972701726214372
+   },
+   "roboreward_model": {
+    "model": "teetone/RoboReward-8B",
+    "kind": "RoboReward",
+    "digit_mass": 0.9999974110722541,
+    "mean_progress": 0.2835299812591373,
+    "sec_per_photo": 0.08996176958084107
+   },
+   "qwen9b_rm": {
+    "acc": 0.82,
+    "fp": 0.08,
+    "fn": 0.1,
+    "auc": 0.9163131313131314,
+    "acc_stacked": 0.81,
+    "fp_stacked": 0.075,
+    "fn_stacked": 0.115,
+    "auc_stacked": 0.9154456041750301
+   }
+  },
+  "RollBall-v1": {
+   "n": 160,
+   "pos_rate": 0.3125,
+   "stacked_rate": 0.3125,
+   "qwen4b_rm": {
+    "acc": 0.875,
+    "fp": 0.0,
+    "fn": 0.125,
+    "auc": 0.9807272727272727,
+    "acc_stacked": 0.875,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.125,
+    "auc_stacked": 0.9807272727272727
+   },
+   "elephant_zs_yes": {
+    "acc": 0.7875,
+    "fp": 0.00625,
+    "fn": 0.20625,
+    "auc": 0.9034545454545454,
+    "acc_stacked": 0.7875,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.20625,
+    "auc_stacked": 0.9034545454545454
+   },
+   "elephant_zs_margin": {
+    "acc": 0.50625,
+    "fp": 0.36875,
+    "fn": 0.125,
+    "auc": 0.5285454545454545,
+    "acc_stacked": 0.50625,
+    "fp_stacked": 0.36875,
+    "fn_stacked": 0.125,
+    "auc_stacked": 0.5285454545454545
+   },
+   "elephant_zs_model": {
+    "model": "baselabs/elephant-1",
+    "engine": "plain"
+   },
+   "joey_zs_yes": {
+    "acc": 0.84375,
+    "fp": 0.0,
+    "fn": 0.15625,
+    "auc": 0.7945454545454546,
+    "acc_stacked": 0.84375,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.15625,
+    "auc_stacked": 0.7945454545454546
+   },
+   "joey_zs_margin": {
+    "acc": 0.74375,
+    "fp": 0.0,
+    "fn": 0.25625,
+    "auc": 0.639090909090909,
+    "acc_stacked": 0.74375,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.25625,
+    "auc_stacked": 0.639090909090909
+   },
+   "joey_zs_model": {
+    "model": "baselabs/joey-1",
+    "engine": "configured"
+   },
+   "elephant_yesft_yes": {
+    "acc": 0.875,
+    "fp": 0.00625,
+    "fn": 0.11875,
+    "auc": 0.9572727272727273,
+    "acc_stacked": 0.875,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.11875,
+    "auc_stacked": 0.9572727272727273
+   },
+   "elephant_yesft_margin": {
+    "acc": 0.90625,
+    "fp": 0.01875,
+    "fn": 0.075,
+    "auc": 0.9781818181818182,
+    "acc_stacked": 0.90625,
+    "fp_stacked": 0.01875,
+    "fn_stacked": 0.075,
+    "auc_stacked": 0.9781818181818182
+   },
+   "elephant_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_yes/merged",
+    "engine": "configured"
+   },
+   "elephant_outcomeft_yes": {
+    "acc": 0.88125,
+    "fp": 0.0,
+    "fn": 0.11875,
+    "auc": 0.9289090909090909,
+    "acc_stacked": 0.88125,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.11875,
+    "auc_stacked": 0.9289090909090909
+   },
+   "elephant_outcomeft_margin": {
+    "acc": 0.88125,
+    "fp": 0.0,
+    "fn": 0.11875,
+    "auc": 0.9141818181818182,
+    "acc_stacked": 0.88125,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.11875,
+    "auc_stacked": 0.9141818181818182
+   },
+   "elephant_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/elephant_outcome/merged",
+    "engine": "configured"
+   },
+   "joey_yesft_yes": {
+    "acc": 0.875,
+    "fp": 0.00625,
+    "fn": 0.11875,
+    "auc": 0.9190909090909091,
+    "acc_stacked": 0.875,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.11875,
+    "auc_stacked": 0.9190909090909091
+   },
+   "joey_yesft_margin": {
+    "acc": 0.86875,
+    "fp": 0.00625,
+    "fn": 0.125,
+    "auc": 0.8076363636363636,
+    "acc_stacked": 0.86875,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.125,
+    "auc_stacked": 0.8076363636363636
+   },
+   "joey_yesft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_yes/merged",
+    "engine": "configured"
+   },
+   "joey_outcomeft_yes": {
+    "acc": 0.88125,
+    "fp": 0.0,
+    "fn": 0.11875,
+    "auc": 0.8761818181818182,
+    "acc_stacked": 0.88125,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.11875,
+    "auc_stacked": 0.8761818181818182
+   },
+   "joey_outcomeft_margin": {
+    "acc": 0.875,
+    "fp": 0.0,
+    "fn": 0.125,
+    "auc": 0.8812727272727273,
+    "acc_stacked": 0.875,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.125,
+    "auc_stacked": 0.8812727272727273
+   },
+   "joey_outcomeft_model": {
+    "model": "/project2/robinjia_875/lijc/csci642-decision-models/experiments/work/maniskill_univ/models/joey_outcome/merged",
+    "engine": "configured"
+   },
+   "qwen_zs_yes": {
+    "acc": 0.75,
+    "fp": 0.00625,
+    "fn": 0.24375,
+    "auc": 0.9052727272727272,
+    "acc_stacked": 0.75,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.24375,
+    "auc_stacked": 0.9052727272727272
+   },
+   "qwen_zs_margin": {
+    "acc": 0.74375,
+    "fp": 0.00625,
+    "fn": 0.25,
+    "auc": 0.616,
+    "acc_stacked": 0.74375,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.25,
+    "auc_stacked": 0.616
+   },
+   "qwen_zs_model": {
+    "model": "Qwen/Qwen3.5-4B",
+    "kind": "zero-shot VLM",
+    "sec_per_photo": 0.09972335696220398
+   },
+   "roboreward_progress": {
+    "acc": 0.6875,
+    "fp": 0.0,
+    "fn": 0.3125,
+    "auc": 0.5132727272727273,
+    "acc_stacked": 0.6875,
+    "fp_stacked": 0.0,
+    "fn_stacked": 0.3125,
+    "auc_stacked": 0.5132727272727273
+   },
+   "roboreward_model": {
+    "model": "teetone/RoboReward-8B",
+    "kind": "RoboReward",
+    "digit_mass": 0.9999975644052028,
+    "mean_progress": 0.06071379137678927,
+    "sec_per_photo": 0.08826753348112107
+   },
+   "qwen9b_rm": {
+    "acc": 0.875,
+    "fp": 0.00625,
+    "fn": 0.11875,
+    "auc": 0.9622727272727273,
+    "acc_stacked": 0.875,
+    "fp_stacked": 0.00625,
+    "fn_stacked": 0.11875,
+    "auc_stacked": 0.9622727272727273
+   }
+  }
+ },
+ "ppo": {
+  "dense": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.19600000977516174,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.0,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.8240000605583191,
+    "it": 200
+   }
+  },
+  "ft_elephant_margin": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.22600001096725464,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.42600002884864807,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.7740000486373901,
+    "it": 200
+   }
+  },
+  "ft_elephant_yes": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.8660000562667847,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.7140000462532043,
+    "it": 200
+   }
+  },
+  "ft_joey_margin": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.8980000615119934,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.05400000140070915,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.5380000472068787,
+    "it": 200
+   }
+  },
+  "ft_joey_yes": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.550000011920929,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.39400002360343933,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.7780000567436218,
+    "it": 200
+   }
+  },
+  "priv": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.9380000233650208,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.9960000514984131,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.7080000042915344,
+    "it": 200
+   }
+  },
+  "rm_qwen": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.3760000169277191,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.46400001645088196,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.8020000457763672,
+    "it": 200
+   }
+  },
+  "rm_qwen9b": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.3920000195503235,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.4220000207424164,
+    "it": 200
+   }
+  },
+  "roboreward": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.5160000324249268,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.0,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.40800002217292786,
+    "it": 200
+   }
+  },
+  "vlm_margin": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.8520000576972961,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.0,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.7680000066757202,
+    "it": 200
+   }
+  },
+  "vlm_yes": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.8960000276565552,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.484000027179718,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.7400000095367432,
+    "it": 200
+   }
+  },
+  "zs_elephant_margin": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.5080000162124634,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.8180000185966492,
+    "it": 200
+   }
+  },
+  "zs_elephant_yes": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.6920000314712524,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.8520000576972961,
+    "it": 200
+   }
+  },
+  "zs_joey_margin": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.6040000319480896,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.0,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.8360000252723694,
+    "it": 200
+   }
+  },
+  "zs_joey_yes": {
+   "PickCube-v1": {
+    "start": 0.5820000171661377,
+    "final": 0.0020000000949949026,
+    "it": 200
+   },
+   "PlaceSphere-v1": {
+    "start": 0.0820000022649765,
+    "final": 0.25200000405311584,
+    "it": 200
+   },
+   "TwoRobotStackCube-v1": {
+    "start": 0.5640000104904175,
+    "final": 0.8800000548362732,
+    "it": 200
+   }
+  }
+ }
+}

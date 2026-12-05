@@ -1,0 +1,15 @@
+{
+ "n": 200,
+ "pos_rate": 0.45,
+ "stacked_rate": 0.48,
+ "qwen9b_rm": {
+  "acc": 0.965,
+  "fp": 0.03,
+  "fn": 0.005,
+  "auc": 0.974040404040404,
+  "acc_stacked": 0.995,
+  "fp_stacked": 0.0,
+  "fn_stacked": 0.005,
+  "auc_stacked": 0.9997996794871795
+ }
+}

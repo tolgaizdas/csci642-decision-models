@@ -1,0 +1,12 @@
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) python/3.11.9
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) python/3.11.9
+
+job 7295169 (p4_grpo_v2test) on c06-01.hpc.usc.edu, 12 cpus, started Wed Dec  2 03:52:25 PST 2026
+NVIDIA RTX A6000, 49140 MiB
+[03:52:25] start: grpo_k5_sim_s0
+[06:40:07] done:  grpo_k5_sim_s0
